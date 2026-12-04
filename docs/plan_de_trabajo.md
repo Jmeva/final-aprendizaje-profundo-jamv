@@ -29,7 +29,7 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 |---|---|
 | Normalización | Constantes calculadas solo sobre los 54k de train y aplicadas igual a todos los N, a validación, a test y a la réplica en MNIST. La Tarea 5 usa estadísticas de los 60k, que incluyen validación (bitácora, sección 2). |
 | Dropout | Después de la ReLU de la capa de 512 y antes de `Linear(512, 10)`. No se reutiliza `DeepMLP` de clase, que con una sola capa oculta no agrega dropout (bitácora, sección 3). |
-| Ganadora del grid | Se elige en Fashion-MNIST por val_acc. Aun así se reporta el ECE de todas las configuraciones. |
+| Ganadora del grid | Se elige en Fashion-MNIST por val_acc. Aun así se reporta el ECE de todas las configuraciones. **Corrección (2026-12-04, después de ver los resultados de la fase 5):** si la val_acc de la última época está a menos de 0.4 pp de la máxima (≈ desviación de val_acc entre épocas), las configuraciones se consideran empatadas y entre ellas gana la de menor val_loss. Ganadora corregida: SGD+momentum wd=1e-3; por el criterio original ganaba Adam wd=1e-4 (+0.05 pp). Justificación en la sección 7 del notebook; verificación en la bitácora, sección 14. |
 | Pocos datos | 40 épocas y batch 64, como el Ejercicio 3 de la Tarea 5. El optimizador, el lr y el WD son los de la ganadora del grid. Así interpretamos "los hiperparámetros de arriba" de la especificación. Limitación: con épocas fijas, el número de actualizaciones crece con N (~320 / 1,280 / 6,280). |
 | Subconjuntos de N | Solo de train, balanceados por clase (N/10 ejemplos por clase) y anidados (500 ⊂ 2000 ⊂ 10000); son los mismos para todas las configuraciones. |
 | Inciso (d) | Diagramas de confiabilidad de las dos mejores configuraciones del grid de Fashion-MNIST, más el de la receta ganadora de N=2000. |
@@ -43,8 +43,8 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 | [x] | 1 | Dispositivo, reproducibilidad y descarga de datos | – | – |
 | [x] | 2 | Split, normalización, subconjuntos de N y data loaders | – | – |
 | [x] | 3 | Modelo y utilidades (entrenamiento, evaluación, ECE, diagrama de confiabilidad, matriz de confusión) | – | – |
-| [ ] | 4 | Calibración: grid optimizador × WD en MNIST | base | 9 |
-| [ ] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora por val_acc | (a) | 9 |
+| [x] | 4 | Calibración: grid optimizador × WD en MNIST | base | 9 |
+| [x] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora por val_acc (corregido: regla de empate) | (a) | 9 |
 | [ ] | 6 | Pocos datos: N ∈ {500, 2000, 10000} × {sin, con aumento} | (b) | 6 |
 | [ ] | 7 | Dropout p=0.5 sobre la ganadora de N=2000, más la extensión de Adam con WD=0 y dropout | (c) | 1 + 1 |
 | [ ] | 8 | ECE y diagramas de confiabilidad (dos mejores del grid y receta de N=2000) | (d) | – |
@@ -82,7 +82,7 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 - *Verificación:* contraste con los resultados de la Tarea 5. Las diferencias por el cambio de normalización se documentan.
 
 ### Fase 5 (a): Grid en Fashion-MNIST
-- Mismo grid que la fase 4. Se elige la ganadora por val_acc.
+- Mismo grid que la fase 4. Se elige la ganadora por val_acc. **Corrección:** con regla de empate (0.4 pp) y desempate por val_loss (ver la tabla de decisiones).
 - Tabla comparativa MNIST vs. Fashion-MNIST: ¿se mantienen las conclusiones del grid?
 
 ### Fase 6 (b): Pocos datos

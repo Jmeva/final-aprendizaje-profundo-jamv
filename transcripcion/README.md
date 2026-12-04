@@ -12,3 +12,5 @@ Historial de cortes:
 | Fecha | Sesión | Hasta dónde llega |
 |---|---|---|
 | 2026-12-03 | 1 (`cce227c1`) | Fases 1–3 del plan y reorganización del código en `src/` |
+| 2026-12-04 | 1 (`cce227c1`) | Fase 4 (calibración en MNIST) completa: controles de normalización, semilla, split y medición de train_acc; tres versiones de la Tarea 5; revisión del ECE y columna del signo; interpretación del autor |
+| 2026-12-04 | 1 (`cce227c1`) | Fase 5 (grid en Fashion-MNIST) completa: ganadora por el criterio original (Adam wd=1e-4), corrección marcada con regla de empate → SGD+momentum wd=1e-3; `.gitignore` de bytecode |

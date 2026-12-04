@@ -96,6 +96,18 @@ def error_calibracion_esperado(estadisticas: pd.DataFrame) -> float:
                   * (bins_no_vacios["accuracy"] - bins_no_vacios["confianza_media"]).abs()).sum())
 
 
+def confianza_menos_accuracy(estadisticas: pd.DataFrame) -> float:
+    """Confianza media − accuracy sobre todos los ejemplos: el signo que el ECE no muestra.
+
+    Positivo = sobreconfianza (el modelo confía más de lo que acierta);
+    negativo = subconfianza. Equivale a Σ_b (|B_b|/N)·(conf(B_b) − acc(B_b)),
+    es decir, el ECE sin el valor absoluto.
+    """
+    bins_no_vacios = estadisticas[estadisticas["ejemplos"] > 0]
+    return float((bins_no_vacios["fraccion"]
+                  * (bins_no_vacios["confianza_media"] - bins_no_vacios["accuracy"])).sum())
+
+
 def matriz_confusion(logits: torch.Tensor, etiquetas: torch.Tensor, numero_clases: int = 10) -> np.ndarray:
     """Matriz de confusión de conteos: filas = clase real, columnas = clase predicha."""
     predicciones = logits.argmax(dim=1)

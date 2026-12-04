@@ -14,8 +14,9 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 
-from src.metricas import (NUMERO_BINS_ECE, error_calibracion_esperado, estadisticas_calibracion,
-                          matriz_confusion, metricas_desde_logits, norma_gradiente, norma_parametros)
+from src.metricas import (NUMERO_BINS_ECE, confianza_menos_accuracy, error_calibracion_esperado,
+                          estadisticas_calibracion, matriz_confusion, metricas_desde_logits, norma_gradiente,
+                          norma_parametros)
 
 
 def construir_optimizador(configuracion, parametros, momentum: float) -> optim.Optimizer:
@@ -113,7 +114,7 @@ def entrenar_y_medir(modelo: nn.Module, optimizador: optim.Optimizer, cargadores
 
     Devuelve:
         dict con "historial" (8 series por época), "metricas_finales" (última
-        época + ECE), "estadisticas_calibracion" y "matriz_confusion" (sobre
+        época + ECE y su signo, confianza − accuracy), "estadisticas_calibracion" y "matriz_confusion" (sobre
         validación), "logits_validacion", "etiquetas_validacion",
         "estado_modelo" (pesos finales en CPU) y "duracion_segundos".
     """
@@ -153,6 +154,7 @@ def entrenar_y_medir(modelo: nn.Module, optimizador: optim.Optimizer, cargadores
         "norma_parametros": historial["norma_parametros"][-1],
         "norma_gradiente": historial["norma_gradiente"][-1],
         "ece": error_calibracion_esperado(estadisticas),
+        "confianza_menos_accuracy": confianza_menos_accuracy(estadisticas),   # signo: + sobre, − subconfianza
     }
     if frecuencia_reporte:
         print(f"   [{nombre}] listo en {duracion:.1f}s | ECE={metricas_finales['ece']:.4f}")

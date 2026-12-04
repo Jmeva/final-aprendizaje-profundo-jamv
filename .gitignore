@@ -3,3 +3,7 @@
 
 # Datos descargados (cada dataset en su subcarpeta: notebooks/data/<Dataset>/)
 notebooks/data/
+
+# Bytecode de Python (se regenera al importar src/)
+__pycache__/
+*.pyc

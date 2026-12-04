@@ -9,7 +9,7 @@ from typing import Optional
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.ticker import FuncFormatter, MaxNLocator
+from matplotlib.ticker import FuncFormatter, MaxNLocator, NullFormatter
 
 COLORES_SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 TINTA_PRIMARIA, TINTA_SECUNDARIA = "#191919", "#666666"
@@ -88,7 +88,11 @@ def graficar_curvas(resultados: list, titulo: str, colores: Optional[dict] = Non
         eje.xaxis.set_major_locator(MaxNLocator(integer=True))        # épocas enteras
         if escala == "log":
             eje.yaxis.set_major_formatter(FORMATO_NUMERO_SIMPLE)
-            eje.yaxis.set_minor_formatter(FORMATO_NUMERO_SIMPLE)
+            limite_inferior, limite_superior = eje.get_ylim()
+            # Etiquetas en los ticks menores solo si el rango cubre menos de una década;
+            # con más, se enciman (0.009, 0.008, ...).
+            eje.yaxis.set_minor_formatter(FORMATO_NUMERO_SIMPLE if limite_superior / limite_inferior < 10
+                                          else NullFormatter())
     ejes[0].legend(loc="best")
     figura.suptitle(titulo, fontsize=13)
     figura.tight_layout()

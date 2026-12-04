@@ -1,0 +1,3197 @@
+
+⏺ Ya están las dos pruebas que pediste y la columna nueva. Resumen de lo que
+  salió:
+
+  ¿Semilla o split? No.
+
+  En la sección 9.4 ejecuté las celdas de configuración, datos y modelo de la
+  propia Tarea 5 y las comparé con el proyecto:
+  - Split: los índices de train y validación son idénticos, y ambos usan la
+    semilla 1234.
+  - Pesos iniciales: idénticos.
+  - Orden de los lotes: en las épocas 1 y 2, los 422 lotes traen las mismas
+    etiquetas en el mismo orden.
+
+  En la 9.5 fui más lejos: corrí el código original de la Tarea 5 (su fit, sus
+  optimizadores y sus constantes) y reproduce exactamente nuestro control en las
+  4 corridas probadas, con val_acc y norma idénticas en las 30 épocas. Nuestro
+  código equivale al de la Tarea 5.
+
+  ¿La normalización? Tampoco explica las diferencias por sí sola.
+
+  El control (9.1 y 9.2) repite el grid con las constantes de la Tarea 5
+  (0.1307/0.3081) como único cambio:
+  - En SGD y SGD+momentum coincide con la Tarea 5: la norma es idéntica en las 6
+    corridas y val_acc queda a 0.05 pp o menos.
+  - En Adam sigue sin reproducir lo guardado en la Tarea 5: val_acc −0.16, −0.35
+    y +0.07 pp para wd = 0, 1e-4 y 1e-3.
+
+  Es decir, ni siquiera el código de la Tarea 5 con sus propias constantes,
+  ejecutado hoy, reproduce sus salidas guardadas para Adam. Esas salidas vienen
+  de otra ejecución: su notebook usa el kernel spyder-env, no nuestro .venv.
+  Encaja con lo que vimos al inicio: su propio texto de interpretación cita
+  números de Adam distintos a los de su tabla.
+
+  Lo que sí muestran los datos (para tu interpretación)
+
+  En la 9.3 medí cómo crece la diferencia entre el proyecto y el control. Parten
+  de una perturbación de 0.0001 en promedio en las entradas:
+
+  ┌──────────────┬──────────────────────────────┐
+  │              │ |Δ norma| época 1 → época 30 │
+  ├──────────────┼──────────────────────────────┤
+  │ SGD          │ 0.0000 → 0.0002              │
+  ├──────────────┼──────────────────────────────┤
+  │ SGD+momentum │ ≤ 0.0001 → ≤ 0.0024          │
+  ├──────────────┼──────────────────────────────┤
+  │ Adam wd=0    │ 0.0009 → 0.29                │
+  ├──────────────┼──────────────────────────────┤
+  │ Adam wd=1e-4 │ 0.0024 → 1.01                │
+  ├──────────────┼──────────────────────────────┤
+  │ Adam wd=1e-3 │ 0.018 → 0.006                │
+  └──────────────┴──────────────────────────────┘
+
+  La misma perturbación diminuta casi no mueve a SGD, mientras que en Adam con
+  wd = 0 y 1e-4 crece cientos de veces a lo largo del entrenamiento. Con wd=1e-3
+  no crece. El por qué lo dejé marcado como pregunta para tu interpretación.
+
+  La columna "val_acc promedio de las últimas 5 épocas"
+
+  Ya está en la tabla y en el CSV. En MNIST cambia la ganadora: por la última
+  época gana Adam con wd=0 (0.9820), pero por el promedio gana SGD+momentum con
+  wd=1e-3 (0.9808), y Adam con wd=0 cae al cuarto lugar (0.9791). En SGD y
+  SGD+momentum la última época y el promedio difieren 0.09 pp o menos; en Adam,
+  hasta 0.29 pp. Lo agregué a las observaciones del notebook.
+
+  Para la Fase 5: el criterio sigue siendo el de tu especificación (val_acc de
+  la última época). Si en Fashion-MNIST las dos medidas no coinciden, lo veremos
+  antes de construir encima.
+
+  Una nota más: las tres ejecuciones completas del notebook dieron historiales
+  idénticos byte a byte. Lo comprobé con una copia en el scratchpad; la primera
+  vez que intenté comparar escribí mal la ruta de esa copia, sin consecuencias
+  en los resultados.
+
+  Cuando termines tu interpretación de la Fase 4, seguimos con la Fase 5.
+
+❯ <ide_selection>The user selected the lines 17 to 17 from
+  /Users/main/Documents/ciencia_de_datos/final-aprendizaje-profundo-jamv/notebo
+  oks/proyecto_final.ipynb:
+  2. train_acc se mide en modo eval() al final de la época (train limpio). La
+  Tarea 5 promediaba durante la época en modo train(). Por eso la comparación
+  con la Tarea 5 se hace con val_acc, $\|\theta\|_2$ y ECE, no con train_acc ni
+  con la brecha.
+
+  This may or may not be related to the current task.</ide_selection>
+
+❯ Tengo otra intución, no será que la diferencia en parte sea causa de esto?
+
+  2. train_acc se mide en modo eval() al final de la época (train limpio). La
+  Tarea 5 promediaba durante la época en modo train(). Por eso la comparación
+  con la Tarea 5 se hace con val_acc, $\|\theta\|_2$ y ECE, no con train_acc ni
+  con la brecha.
+
+  Igual lei los resultados de verificación y entiendo que aun reproduciendo el
+  código original de la tarea los resultados no son los que estan escritos en
+  el markdown y que salen iguales a los nuestros, pero verificaste esto?
+  ⎿  Read ../../../../../private/tmp/claude-501/-Users-main-Documents-ciencia-de
+     -datos-final-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8
+     /tasks/b15efm5af.output (184 lines)
+  ⎿  Read src/reportes.py (82 lines)
+  ⎿  Read ../../../.claude/projects/-Users-main-Documents-ciencia-de-datos-final
+     -aprendizaje-profundo-jamv/memory/bitacora-verificacion.md (15 lines)
+  ⎿  Read src/graficas.py (155 lines)
+  ⎿  Read ../../../.claude/projects/-Users-main-Documents-ciencia-de-datos-final
+     -aprendizaje-profundo-jamv/memory/proyecto-final-dl.md (23 lines)
+  ⎿  Referenced file ../../../.claude/projects/-Users-main-Documents-ciencia-de-
+     datos-final-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/
+     tool-results/b6a10c0mk.txt
+  ⎿  Skills restored (dataviz)
+
+⏺ Compacted using a summary written while you were away · turn off with
+  "idleCompaction": false in settings.json
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Primero confirmo cómo se acumula la accuracy de entrenamiento en nuestro
+  código, para compararla directamente con la de la Tarea 5.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Ya tengo lo que necesito; voy a guardar los historiales de 9.5 para medir
+  train_acc de ambas formas y comparar número por número las tres versiones de
+  la Tarea 5. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +154
+      3847      "resultados_por_nombre_control = {resultado[\"configuraci
+            on\"].nombre: resultado for resultado in resultados_control}\
+            n",
+      3848      "\n",
+      3849      "filas_codigo_tarea_5 = []\n",
+      3850 +    "historiales_codigo_tarea_5 = {}     # se reutilizan en 9
+           +.6\n",                                                       
+      3851      "for optimizador, weight_decay in CORRIDAS_CODIGO_TAREA_5
+            :\n",
+      3852      "    # Exactamente lo que hace el bucle del Ejercicio 1 d
+            e la Tarea 5.\n",
+      3853      "    tarea_5.set_seed(tarea_5.SEED)\n",
+     ...
+      3860      "                                        optimizador_tare
+            a_5, tarea_5.EPOCHS_1, log_every=0)\n",
+      3861      "    ece_tarea_5_hoy = tarea_5.expected_calibration_error
+            (modelo_tarea_5, cargador_validacion_tarea_5, n_bins=15)\n",
+      3862      "\n",
+      3863 +    "    historiales_codigo_tarea_5[f\"{optimizador} wd={weig
+           +ht_decay:g}\"] = historial_tarea_5\n",                       
+      3864      "    control = resultados_por_nombre_control[f\"{optimiza
+            dor} wd={weight_decay:g}\"]\n",
+      3865      "    salida_guardada = salida_tarea_5[(salida_tarea_5[\"o
+            ptimizador\"] == optimizador) & (salida_tarea_5[\"weight_deca
+            y\"] == weight_decay)].iloc[0]\n",
+      3866      "    filas_codigo_tarea_5.append({\n",
+     ...
+      3878      "display(pd.DataFrame(filas_codigo_tarea_5))\n"
+      3879     ]
+      3880    },
+      3881 +  {                                                          
+      3882 +   "cell_type": "code",                                      
+      3883 +   "execution_count": null,                                  
+      3884 +   "id": "d3c4c133",                                         
+      3885 +   "metadata": {},                                           
+      3886 +   "outputs": [],                                            
+      3887 +   "source": [                                               
+      3888 +    "# ------------------------------------------------------
+           +----------------------\n",                                   
+      3889 +    "# 9.6 ¿Influye cómo se mide train_acc? Tarea 5: train(),
+           + promedio durante la época.\n",                              
+      3890 +    "#     Proyecto: además, una pasada en eval() al final de
+           + la época (train limpio).\n",                                
+      3891 +    "# ------------------------------------------------------
+           +----------------------\n",                                   
+      3892 +    "# Las corridas son las de 9.5 (código original de la Tar
+           +ea 5) contra el control de 9.1 (código del proyecto).\n",    
+      3893 +    "# El proyecto guarda las dos mediciones: \"accuracy_entr
+           +enamiento\" (train(), promedio durante la época,\n",         
+      3894 +    "# igual que la Tarea 5) y \"accuracy_entrenamiento_limpi
+           +o\" (eval() al final de la época).\n",                       
+      3895 +    "filas_medicion_entrenamiento = []\n",                   
+      3896 +    "for nombre_corrida, historial_tarea_5 in historiales_cod
+           +igo_tarea_5.items():\n",                                     
+      3897 +    "    historial_control = resultados_por_nombre_control[no
+           +mbre_corrida][\"historial\"]\n",                             
+      3898 +    "    accuracy_tarea_5 = historial_tarea_5[\"train_acc\"][
+           +-1]\n",                                                      
+      3899 +    "    accuracy_limpia_proyecto = historial_control[\"accur
+           +acy_entrenamiento_limpio\"][-1]\n",                          
+      3900 +    "    accuracy_validacion = historial_control[\"accuracy_v
+           +alidacion\"][-1]\n",                                         
+      3901 +    "    filas_medicion_entrenamiento.append({\n",           
+      3902 +    "        \"corrida\": nombre_corrida,\n",                
+      3903 +    "        \"train_acc Tarea 5 = train_acc train() del proy
+           +ecto (30 épocas)\":\n",                                      
+     … +132 lines (ctrl+o to expand)
+
+⏺ Lo ejecuto completo con el kernel del .venv para que las salidas queden
+  guardadas. Tarda varios minutos porque repite el grid de control.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La bitácora se está ejecutando (son unos 10 minutos). Mientras tanto, esto es
+  lo que ya puedo responderte con la evidencia que tenemos.
+
+  Sobre tu intuición (train_acc en eval() vs. train()): la 9.5 ya la descarta
+  para val_acc, la norma y el ECE. Esa prueba usó el fit original de la Tarea 5,
+  que mide train_acc durante la época en train() y no hace la pasada extra en
+  eval(). Nuestro control sí la hace. Aun así, las trayectorias salieron
+  idénticas en las 30 épocas. Además, la pasada en eval() va bajo no_grad, no
+  actualiza pesos y no consume números aleatorios (el cargador de evaluación no
+  baraja y el modelo no tiene dropout). Lo que sí cambia es el valor de
+  train_acc y, con él, la brecha. Por eso no las comparamos con la Tarea 5. La
+  nueva 9.6 lo mide directamente: verifica que el train_acc de la Tarea 5 sea
+  idéntico a nuestra medición en train() y cuánto se separa de la medición en
+  eval().
+
+  Sobre "¿verificaste esto?": sí, pero con dos precisiones que conviene dejar
+  claras.
+  1. En la 9.5 comparé contra las salidas guardadas del notebook de la Tarea 5
+     (su tabla final), no contra su texto en markdown.
+  2. El código de la Tarea 5 ejecutado hoy es idéntico a nuestro control, es
+     decir, el proyecto con las constantes 0.1307/0.3081. No es idéntico al
+     proyecto con nuestras constantes de 54k; ahí está el efecto aislado de la
+     normalización (Adam hasta 0.23 pp).
+
+  Revisando el texto de la Tarea 5 encontré algo más, y por eso agregué la 9.7.
+  Su interpretación cita números que no coinciden con sus propias salidas, y no
+  solo en Adam:
+  - SGD+momentum: el texto dice val_acc 0.9807 → 0.9813, y la salida guardada
+    dice 0.9803 → 0.9817.
+  - Adam con wd=0: el texto cita una val_loss de 0.0964 en la época 10, y el
+    registro guardado dice 0.0919.
+
+  Es decir, podría haber tres versiones: la del texto, la de las salidas
+  guardadas y la de hoy. La 9.7 compara 30 cifras citadas en el texto contra las
+  otras dos versiones, y el registro guardado (épocas 1, 10, 20 y 30 de las 9
+  corridas) contra la ejecución de hoy. Te paso los números cuando termine.
+
+⏺ Background command "Execute verification notebook and print new sections"
+  completed (exit code 0)
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Ya terminó, sin errores. Agrego los resultados al "Resultado observado" de la
+  sección 9 y a su encabezado.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +25 -2
+      27      "| 6 | 2026-12-03 | Fase 3: modelo, pérdida, eval/no_grad,
+          normas, ECE, matriz de confusión, reproducibilidad | OK: ver re
+          sumen de la sección |\n",
+      28      "| 7 | 2026-12-03 | Reorganización del código en `src/`: eq
+          uivalencia antes/después | ver resumen de la sección |\n",
+      29      "| 8 | 2026-12-03 | Fase 4: protocolo del grid MNIST, refer
+          encia de la Tarea 5, sanidad y reproducibilidad | ver resumen d
+          e la sección |\n",
+      30 -    "| 9 | 2026-12-03 | Control: grid MNIST con las constantes 
+         -de normalización de la Tarea 5 | ver resumen de la sección |\n"
+         -,                                                              
+      30 +    "| 9 | 2026-12-03 | Control: grid MNIST con las constantes 
+         +de la Tarea 5; semilla, split, medición de train_acc y números 
+         +del texto de la Tarea 5 | ver resumen de la sección |\n",      
+      31      "\n",
+      32      "---"
+      33     ]
+     ...
+      2810      "\n",
+      2811      "**Descartar semilla, split y código** (a petición del au
+            tor):\n",
+      2812      "- **9.4** Se ejecutan las celdas de configuración, datos
+             y modelo de la **propia Tarea 5** y se comparan contra el pr
+            oyecto: índices del split, pesos iniciales con semilla 1234 y
+             orden de los lotes en dos épocas.\n",
+      2813 -    "- **9.5** Se corren con el **código original de la Tarea
+           - 5** (su `fit`, sus optimizadores y sus constantes de normali
+           -zación) las 3 configuraciones de Adam y SGD+momentum con wd=1
+           -e-4, y se comparan época por época contra el control de 9.1. 
+           -Si coinciden, el código del proyecto equivale al de la Tarea 
+           -5 con las mismas constantes, y lo que difiera de las salidas 
+           -guardadas de la Tarea 5 viene de su ejecución original."     
+      2813 +    "- **9.5** Se corren con el **código original de la Tarea
+           + 5** (su `fit`, sus optimizadores y sus constantes de normali
+           +zación) las 3 configuraciones de Adam y SGD+momentum con wd=1
+           +e-4, y se comparan época por época contra el control de 9.1. 
+           +Si coinciden, el código del proyecto equivale al de la Tarea 
+           +5 con las mismas constantes, y lo que difiera de las salidas 
+           +guardadas de la Tarea 5 viene de su ejecución original.\n",  
+      2814 +    "\n",                                                    
+      2815 +    "**Medición de train_acc y números del texto de la Tarea 
+           +5** (a petición del autor):\n",                              
+      2816 +    "- **9.6** ¿Influye que el proyecto mida train_acc en `ev
+           +al()` al final de la época, mientras la Tarea 5 la promedia e
+           +n `train()` durante la época? Se comparan ambas mediciones en
+           + las corridas de 9.5.\n",                                    
+      2817 +    "- **9.7** Se comparan tres versiones de los números de l
+           +a Tarea 5: (a) su registro impreso guardado (épocas 1, 10, 20
+           + y 30 de las 9 corridas) contra su código ejecutado hoy, y (b
+           +) 30 cifras citadas en su texto de interpretación contra la s
+           +alida guardada y contra hoy."                                
+      2818     ]
+      2819    },
+      2820    {
+     ...
+      5285      "- **Adam con wd=1e-3:** 0.018 → 0.041 → 0.006 (no crece)
+            .\n",
+      5286      "- |Δ val_acc| en la época 30: ≤ 0.07 pp en SGD y SGD+mom
+            entum; 0.23 / 0.02 / 0.03 pp en Adam.\n",
+      5287      "\n",
+      5288 +    "**La forma de medir train_acc no cambia el entrenamiento
+           +** (9.6):\n",                                                
+      5289 +    "- El train_acc de la Tarea 5 (`train()`, promedio durant
+           +e la época) es **idéntico** en las 30 épocas a la medición `t
+           +rain()` que también guarda el proyecto (`accuracy_entrenamien
+           +to`), en las 4 corridas. La train_loss difiere ≤ 1.4e-7 (orde
+           +n de las sumas).\n",                                         
+      5290 +    "- Como val_acc y la norma también son idénticas (9.5), l
+           +a pasada extra en `eval()` del proyecto no altera la trayecto
+           +ria: va bajo `no_grad`, no actualiza pesos y no consume númer
+           +os aleatorios.\n",                                           
+      5291 +    "- Lo que sí cambia es el **valor** de train_acc y, con é
+           +l, la brecha. En la época 30, `eval()` − `train()`: +0.08 / −
+           +0.04 / +0.42 pp en Adam (wd = 0 / 1e-4 / 1e-3) y +0.01 pp en 
+           +SGD+momentum wd=1e-4. La brecha de Adam wd=1e-3 pasa de 0.011
+           +7 a 0.0160. Por eso train_acc y la brecha no se comparan cont
+           +ra la Tarea 5.\n",                                           
+      5292 +    "\n",                                                    
+      5293 +    "**Tres versiones distintas de la Tarea 5** (9.7):\n",   
+      5294 +    "- (a) **Registro guardado contra hoy** (36 líneas: 9 cor
+           +ridas × épocas 1, 10, 20 y 30):\n",                          
+      5295 +    "  - **Época 1:** coincide en todos los valores impresos 
+           +en 8 de 9 corridas. La excepción es Adam con wd=0, que ya dif
+           +iere en la época 1 (norma 17.54 contra 17.55, val_acc 0.9635 
+           +contra 0.9640).\n",                                          
+      5296 +    "  - **SGD:** coincide en todo salvo val_acc en la época 
+           +20 (≤ 0.02 pp). En la época 30 vuelve a coincidir.\n",       
+      5297 +    "  - **SGD+momentum:** difiere desde la época 10 en la cu
+           +arta cifra (val_acc ≤ 0.05 pp; norma ≤ 0.01).\n",            
+      5298 +    "  - **Adam:** difiere desde la época 10. En la época 30 
+           +la norma difiere 0.19 / 0.39 / 0.01 y val_acc −0.16 / −0.35 /
+           + +0.07 pp (wd = 0 / 1e-4 / 1e-3).\n",                        
+      5299 +    "- (b) **Texto de interpretación de la Tarea 5** (30 cifr
+           +as citadas; todos los fragmentos se encontraron literalmente 
+           +en el texto):\n",                                            
+      5300 +    "  - El texto coincide con su propia salida guardada en *
+           +*14 de 30**. Coinciden todas las cifras de SGD, las de la nor
+           +ma de SGD+momentum y la norma de Adam wd=1e-3.\n",           
+      5301 +    "  - No coinciden las de val_acc, ECE y val_loss de SGD+m
+           +omentum, ni casi todas las de Adam. Ejemplos de texto / guard
+           +ada / hoy: SGD+momentum wd=1e-4 val_acc 0.9813 / 0.9817 / 0.9
+           +812; Adam wd=0 val_loss en la época 30 0.1103 / 0.1017 / 0.12
+           +35; Adam wd=1e-3 ECE 0.0063 / 0.0056 / 0.0038.\n",           
+      5302 +    "  - Ninguna de las tres versiones coincide siempre con o
+           +tra. Hay cifras donde texto = hoy ≠ guardada (norma de Adam w
+           +d=0 en la época 1), otras donde guardada = hoy ≠ texto (val_l
+           +oss de SGD+momentum wd=1e-3) y otras donde texto = guardada ≠
+           + hoy (norma de Adam wd=1e-3). Son al menos **tres ejecuciones
+           + distintas** del mismo código.\n",                           
+      5303 +    "- Nota: \"hoy\" es el control de 9.1. En las 4 corridas 
+           +de 9.5 quedó probado que es idéntico al código original de la
+           + Tarea 5; en las otras 5 se toma por equivalencia del código.
+           +\n",                                                         
+      5304 +    "\n",                                                    
+     … +5 lines (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +2 -2
+      5293      "**Tres versiones distintas de la Tarea 5** (9.7):\n",
+      5294      "- (a) **Registro guardado contra hoy** (36 líneas: 9 cor
+            ridas × épocas 1, 10, 20 y 30):\n",
+      5295      "  - **Época 1:** coincide en todos los valores impresos
+            en 8 de 9 corridas. La excepción es Adam con wd=0, que ya dif
+            iere en la época 1 (norma 17.54 contra 17.55, val_acc 0.9635
+            contra 0.9640).\n",
+      5296 -    "  - **SGD:** coincide en todo salvo val_acc en la época 
+           -20 (≤ 0.02 pp). En la época 30 vuelve a coincidir.\n",       
+      5296 +    "  - **SGD:** coincide en todo salvo en la época 20 (val_
+           +acc ≤ 0.02 pp en las 3 corridas, y train_acc en la cuarta cif
+           +ra en wd=1e-4). En la época 30 vuelve a coincidir.\n",       
+      5297      "  - **SGD+momentum:** difiere desde la época 10 en la cu
+            arta cifra (val_acc ≤ 0.05 pp; norma ≤ 0.01).\n",
+      5298      "  - **Adam:** difiere desde la época 10. En la época 30
+            la norma difiere 0.19 / 0.39 / 0.01 y val_acc −0.16 / −0.35 /
+             +0.07 pp (wd = 0 / 1e-4 / 1e-3).\n",
+      5299      "- (b) **Texto de interpretación de la Tarea 5** (30 cifr
+            as citadas; todos los fragmentos se encontraron literalmente
+            en el texto):\n",
+      5300 -    "  - El texto coincide con su propia salida guardada en *
+           -*14 de 30**. Coinciden todas las cifras de SGD, las de la nor
+           -ma de SGD+momentum y la norma de Adam wd=1e-3.\n",           
+      5300 +    "  - El texto coincide con su propia salida guardada en *
+           +*14 de 30**. Coinciden todas las cifras de SGD, las de la nor
+           +ma y train_acc de SGD+momentum y la norma de Adam wd=1e-3.\n"
+           +,                                                            
+      5301      "  - No coinciden las de val_acc, ECE y val_loss de SGD+m
+            omentum, ni casi todas las de Adam. Ejemplos de texto / guard
+            ada / hoy: SGD+momentum wd=1e-4 val_acc 0.9813 / 0.9817 / 0.9
+            812; Adam wd=0 val_loss en la época 30 0.1103 / 0.1017 / 0.12
+            35; Adam wd=1e-3 ECE 0.0063 / 0.0056 / 0.0038.\n",
+      5302      "  - Ninguna de las tres versiones coincide siempre con o
+            tra. Hay cifras donde texto = hoy ≠ guardada (norma de Adam w
+            d=0 en la época 1), otras donde guardada = hoy ≠ texto (val_l
+            oss de SGD+momentum wd=1e-3) y otras donde texto = guardada ≠
+             hoy (norma de Adam wd=1e-3). Son al menos **tres ejecuciones
+             distintas** del mismo código.\n",
+      5303      "- Nota: \"hoy\" es el control de 9.1. En las 4 corridas
+            de 9.5 quedó probado que es idéntico al código original de la
+             Tarea 5; en las otras 5 se toma por equivalencia del código.
+            \n",
+
+  Wrote 1 memory (ctrl+o to expand)
+
+⏺ Revisé las dos cosas. Tu intuición sobre train_acc no explica las diferencias,
+  pero al revisarla apareció otro hallazgo en la Tarea 5. Agregué las pruebas a
+  la bitácora como 9.6 y 9.7; corrió completa sin errores.
+
+  1. Medir train_acc en eval() o en train() (9.6)
+
+  No explica las diferencias. El proyecto guarda las dos mediciones: la de la
+  Tarea 5 (en train(), promedio durante la época) y la "limpia" (en eval(), al
+  final de la época).
+  - En las 4 corridas, el train_acc de la Tarea 5 es idéntico en las 30 épocas a
+    nuestra medición en train().
+  - val_acc y la norma también son idénticas (9.5). La pasada extra en eval() no
+    cambia la trayectoria del entrenamiento: va sin gradientes, no actualiza
+    pesos y no consume números aleatorios.
+  - Lo que sí cambia es el valor de train_acc y, con él, la brecha. En la época
+    30, la medición limpia queda +0.08, −0.04 y +0.42 pp sobre la de la Tarea 5
+    en Adam con wd = 0, 1e-4 y 1e-3. Por ejemplo, la brecha de Adam con wd=1e-3
+    pasa de 0.0117 a 0.0160. Por eso train_acc y la brecha no se comparan contra
+    la Tarea 5.
+
+  2. ¿Verifiqué contra lo que dice el markdown? Antes no; ahora sí (9.7)
+
+  En la 9.5 comparé contra las salidas guardadas (la tabla final de la Tarea 5),
+  no contra su texto. Ahora comparé 30 cifras de su texto de interpretación,
+  todas encontradas literalmente en el texto, contra su salida guardada y contra
+  la ejecución de hoy:
+
+  ┌───────────────────────────┬───────────┐
+  │                           │ Coinciden │
+  ├───────────────────────────┼───────────┤
+  │ Texto vs. salida guardada │ 14 de 30  │
+  ├───────────────────────────┼───────────┤
+  │ Salida guardada vs. hoy   │ 14 de 30  │
+  ├───────────────────────────┼───────────┤
+  │ Texto vs. hoy             │ 14 de 30  │
+  └───────────────────────────┴───────────┘
+
+  - SGD: las tres versiones coinciden en todo.
+  - SGD+momentum y Adam: difieren. Ejemplos (texto / guardada / hoy):
+    - SGD+momentum, wd=1e-4, val_acc: 0.9813 / 0.9817 / 0.9812
+    - Adam, wd=0, val_loss en la época 30: 0.1103 / 0.1017 / 0.1235
+    - Adam, wd=1e-3, ECE: 0.0063 / 0.0056 / 0.0038
+  - Ninguna versión coincide siempre con otra: hay cifras en las que solo
+    coinciden texto y hoy, otras en las que solo coinciden guardada y hoy, y
+    otras en las que solo coinciden texto y guardada. Son al menos tres
+    ejecuciones distintas del mismo código.
+
+  También comparé el registro impreso de la Tarea 5 (épocas 1, 10, 20 y 30 de
+  las 9 corridas) contra la ejecución de hoy:
+  - Época 1: todo coincide en 8 de 9 corridas. La excepción es Adam con wd=0,
+    que ya difiere desde la época 1.
+  - SGD: solo difiere en la cuarta cifra en la época 20, y en la época 30 vuelve
+    a coincidir.
+  - SGD+momentum: difiere desde la época 10, como mucho 0.05 pp.
+  - Adam: difiere desde la época 10 y la diferencia crece hasta la época 30.
+
+  Decisión registrada: la referencia del proyecto sigue siendo la salida
+  guardada, no el texto. La anoté en la bitácora y en la memoria del proyecto.
+  Si quieres usar otra referencia, dime.
+
+  Un detalle de alcance: "hoy" es nuestro control. En 4 corridas está probado
+  que es idéntico al código original de la Tarea 5; en las otras 5 lo supongo
+  porque el código es equivalente.
+
+  Los detalles están en verificacion.ipynb (verificacion/verificacion.ipynb),
+  sección 9: encabezado, celdas 9.6 y 9.7, y el "Resultado observado". La
+  interpretación queda pendiente de ti.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Me llama la atención que el ECE del momentum baja y vuelve a subir con WD.
+  Revisa la forma en que estas calculando el ECE
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La implementación coincide con la definición estándar. Ahora busco en la
+  bitácora qué configuraciones del grid están disponibles para reentrenar las
+  tres de SGD+momentum y obtener sus logits. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ La implementación de ECE en src/metricas.py coincide con la definición
+  estándar, y ya concordaba con la Tarea 5 a ~1e-9. Aun así, haré una revisión
+  completa en la sección 10 de la bitácora, con reimplementación, descomposición
+  en sobreconfianza y subconfianza, sensibilidad al número de bins y bootstrap.
+  · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +286
+      28      "| 7 | 2026-12-03 | Reorganización del código en `src/`: eq
+          uivalencia antes/después | ver resumen de la sección |\n",
+      29      "| 8 | 2026-12-03 | Fase 4: protocolo del grid MNIST, refer
+          encia de la Tarea 5, sanidad y reproducibilidad | ver resumen d
+          e la sección |\n",
+      30      "| 9 | 2026-12-03 | Control: grid MNIST con las constantes
+          de la Tarea 5; semilla, split, medición de train_acc y números
+          del texto de la Tarea 5 | ver resumen de la sección |\n",
+      31 +    "| 10 | 2026-12-03 | ECE: revisión del cálculo y del patrón
+         + no monótono con weight decay | ver resumen de la sección |\n",
+      32      "\n",
+      33      "---"
+      34     ]
+     ...
+      5312      "\n",
+      5313      "---"
+      5314     ]
+      5315 +  },                                                         
+      5316 +  {                                                          
+      5317 +   "cell_type": "markdown",                                  
+      5318 +   "id": "0443adef",                                         
+      5319 +   "metadata": {},                                           
+      5320 +   "source": [                                               
+      5321 +    "## 10. ECE: revisión del cálculo y del patrón no monóton
+           +o con weight decay\n",                                       
+      5322 +    "\n",                                                    
+      5323 +    "**Pregunta del autor.** En SGD+momentum, el ECE baja de 
+           +wd=0 a wd=1e-4 y vuelve a subir con wd=1e-3 (0.0070 → 0.0063 
+           +→ 0.0069). ¿Es un problema del cálculo?\n",                  
+      5324 +    "\n",                                                    
+      5325 +    "Antecedentes: en 6.6 y 9.5, la función del proyecto ya c
+           +oincidía con la de la Tarea 5 a ~1e-9. Además, la salida guar
+           +dada de la Tarea 5 muestra el mismo patrón (0.0071 → 0.0055 →
+           + 0.0076).\n",                                                
+      5326 +    "\n",                                                    
+      5327 +    "| | Verificación | Por qué importa |\n",                
+      5328 +    "|---|---|---|\n",                                       
+      5329 +    "| 10.1 | Se vuelven a entrenar las 9 corridas del grid M
+           +NIST: los logits de validación son los de la **última época**
+           + y el ECE coincide con el CSV | El ECE se calcula sobre el mo
+           +delo y el conjunto correctos |\n",                           
+      5330 +    "| 10.2 | **Reimplementación independiente** en NumPy flo
+           +at64 (sin `src`), con los dos criterios de borde (l, u] y [l,
+           + u), y con `sklearn.calibration.calibration_curve` | Descarta
+           + un error en el código del proyecto |\n",                    
+      5331 +    "| 10.3 | Consistencia interna de los bins: conteos suman
+           + 6000, fracciones suman 1, cada confianza media cae dentro de
+           + su bin | Descarta errores de asignación a bins |\n",        
+      5332 +    "| 10.4 | Descomposición del ECE por bin y por signo: **s
+           +obreconfianza** (conf > acc) vs **subconfianza** (acc > conf)
+           + | El ECE usa valor absoluto: un mismo valor puede venir de e
+           +rrores en direcciones opuestas |\n",                         
+      5333 +    "| 10.5 | Sensibilidad: ECE con 10, 15, 20 y 30 bins, con
+           + bins de igual masa, y otras medidas de calibración (NLL, Bri
+           +er) | Si el patrón depende del número de bins, es un artefact
+           +o del estimador |\n",                                        
+      5334 +    "| 10.6 | Bootstrap pareado (2000 remuestreos de los 6000
+           + ejemplos de validación): intervalos del ECE y de las diferen
+           +cias entre wd | Con ~98% de accuracy hay pocos errores: ¿las 
+           +diferencias son distinguibles del ruido de muestreo? |\n",   
+      5335 +    "| 10.7 | Diagramas de confiabilidad de las 3 corridas de
+           + SGD+momentum | Ver dónde está el error de calibración |\n"  
+      5336 +   ]                                                         
+      5337 +  },                                                         
+      5338 +  {                                                          
+      5339 +   "cell_type": "code",                                      
+      5340 +   "execution_count": null,                                  
+      5341 +   "id": "0502e8f9",                                         
+      5342 +   "metadata": {},                                           
+      5343 +   "outputs": [],                                            
+      5344 +   "source": [                                               
+     … +258 lines (ctrl+o to expand)
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Antes de ejecutar los ~17 minutos completos, pruebo las celdas nuevas con
+  logits sintéticos para no perder la corrida por un error tonto.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The code works (synthetic data, numbers meaningless). Now the full run.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La bitácora completa se está ejecutando con la nueva sección 10 (unos 17
+  minutos: vuelve a entrenar las 9 corridas para obtener sus logits). Te paso
+  los resultados cuando termine.
+
+❯ <ide_selection>The user selected the lines 12 to 12 from
+  /Users/main/Documents/ciencia_de_datos/final-aprendizaje-profundo-jamv/tareas
+  /Tarea5_Solucion.ipynb:
+  la val_loss tiene forma de U (0.0964 en la época 10 → 0.1103 en la 30)
+  mientras la val_acc sigue subiendo (0.9788 → 0.9808)
+
+  This may or may not be related to the current task.</ide_selection>
+
+❯ En la corrida del experimiento, para Adam se sostiene el mismo patron de
+  sobreajuste de confianza "la val_loss tiene forma de U (0.0964 en la época 10
+  → 0.1103 en la 30) mientras la val_acc sigue subiendo (0.9788 → 0.9808)" ?
+
+  Dame la tabla para revisar esto
+
+⏺ Mientras termina la bitácora, saco la tabla del historial que guardó el
+  proyecto (resultados/fase4_grid_mnist_historial.csv), sin volver a entrenar.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Sí, el patrón se sostiene en Adam con wd=0, con dos matices: el mínimo de la
+  val_loss llega antes (época 6) y la curva es bastante ruidosa. Te dejo las
+  tablas, todas sobre validación y con datos del CSV de la Fase 4, sin volver a
+  entrenar.
+
+  1. La afirmación de la Tarea 5, en sus tres versiones y en nuestro proyecto
+  (Adam wd=0)
+
+  ┌─────────────────────────────┬─────────────────────┬────────────────────┐
+  │           Versión           │ val_loss época 10 → │ val_acc época 10 → │
+  │                             │          30         │         30         │
+  ├─────────────────────────────┼─────────────────────┼────────────────────┤
+  │ Texto de la Tarea 5         │ 0.0964 → 0.1103     │ 0.9788 → 0.9808    │
+  ├─────────────────────────────┼─────────────────────┼────────────────────┤
+  │ Salida guardada de la Tarea │ 0.0919 → 0.1017     │ 0.9762 → 0.9813    │
+  │  5                          │                     │                    │
+  ├─────────────────────────────┼─────────────────────┼────────────────────┤
+  │ Tarea 5 ejecutada hoy       │ 0.0877 → 0.1235     │ 0.9783 → 0.9797    │
+  │ (control)                   │                     │                    │
+  ├─────────────────────────────┼─────────────────────┼────────────────────┤
+  │ Proyecto (constantes de     │ 0.0891 → 0.1194     │ 0.9790 → 0.9820    │
+  │ 54k)                        │                     │                    │
+  └─────────────────────────────┴─────────────────────┴────────────────────┘
+
+  2. Las tres corridas de Adam en el proyecto, cada 5 épocas
+
+  Corrida: Adam wd=0
+  val_loss
+  ép. 1: 0.1276
+  5: 0.0792
+  10: 0.0891
+  15: 0.0979
+  20: 0.1058
+  25: 0.0990
+  30: 0.1194
+  Mínimo de val_loss: ép. 6 (0.0690)
+  Máximo de val_acc: ép. 25 (0.9825)
+  ────────────────────────────────────────
+  Corrida:
+  val_acc
+  ép. 1: 0.9620
+  5: 0.9743
+  10: 0.9790
+  15: 0.9792
+  20: 0.9793
+  25: 0.9825
+  30: 0.9820
+  Mínimo de val_loss:
+  Máximo de val_acc:
+  ────────────────────────────────────────
+  Corrida: Adam wd=1e-4
+  val_loss
+  ép. 1: 0.1295
+  5: 0.0760
+  10: 0.0832
+  15: 0.0972
+  20: 0.0811
+  25: 0.0762
+  30: 0.0975
+  Mínimo de val_loss: ép. 6 (0.0693)
+  Máximo de val_acc: ép. 28 (0.9803)
+  ────────────────────────────────────────
+  Corrida:
+  val_acc
+  ép. 1: 0.9627
+  5: 0.9750
+  10: 0.9787
+  15: 0.9722
+  20: 0.9790
+  25: 0.9800
+  30: 0.9752
+  Mínimo de val_loss:
+  Máximo de val_acc:
+  ────────────────────────────────────────
+  Corrida: Adam wd=1e-3
+  val_loss
+  ép. 1: 0.1377
+  5: 0.0871
+  10: 0.0844
+  15: 0.0804
+  20: 0.0767
+  25: 0.0830
+  30: 0.0760
+  Mínimo de val_loss: ép. 17 (0.0678)
+  Máximo de val_acc: ép. 17 (0.9795)
+  ────────────────────────────────────────
+  Corrida:
+  val_acc
+  ép. 1: 0.9593
+  5: 0.9723
+  10: 0.9753
+  15: 0.9743
+  20: 0.9768
+  25: 0.9762
+  30: 0.9768
+  Mínimo de val_loss:
+  Máximo de val_acc:
+
+  Como referencia, las otras corridas:
+  - SGD+momentum: el mínimo de val_loss cae entre las épocas 16 y 20. Después se
+    mantiene casi plana: con wd=0 va de 0.0636 a 0.0665 en la época 30.
+  - SGD sin momentum: la val_loss baja en las 30 épocas.
+
+  Lo que muestran los datos
+  - Adam wd=0:
+    - La val_loss toca su mínimo en la época 6 (0.0690) y desde ahí tiende a
+      subir, con saltos grandes: 0.1303 en la época 19, 0.0990 en la 25 y 0.1573
+      en la 28. No es una U suave.
+    - La val_acc sube de 0.9800 en la época 6 a 0.9820 en la 30, también con
+      oscilaciones (entre 0.9747 y 0.9825).
+    - En el mismo tramo, la norma pasa de 27.9 a 55.8 y la pérdida de train
+      limpio baja de 0.0163 a 0.0022.
+  - Adam wd=1e-4: el mínimo de val_loss también está en la época 6 y luego sube,
+    pero la val_acc no sigue subiendo: cae a 0.9752 en la última época, en la
+    que tiene su val_loss más alta.
+  - Adam wd=1e-3: no hay U. La val_loss toca su mínimo en la época 17 (0.0678) y
+    queda en 0.0760 en la época 30.
+  - La época 10 que cita la Tarea 5 no es el mínimo de la val_loss en ninguna de
+    las versiones que podemos revisar. En el proyecto, el mínimo está en la
+    época 6.
+
+  No guardé este análisis en la bitácora porque la sección 10 (ECE) se está
+  ejecutando y sobrescribe el archivo al terminar. Cuando acabe, agrego esta
+  tabla como sección 11, con las 30 épocas de Adam wd=0, que ya tengo
+  calculadas. ¿También quieres esta tabla en las observaciones de la Fase 4 del
+  notebook del proyecto?
+
+⏺ Background command "Execute full verification log and print section 10
+  outputs" completed (exit code 0)
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Ya terminó, sin errores. Antes de reportar, reviso la figura de 10.7.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Los resultados de la sección 10 ya están y el diagrama se ve bien. Ahora
+  redacto el "Resultado observado" y agrego la sección 11 con la tabla de Adam,
+  leyendo solo el CSV sin volver a correr el entrenamiento. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     verificacion/verificacion.ipynb
+
+⏺ Revisé el cálculo del ECE: está bien calculado. El "rebote" de SGD+momentum
+  con wd=1e-3 tiene otra explicación: el error cambia de dirección, de
+  sobreconfianza a subconfianza, y además la diferencia está dentro del ruido.
+  Todo está en la sección 10 de la bitácora, que se ejecutó completa sin
+  errores.
+
+  1. El cálculo (10.1–10.3)
+  - Comparé el ECE del proyecto con tres implementaciones independientes: NumPy
+    en float64 con bins (l, u], NumPy con bins [l, u) y
+    sklearn.calibration_curve. La diferencia máxima es de 9.7e-8.
+  - Se calcula con los logits de la última época sobre los 6000 ejemplos de
+    validación, y coincide con el CSV en las 9 corridas.
+  - Los bins son consistentes: los conteos suman 6000, las fracciones suman 1 y
+    cada confianza media cae dentro de su bin.
+
+  2. Lo que el ECE no muestra: el signo (10.4)
+
+  ┌──────────────┬────────┬─────────────────┬───────────────┬───────────────┐
+  │              │        │     Aporte      │    Aporte     │ Confianza −   │
+  │ SGD+momentum │  ECE   │ sobreconfianza  │ subconfianza  │   accuracy    │
+  │              │        │                 │               │   (global)    │
+  ├──────────────┼────────┼─────────────────┼───────────────┼───────────────┤
+  │ wd=0         │ 0.0070 │ 0.0068          │ 0.0002        │ +0.0067       │
+  ├──────────────┼────────┼─────────────────┼───────────────┼───────────────┤
+  │ wd=1e-4      │ 0.0063 │ 0.0059          │ 0.0004        │ +0.0054       │
+  ├──────────────┼────────┼─────────────────┼───────────────┼───────────────┤
+  │ wd=1e-3      │ 0.0069 │ 0.0002          │ 0.0066        │ −0.0064       │
+  └──────────────┴────────┴─────────────────┴───────────────┴───────────────┘
+
+  El ECE suma valores absolutos. Con wd = 0 y 1e-4 casi todo el error es
+  sobreconfianza. Con wd=1e-3 casi todo es subconfianza: en el diagrama 10.7,
+  las barras quedan por encima de la diagonal. Lo mismo pasa con Adam wd=1e-3
+  (−0.0022) y con SGD sin momentum, que es subconfiado con los tres wd.
+
+  3. Sensibilidad y ruido (10.5–10.6)
+  - Número de bins: el patrón "baja y sube" se repite con 10 bins, con 20 bins y
+    con bins de igual masa, pero no con 30 bins (0.0074 / 0.0075 / 0.0079).
+  - Otras métricas: la NLL baja de forma monótona (0.0665 / 0.0635 / 0.0629); el
+    Brier baja y sube.
+  - Bootstrap pareado (2000 remuestreos): en SGD+momentum, los intervalos de las
+    diferencias incluyen el 0:
+    - wd=1e-4 − wd=0: −0.0007, intervalo [−0.0024, 0.0013]
+    - wd=1e-3 − wd=1e-4: +0.0006, intervalo [−0.0035, 0.0051]
+  - Diferencias que sí salen del ruido: SGD wd=1e-3 tiene un ECE más alto, y
+    Adam wd=1e-3 uno más bajo, que sus contrapartes con wd = 0 y 1e-4.
+
+  Una propuesta: en las tablas de calibración del reporte, agregar el signo de
+  confianza − accuracy junto al ECE. Lo dejé anotado como pendiente de tu
+  aprobación. Implicaría una columna más en tabla_resumen.
+
+  Sección 11: agregué la tabla de Adam que te mostré antes: val_loss y val_acc
+  cada 5 épocas, más las 30 épocas de Adam wd=0. Como solo lee el CSV, la
+  ejecuté como celda autocontenida en lugar de volver a correr los 17 minutos;
+  quedó anotado en su markdown.
+
+  Sigue pendiente lo de antes: ¿quieres esa tabla también en las observaciones
+  de la Fase 4 del notebook del proyecto?
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ No necesito que agregues la tabla, me basto con ver los resultados. Sobre el
+  signo en las tablas de calibración, me parece adecuado agreagrlo.
+
+  Igual ya agregué la inteprepretación de los resultados, leeela y ayudame a
+  verificar que los número están bien.
+
+⏺ Primero leo tu interpretación.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Ahora reviso cada cifra de tu interpretación contra el CSV.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Encontré algunos detalles en tu interpretación. Antes de pasártelos,
+  implemento la columna del signo y lanzo las ejecuciones, porque tardan.
+
+⏺ Update(src/metricas.py)
+  ⎿  Added 12 lines
+       96                    * (bins_no_vacios["accuracy"] - bins_no_vaci
+           os["confianza_media"]).abs()).sum())
+       97 
+       98 
+       99 +def confianza_menos_accuracy(estadisticas: pd.DataFrame) -> fl
+          +oat:                                                          
+      100 +    """Confianza media − accuracy sobre todos los ejemplos: el
+          + signo que el ECE no muestra.                                 
+      101 +                                                              
+      102 +    Positivo = sobreconfianza (el modelo confía más de lo que 
+          +acierta);                                                     
+      103 +    negativo = subconfianza. Equivale a Σ_b (|B_b|/N)·(conf(B_
+          +b) − acc(B_b)),                                               
+      104 +    es decir, el ECE sin el valor absoluto.                   
+      105 +    """                                                       
+      106 +    bins_no_vacios = estadisticas[estadisticas["ejemplos"] > 0
+          +]                                                             
+      107 +    return float((bins_no_vacios["fraccion"]                  
+      108 +                  * (bins_no_vacios["confianza_media"] - bins_
+          +no_vacios["accuracy"])).sum())                                
+      109 +                                                              
+      110 +                                                              
+      111  def matriz_confusion(logits: torch.Tensor, etiquetas: torch.Te
+           nsor, numero_clases: int = 10) -> np.ndarray:
+      112      """Matriz de confusión de conteos: filas = clase real, col
+           umnas = clase predicha."""
+      113      predicciones = logits.argmax(dim=1)
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import re…)
+  ⎿  Updated src/entrenamiento.py +5 -3
+      14  import torch.optim as optim
+      15  from torch.utils.data import DataLoader
+      16 
+      17 -from src.metricas import (NUMERO_BINS_ECE, error_calibracion_es
+         -perado, estadisticas_calibracion,                              
+      18 -                          matriz_confusion, metricas_desde_logi
+         -ts, norma_gradiente, norma_parametros)                         
+      17 +from src.metricas import (NUMERO_BINS_ECE, confianza_menos_accu
+         +racy, error_calibracion_esperado,                              
+      18 +                          estadisticas_calibracion, matriz_conf
+         +usion, metricas_desde_logits, norma_gradiente,                 
+      19 +                          norma_parametros)                    
+      20 
+      21 
+      22  def construir_optimizador(configuracion, parametros, momentum: 
+          float) -> optim.Optimizer:
+     ...
+      114 
+      115      Devuelve:
+      116          dict con "historial" (8 series por época), "metricas_f
+           inales" (última
+      116 -        época + ECE), "estadisticas_calibracion" y "matriz_con
+          -fusion" (sobre                                                
+      117 +        época + ECE y su signo, confianza − accuracy), "estadi
+          +sticas_calibracion" y "matriz_confusion" (sobre               
+      118          validación), "logits_validacion", "etiquetas_validacio
+           n",
+      119          "estado_modelo" (pesos finales en CPU) y "duracion_seg
+           undos".
+      120      """
+     ...
+      154          "norma_parametros": historial["norma_parametros"][-1],
+      155          "norma_gradiente": historial["norma_gradiente"][-1],
+      156          "ece": error_calibracion_esperado(estadisticas),
+      157 +        "confianza_menos_accuracy": confianza_menos_accuracy(e
+          +stadisticas),   # signo: + sobre, − subconfianza              
+      158      }
+      159      if frecuencia_reporte:
+      160          print(f"   [{nombre}] listo en {duracion:.1f}s | ECE={
+           metricas_finales['ece']:.4f}")
+  ⎿  Updated src/reportes.py +4
+      49      EPOCAS_PROMEDIO_FINAL épocas: una columna informativa que m
+          uestra si la
+      50      elección depende de la época exacta en que se detuvo el ent
+          renamiento.
+      51 
+      52 +    Junto al ECE va confianza_menos_accuracy, el signo que el E
+         +CE no muestra:                                                 
+      53 +    positivo = sobreconfianza, negativo = subconfianza.        
+      54 +                                                               
+      55      Parámetros:
+      56          resultados: lista de salidas de ejecutar_experimento (c
+          ada una con "configuracion").
+      57          numero_ejemplos_completo: tamaño del train completo, pa
+          ra la columna N
+     ...
+      81              "norma_parametros": round(metricas["norma_parametro
+          s"], 2),
+      82              "norma_gradiente": round(metricas["norma_gradiente"
+          ], 4),
+      83              f"ECE({numero_bins} bins)": round(metricas["ece"],
+          4),
+      84 +            "confianza_menos_accuracy": round(metricas["confian
+         +za_menos_accuracy"], 4),                                       
+      85          })
+      86      return pd.DataFrame(filas)
+
+⏺ Bash(cp resultados/fase4_grid_mnist_resumen.csv
+      verificacion/referencias/fase4_grid_mnist_resumen_antes_del_signo.csv
+      cp resultados/fase4_grid_mnist_historial.csv ve…)
+  ⎿  Created verificacion/referencias/fase4_grid_mnist_historial_antes_del_
+     signo.csv +271
+        1 +nombre,epoca,perdida_entrenamiento,accuracy_entrenamiento,perd
+          +ida_entrenamiento_limpio,accuracy_entrenamiento_limpio,perdida
+          +_validacion,accuracy_validacion,norma_parametros,norma_gradien
+          +te                                                            
+        2 +SGD wd=0,1,0.779294994212963,0.8190185185185185,0.416939318180
+          +08423,0.8882037037037037,0.4169662594795227,0.8928333333333334
+          +,13.465968132019043,1.2265368999463122                        
+        3 +SGD wd=0,2,0.36580400028935184,0.8983703703703704,0.3287533521
+          +6522217,0.906537037037037,0.3326668441295624,0.909333333333333
+          +3,13.581748962402344,1.0062640583345674                       
+        4 +SGD wd=0,3,0.31013255931712963,0.9120185185185186,0.2909030914
+          +3066406,0.9179259259259259,0.2943805754184723,0.919,13.6581077
+          +5756836,0.9897621480209567                                    
+        5 +SGD wd=0,4,0.27883210358796295,0.9212962962962963,0.2646713554
+          +8591614,0.9251851851851852,0.2704467177391052,0.92566666666666
+          +66,13.722474098205566,0.966618325473008                       
+        6 +SGD wd=0,5,0.25597419343171296,0.9276851851851852,0.2434642761
+          +9457245,0.9312407407407407,0.25051048398017883,0.9306666666666
+          +666,13.779911994934082,0.9430928162488892                     
+        7 +SGD wd=0,6,0.23694634331597222,0.9330740740740741,0.2270106524
+          +2290497,0.9355185185185185,0.23521995544433594,0.9348333333333
+          +333,13.834437370300293,0.9065755690443572                     
+        8 +SGD wd=0,7,0.22102504701967593,0.9378518518518518,0.2120842039
+          +5851135,0.9402962962962963,0.22219844162464142,0.9388333333333
+          +333,13.887187957763672,0.8912386781231487                     
+        9 +SGD wd=0,8,0.20692541956018518,0.9418518518518518,0.1985041201
+          +1146545,0.9442777777777778,0.20959167182445526,0.9416666666666
+          +667,13.938862800598145,0.8777554046486227                     
+       10 +SGD wd=0,9,0.1945669849537037,0.9455370370370371,0.18677164614
+          +200592,0.9473148148148148,0.19861352443695068,0.94366666666666
+          +67,13.989534378051758,0.8624213340723119                      
+       11 +SGD wd=0,10,0.18318677662037036,0.9484444444444444,0.176328331
+          +23207092,0.9507407407407408,0.1890595704317093,0.949,14.039106
+          +369018555,0.8329610960178465                                  
+       12 +SGD wd=0,11,0.17315874565972222,0.9512777777777778,0.166295051
+          +57470703,0.9536111111111111,0.17935240268707275,0.951166666666
+          +6667,14.087838172912598,0.816697324056761                     
+       13 +SGD wd=0,12,0.1642394748263889,0.9537222222222222,0.1580336540
+          +9374237,0.9556296296296296,0.17193002998828888,0.954,14.135530
+          +471801758,0.8071756227321535                                  
+       14 +SGD wd=0,13,0.15617720992476852,0.9559074074074074,0.150205254
+          +55474854,0.9581481481481482,0.1655842512845993,0.9545,14.18189
+          +811706543,0.7948185346702829                                  
+       15 +SGD wd=0,14,0.14858445457175926,0.9583148148148148,0.143553197
+          +38388062,0.9601481481481482,0.15898162126541138,0.956,14.22762
+          +680053711,0.776661009585123                                   
+       16 +SGD wd=0,15,0.1418729293258102,0.9604444444444444,0.1368156224
+          +489212,0.9618703703703704,0.15321201086044312,0.95833333333333
+          +34,14.272294044494629,0.7679616919061019                      
+       17 +SGD wd=0,16,0.13571659794560184,0.9621481481481482,0.131023228
+          +16848755,0.9638148148148148,0.14793282747268677,0.9595,14.3159
+          +34181213379,0.7573900991141513                                
+       18 +SGD wd=0,17,0.13022841616030092,0.9636851851851852,0.125616654
+          +753685,0.9653148148148148,0.14368760585784912,0.96133333333333
+          +34,14.358683586120605,0.7582412647410026                      
+       19 +SGD wd=0,18,0.12495538556134259,0.9654259259259259,0.121020667
+          +25492477,0.9663888888888889,0.13989214599132538,0.962,14.40049
+          +1714477539,0.7464059404852266                                 
+       20 +SGD wd=0,19,0.12015537290219908,0.9670185185185185,0.116757214
+          +06936646,0.9684074074074074,0.1365806609392166,0.9626666666666
+          +667,14.441360473632812,0.7402237444692313                     
+       21 +SGD wd=0,20,0.11555000361689814,0.9685370370370371,0.111695989
+          +96639252,0.9698888888888889,0.13136529922485352,0.963166666666
+          +6666,14.481657028198242,0.728700104482931                     
+       22 +SGD wd=0,21,0.1115491626880787,0.9697407407407408,0.1078958213
+          +3293152,0.9709814814814814,0.12879729270935059,0.964,14.521267
+          +890930176,0.7255646764384627                                  
+       23 +SGD wd=0,22,0.10759403030960649,0.9712962962962963,0.104065254
+          +33063507,0.9721666666666666,0.125740647315979,0.9645,14.560368
+          +537902832,0.7144212767976155                                  
+       24 +SGD wd=0,23,0.10391254340277778,0.9722222222222222,0.100303865
+          +96918106,0.9733148148148149,0.12271248549222946,0.965666666666
+          +6667,14.598594665527344,0.7099772087205642                    
+       25 +SGD wd=0,24,0.10040870044849537,0.9728888888888889,0.097564101
+          +21917725,0.9740740740740741,0.12033440917730331,0.966166666666
+          +6666,14.636173248291016,0.7009545638097971                    
+       26 +SGD wd=0,25,0.09723273835358796,0.974,0.09389302134513855,0.97
+          +53518518518518,0.11742446571588516,0.9675,14.672866821289062,0
+          +.6977483378767402                                             
+       27 +SGD wd=0,26,0.09414503761574074,0.9752407407407407,0.091056667
+          +26827621,0.9759074074074074,0.11480732262134552,0.968666666666
+          +6667,14.709508895874023,0.6861243225386923                    
+       28 +SGD wd=0,27,0.09123914026331019,0.9757037037037037,0.088543668
+          +38932037,0.9767592592592592,0.11371250450611115,0.968166666666
+          +6666,14.745208740234375,0.6828852648983634                    
+       29 +SGD wd=0,28,0.08842304144965278,0.9766296296296296,0.085881501
+          +43623352,0.977462962962963,0.11038359254598618,0.9683333333333
+          +334,14.780647277832031,0.6749088233116114                     
+       30 +SGD wd=0,29,0.08590193684895833,0.9771851851851852,0.083321794
+          +86751556,0.9783703703703703,0.10852396488189697,0.97,14.815325
+          +736999512,0.6732440243400104                                  
+       31 +SGD wd=0,30,0.08336867042824074,0.9781851851851852,0.080889627
+          +33745575,0.9788518518518519,0.10647626966238022,0.969166666666
+          +6666,14.84953498840332,0.6604344517133812                     
+       32 +SGD wd=0.0001,1,0.7793757233796297,0.819037037037037,0.4170386
+          +1951828003,0.8881851851851852,0.4170643985271454,0.89283333333
+          +33334,13.46045207977295,1.226506093102044                     
+       33 +SGD wd=0.0001,2,0.3659122540509259,0.8983703703703704,0.328872
+          +02501296997,0.9065555555555556,0.33278000354766846,0.909333333
+          +3333333,13.57076358795166,1.0060878952532584                  
+       34 +SGD wd=0.0001,3,0.31026435908564814,0.912,0.29105207324028015,
+          +0.9179259259259259,0.2945178747177124,0.919,13.641671180725098
+          +,0.9894631191452533                                           
+       35 +SGD wd=0.0001,4,0.27899636501736114,0.9212777777777778,0.26485
+          +25536060333,0.9251851851851852,0.27061304450035095,0.925666666
+          +6666666,13.700610160827637,0.9662752558269772                 
+       36 +SGD wd=0.0001,5,0.2561670826099537,0.9276851851851852,0.243676
+          +12600326538,0.9311666666666667,0.2507001459598541,0.9303333333
+          +333333,13.75263786315918,0.9427031747537766                   
+       37 +SGD wd=0.0001,6,0.23716505714699074,0.933037037037037,0.227250
+          +50151348114,0.9355185185185185,0.23543883860111237,0.934833333
+          +3333333,13.801774024963379,0.9060834550179576                 
+       38 +SGD wd=0.0001,7,0.22127430555555555,0.9377777777777778,0.21235
+          +55988073349,0.9402037037037037,0.22244341671466827,0.938666666
+          +6666666,13.849137306213379,0.8907603765550948                 
+       39 +SGD wd=0.0001,8,0.2072054759837963,0.9417962962962962,0.198799
+          +4760274887,0.9442037037037037,0.20985357463359833,0.9416666666
+          +666667,13.895440101623535,0.8773010398539322                  
+       40 +SGD wd=0.0001,9,0.19487174479166666,0.9454444444444444,0.18709
+          +266185760498,0.9472222222222222,0.19889920949935913,0.9435,13.
+          +940759658813477,0.8619438279861522                            
+     … +231 lines (ctrl+o to expand)
+  ⎿  Created
+     verificacion/referencias/fase4_grid_mnist_resumen_antes_del_signo.csv
+     +10
+       1 +nombre,dataset,optimizador,lr,weight_decay,N,aumento,dropout,tr
+         +ain_acc,val_acc,val_acc_promedio_ultimas_5,brecha,val_loss,norm
+         +a_parametros,norma_gradiente,ECE(15 bins)                      
+       2 +SGD wd=0,MNIST,SGD,0.01,0.0,54000,False,0.0,0.9789,0.9692,0.968
+         +9,0.0097,0.1065,14.85,0.6604,0.0135                            
+       3 +SGD wd=0.0001,MNIST,SGD,0.01,0.0001,54000,False,0.0,0.9787,0.96
+         +92,0.9687,0.0096,0.1069,14.69,0.6601,0.0131                    
+       4 +SGD wd=0.001,MNIST,SGD,0.01,0.001,54000,False,0.0,0.9775,0.9688
+         +,0.9679,0.0086,0.1114,13.35,0.6591,0.0173                      
+       5 +SGD+momentum wd=0,MNIST,SGD+momentum,0.01,0.0,54000,False,0.0,1
+         +.0,0.9808,0.9801,0.0191,0.0665,18.65,0.0978,0.007              
+       6 +SGD+momentum wd=0.0001,MNIST,SGD+momentum,0.01,0.0001,54000,Fal
+         +se,0.0,1.0,0.9805,0.9803,0.0195,0.0635,17.13,0.1247,0.0063     
+       7 +SGD+momentum wd=0.001,MNIST,SGD+momentum,0.01,0.001,54000,False
+         +,0.0,0.9983,0.9812,0.9808,0.0171,0.0629,10.51,0.3357,0.0069    
+       8 +Adam wd=0,MNIST,Adam,0.001,0.0,54000,False,0.0,0.9994,0.982,0.9
+         +791,0.0174,0.1194,55.84,0.1039,0.0133                          
+       9 +Adam wd=0.0001,MNIST,Adam,0.001,0.0001,54000,False,0.0,0.9941,0
+         +.9752,0.9779,0.0189,0.0975,22.85,0.255,0.0128                  
+      10 +Adam wd=0.001,MNIST,Adam,0.001,0.001,54000,False,0.0,0.9914,0.9
+         +768,0.9759,0.0145,0.076,11.3,0.4704,0.0051                     
+  ⎿  Updated verificacion/verificacion.ipynb +52 -1
+      30      "| 9 | 2026-12-03 | Control: grid MNIST con las constantes
+          de la Tarea 5; semilla, split, medición de train_acc y números
+          del texto de la Tarea 5 | ver resumen de la sección |\n",
+      31      "| 10 | 2026-12-03 | ECE: revisión del cálculo y del patrón
+           no monótono con weight decay | Cálculo correcto; el rebote de
+          SGD+momentum wd=1e-3 es subconfianza y está dentro del ruido |\
+          n",
+      32      "| 11 | 2026-12-04 | Adam: val_loss en U mientras val_acc s
+          ube (afirmación de la Tarea 5) | ver tabla de la sección |\n",
+      33 +    "| 12 | 2026-12-04 | Columna nueva: signo de la calibración
+         + (confianza − accuracy) | ver resumen de la sección |\n",      
+      34      "\n",
+      35      "---"
+      36     ]
+     ...
+      7148      "  - Adam wd=1e-3 respecto a wd = 0 y 1e-4: −0.0082 y −0.
+            0077.\n",
+      7149      "- Los intervalos de cada ECE son asimétricos: el valor o
+            bservado queda cerca del extremo inferior (p. ej. SGD+momentu
+            m wd=0: 0.0070 [0.0052, 0.0106]).\n",
+      7150      "\n",
+      7150 -    "**Decisión:** no se cambia el cálculo. Para los diagrama
+           -s y las tablas de calibración del reporte, se reporta junto a
+           -l ECE el signo de confianza − accuracy, porque el ECE solo no
+           - lo muestra. *(Propuesta pendiente de aprobación del autor.)*
+           -\n",                                                         
+      7151 +    "**Decisión:** no se cambia el cálculo. Para los diagrama
+           +s y las tablas de calibración del reporte, se reporta junto a
+           +l ECE el signo de confianza − accuracy, porque el ECE solo no
+           + lo muestra. *(Aprobado por el autor el 2026-12-04; implement
+           +ado y verificado en la sección 12.)*\n",                     
+      7152      "\n",
+      7153      "**Para el reporte (pendiente de interpretación del autor
+            ):** el \"rebote\" del ECE de SGD+momentum con wd=1e-3 coinci
+            de con un cambio de sobreconfianza a subconfianza, y sus dife
+            rencias con wd = 0 y 1e-4 están dentro del ruido de muestreo
+            de 6000 ejemplos.\n",
+      7154      "\n",
+     ...
+      7803      "display(historial_adam[[\"perdida_validacion\", \"accura
+            cy_validacion\", \"perdida_entrenamiento_limpio\",\n",
+      7804      "                        \"accuracy_entrenamiento_limpio\
+            ", \"norma_parametros\"]].round(4))\n"
+      7805     ]
+      7806 +  },                                                         
+      7807 +  {                                                          
+      7808 +   "cell_type": "markdown",                                  
+      7809 +   "id": "f041466b",                                         
+      7810 +   "metadata": {},                                           
+      7811 +   "source": [                                               
+      7812 +    "## 12. Columna nueva: signo de la calibración (confianza
+           + − accuracy)\n",                                             
+      7813 +    "\n",                                                    
+      7814 +    "**Qué se verifica.** A petición del autor, la tabla resu
+           +men incluye `confianza_menos_accuracy` junto al ECE (positivo
+           + = sobreconfianza, negativo = subconfianza). Se calcula en `s
+           +rc/metricas.py` a partir de los mismos bins del ECE.\n",     
+      7815 +    "\n",                                                    
+      7816 +    "| | Verificación | Por qué importa |\n",                
+      7817 +    "|---|---|---|\n",                                       
+      7818 +    "| 12.1 | El valor del proyecto coincide con un cálculo i
+           +ndependiente (NumPy float64: confianza media − accuracy, sin 
+           +bins) en las 9 corridas de 10.1 | La suma por bins sin valor 
+           +absoluto debe ser exactamente la diferencia global |\n",     
+      7819 +    "| 12.2 | El CSV de la Fase 4 regenerado: la columna nuev
+           +a coincide con 12.1 y **todas las demás columnas y el histori
+           +al son idénticos** a la versión anterior (`verificacion/refer
+           +encias/*_antes_del_signo.csv`) | Agregar una columna no debe 
+           +cambiar ningún resultado |\n"                                
+      7820 +   ]                                                         
+      7821 +  },                                                         
+      7822 +  {                                                          
+      7823 +   "cell_type": "code",                                      
+      7824 +   "execution_count": null,                                  
+      7825 +   "id": "d927f086",                                         
+      7826 +   "metadata": {},                                           
+      7827 +   "outputs": [],                                            
+     … +31 lines (ctrl+o to expand)
+
+⏺ Ejecuto ahora el notebook, que regenera el CSV con la columna nueva, y luego
+  la bitácora; tardará unos 25 minutos. Mientras tanto no toques
+  proyecto_final.ipynb, porque nbconvert lo reescribe al terminar, aunque tu
+  interpretación queda guardada. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Mientras corre, te paso la revisión de los números de tu interpretación,
+  contra el CSV de la Fase 4 y la bitácora.
+
+  Errores (números que no coinciden)
+
+  1. SGD+momentum, punto 2: escribiste "el val_acc pasa de 0.9808 a 0.9812 con
+     wd=1e-4". Con wd=1e-4 la val_acc es 0.9805; el 0.9812 es de wd=1e-3. La
+     secuencia completa es 0.9808 → 0.9805 → 0.9812 para wd = 0, 1e-4 y 1e-3.
+     Con wd=1e-4 baja un poco; no sube.
+  2. Mejor val_acc, punto 1: escribiste "ECE=0.013". El valor es 0.0133. Lo
+     demás de la interpretación usa 4 decimales.
+
+  Números correctos, con un matiz de hecho
+
+  3. "val_loss en forma de U (0.0891 en la época 10 → 0.1194 en la 30)": las dos
+     cifras son correctas, pero la época 10 no es el fondo de la U. El mínimo
+     está en la época 6 (0.0690), y en la época 10 la curva ya va subiendo.
+     Además, la val_acc no "sigue subiendo" de forma continua: oscila (máximo de
+     0.9825 en la época 25). Si quieres describir la U con su fondo, serían
+     0.0690 en la época 6 → 0.1194 en la 30, y la val_acc 0.9800 → 0.9820 en el
+     mismo tramo.
+  4. "La caída de la norma conforme aumenta el WD": correcto, y verificado en
+     ambos casos (8.5).
+  5. SGD, "wd=1e-3 es la peor de las tres":
+     - Por val_acc es correcto, pero por solo 0.04 pp (0.9692 / 0.9692 /
+       0.9688).
+     - Por ECE la diferencia sí es clara: 0.0173 contra 0.0135 y 0.0131, con el
+       intervalo del bootstrap lejos de 0 (10.6).
+     - La norma de SGD baja 10% (14.85 → 13.35), contra 44% en SGD+momentum.
+  6. Adam, "tres veces la de SGD+momentum": 55.84 / 18.65 = 2.99 frente a
+     SGD+momentum con wd=0. Correcto.
+  7. Adam, "subir wd empeora la accuracy y mejora la calibración":
+     - El ECE baja de forma monótona: 0.0133 → 0.0128 → 0.0051.
+     - La val_acc de la última época no baja de forma monótona: 0.9820 → 0.9752
+       → 0.9768.
+     - El promedio de las últimas 5 épocas sí baja de forma monótona: 0.9791 →
+       0.9779 → 0.9759.
+     - Según el bootstrap, de wd=0 a wd=1e-4 la diferencia de ECE es ruido. Solo
+       la de wd=1e-3 es clara.
+  8. "Cientos de veces": 0.0009 → 0.29 (~330×) y 0.0024 → 1.01 (~420×).
+     Correcto. Un dato complementario: SGD+momentum tampoco amplifica (≤
+     0.0024).
+
+  Hechos de la bitácora que tocan tu argumento (para que tú decidas)
+
+  - La cita de la Tarea 5 sobre wd·θ amplificado: el mecanismo que describe solo
+    actúa con wd > 0. Sin embargo, la mayor amplificación medida (9.3) ocurre
+    en Adam con wd=0, donde ese término no existe. Con wd=1e-3, la amplificación
+    no crece (0.018 → 0.006).
+  - El ambiente como posible causa: el notebook de la Tarea 5 indica el kernel
+    spyder-env. Además, su texto y sus salidas guardadas no coinciden entre sí
+    (16 de 30 cifras distintas, sección 9.7), así que hubo al menos tres
+    ejecuciones distintas. No mencionas esto, y podría respaldar tu hipótesis.
+  - El ECE de SGD+momentum, que "baja y vuelve a subir": según la sección 10,
+    con wd=1e-3 el error cambia de sobreconfianza a subconfianza (+0.0067,
+    +0.0054, −0.0064), y las diferencias entre los tres están dentro del ruido.
+    La columna nueva del signo lo va a mostrar en la tabla.
+  - Adam wd=0: "sobreajuste de confianza" coincide con la descomposición: 0.0132
+    de su ECE de 0.0133 es sobreconfianza. En cambio, Adam con wd=1e-3 es
+    ligeramente subconfiado (−0.0022).
+
+  Erratas
+
+  "Tambiémn", "metrica" (métrica), "paqueterias" (paqueterías), "un misma
+  perturbación", "esta subajustado" (está), "caida" (caída), y "difieren con los
+  escritos" (difieren de los escritos).
+
+  Cuando terminen las ejecuciones te confirmo la columna nueva y agrego el signo
+  a mis observaciones de la Fase 4. Tu celda de interpretación no la toco.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Listo, ya corregí la interpretación, vuelvela a leer y dime si encuentras
+  algo
+
+⏺ Antes de leerla, reviso si la ejecución sigue en curso: nbconvert reescribe
+  proyecto_final.ipynb al terminar y podría pisar tu edición.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Revisé la versión corregida. Todos los números están bien: coinciden con el
+  CSV y con la bitácora, incluidas las correcciones (0.0133; 0.9808 → 0.9805 →
+  0.9812; 0.0690 en la época 6 → 0.1194; 0.9800 → 0.9820).
+
+  Solo quedan detalles de forma:
+  - Acentos: "estadisticas" → estadísticas, "se verifico" → se verificó,
+    "tomando como validos" → válidos.
+  - Faltan espacios en **...ECE=0.0133**(Tarea 5 y en con wd=0)y el.
+  - En el punto 2, la frase "con wd=1e-4 baja un poco; no sube." quedó pegada
+    después de la secuencia y suena a nota. Podrías integrarla, por ejemplo:
+    "pasa de 0.9808 a 0.9805 con wd=1e-4 y a 0.9812 con wd=1e-3".
+
+  Dos observaciones de la revisión anterior siguen como estaban; si decidiste
+  dejarlas así, es tu criterio:
+  - "Subir wd empeora la accuracy" no vale para la última época de Adam (0.9820
+    → 0.9752 → 0.9768); sí vale para el promedio de las últimas 5.
+  - La cita sobre wd·θ no aplica a Adam con wd=0, que es donde más crece la
+    perturbación.
+
+  Tu edición no se perdió: el proyecto terminó de ejecutarse antes de que
+  guardaras, y el archivo conserva tanto tu texto como las salidas nuevas con la
+  columna confianza_menos_accuracy. La bitácora sigue corriendo en segundo
+  plano, pero no toca proyecto_final.ipynb. Cuando termine, te confirmo la
+  sección 12 y agrego el signo a la celda de observaciones de la Fase 4. Esa
+  celda es mía, no la de tu interpretación; si tienes el notebook abierto, el
+  IDE te pedirá recargarlo.
+⏺ Background command "Rerun project notebook then verification log" completed
+  (exit code 0)
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Todo salió sin errores y la sección 12 confirma la columna nueva. Agrego el
+  resultado a la bitácora y el signo a mis observaciones de la Fase 4.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +6
+      2103      "- **Por val_acc promedio de las últimas 5 épocas** (colu
+            mna informativa): SGD+momentum con wd=1e-3 (0.9808), seguida
+            de SGD+momentum con wd=1e-4 (0.9803) y SGD+momentum con wd=0
+            (0.9801). Adam con wd=0, la ganadora por val_acc de la última
+             época, queda cuarta con este criterio (0.9791): su última ép
+            oca (0.9820) está 0.29 pp arriba de su promedio de las última
+            s 5. En las corridas de SGD y SGD+momentum, la diferencia ent
+            re la última época y el promedio de las últimas 5 es de 0.09
+            pp o menos. En Adam es de 0.29 / −0.27 / 0.09 pp para wd = 0
+            / 1e-4 / 1e-3.\n",
+      2104      "- **Por ECE:** Adam con wd=1e-3 (0.0051). En la Tarea 5
+            fue SGD+momentum con wd=1e-4 (0.0055), con Adam wd=1e-3 en se
+            gundo lugar (0.0056).\n",
+      2105      "\n",
+      2106 +    "**Signo de la calibración** (columna `confianza_menos_ac
+           +curacy`; positivo = sobreconfianza, negativo = subconfianza),
+           + para wd = 0 / 1e-4 / 1e-3:\n",                              
+      2107 +    "- SGD: −0.0117 / −0.0122 / −0.0157 (subconfiado en las t
+           +res).\n",                                                    
+      2108 +    "- SGD+momentum: +0.0067 / +0.0054 / −0.0064. Con wd=1e-3
+           + cambia de signo: su ECE (0.0069) es casi todo subconfianza, 
+           +mientras que el de wd = 0 y 1e-4 es casi todo sobreconfianza 
+           +(bitácora, 10.4).\n",                                        
+      2109 +    "- Adam: +0.0131 / +0.0119 / −0.0022.\n",                
+      2110 +    "- En SGD+momentum, las diferencias de ECE entre los tres
+           + weight decays están dentro del ruido de muestreo de los 6000
+           + ejemplos de validación (bootstrap, bitácora 10.6).\n",      
+      2111 +    "\n",                                                    
+      2112      "**Norma de los parámetros.** Dentro de cada optimizador,
+             la norma final baja al subir el weight decay:\n",
+      2113      "- SGD: 14.85 → 14.69 → 13.35.\n",
+      2114      "- SGD+momentum: 18.65 → 17.13 → 10.51.\n",
+  ⎿  Updated verificacion/verificacion.ipynb +17 -1
+      30      "| 9 | 2026-12-03 | Control: grid MNIST con las constantes
+          de la Tarea 5; semilla, split, medición de train_acc y números
+          del texto de la Tarea 5 | ver resumen de la sección |\n",
+      31      "| 10 | 2026-12-03 | ECE: revisión del cálculo y del patrón
+           no monótono con weight decay | Cálculo correcto; el rebote de
+          SGD+momentum wd=1e-3 es subconfianza y está dentro del ruido |\
+          n",
+      32      "| 11 | 2026-12-04 | Adam: val_loss en U mientras val_acc s
+          ube (afirmación de la Tarea 5) | ver tabla de la sección |\n",
+      33 -    "| 12 | 2026-12-04 | Columna nueva: signo de la calibración
+         - (confianza − accuracy) | ver resumen de la sección |\n",      
+      33 +    "| 12 | 2026-12-04 | Columna nueva: signo de la calibración
+         + (confianza − accuracy) | OK: coincide con cálculo independient
+         +e; el resto del CSV no cambia |\n",                            
+      34      "\n",
+      35      "---"
+      36     ]
+     ...
+      7990      "print(\"     columna del CSV = 12.1 (4 decimales):\",\n"
+            ,
+      7991      "      all(columna_csv[fila[\"corrida\"]] == round(fila[\
+            "proyecto\"], 4) for fila in filas_signo))\n"
+      7992     ]
+      7993 +  },                                                         
+      7994 +  {                                                          
+      7995 +   "cell_type": "markdown",                                  
+      7996 +   "id": "934c9fc1",                                         
+      7997 +   "metadata": {},                                           
+      7998 +   "source": [                                               
+      7999 +    "**Resultado observado.**\n",                            
+      8000 +    "- **12.1:** en las 9 corridas, `confianza_menos_accuracy
+           +` del proyecto coincide con el cálculo independiente (confian
+           +za media − accuracy en float64, sin bins). La diferencia máxi
+           +ma es de 9.8e-8 (float32 contra float64).\n",                
+      8001 +    "- **12.2:** el CSV regenerado solo agrega la columna `co
+           +nfianza_menos_accuracy`. Las demás columnas del resumen y el 
+           +historial completo son **idénticos** a la versión anterior, y
+           + la columna nueva coincide con 12.1 a 4 decimales.\n",       
+      8002 +    "- Valores (wd = 0 / 1e-4 / 1e-3):\n",                   
+      8003 +    "  - SGD: −0.0117 / −0.0122 / −0.0157.\n",               
+      8004 +    "  - SGD+momentum: +0.0067 / +0.0054 / −0.0064.\n",      
+      8005 +    "  - Adam: +0.0131 / +0.0119 / −0.0022.\n",              
+      8006 +    "\n",                                                    
+      8007 +    "**Decisión:** la columna queda en `tabla_resumen` para t
+           +odas las fases siguientes.\n"                                
+      8008 +   ]                                                         
+      8009    }
+      8010   ],
+      8011   "metadata": {
+
+⏺ La columna del signo ya está implementada y verificada.
+
+  - Código: agregué confianza_menos_accuracy en src/metricas.py y pasa por
+    entrenar_y_medir hasta tabla_resumen. El valor positivo indica
+    sobreconfianza y el negativo, subconfianza. Desde ahora aparece en todas las
+    tablas resumen.
+  - Verificación (bitácora, sección 12):
+    - Coincide con un cálculo independiente en float64: diferencia máxima de
+      9.8e-8.
+    - El CSV regenerado de la Fase 4 solo agrega esa columna. Las demás columnas
+      y el historial completo son idénticos a la versión anterior. Antes de
+      regenerarlo guardé una copia de referencia en verificacion/referencias/.
+  - Proyecto: agregué a mis observaciones de la Fase 4 (celda "Observaciones")
+    los valores del signo, el cambio de signo de SGD+momentum con wd=1e-3 y que
+    sus diferencias de ECE están dentro del ruido. Tu celda de interpretación no
+    la toqué. Si tienes el notebook abierto, recárgalo.
+
+  Con esto, la Fase 4 queda lista para tu visto bueno. Antes de empezar la Fase
+  5 (grid en Fashion-MNIST) te recomiendo hacer el corte de la transcripción: yo
+  copio el .jsonl a transcripcion/ y actualizo el README, y tú haces /export y
+  tu commit. ¿Lo hago?
+
+❯ <ide_selection>The user selected the lines 14 to 14 from
+  /Users/main/Documents/ciencia_de_datos/final-aprendizaje-profundo-jamv/notebo
+  oks/proyecto_final.ipynb:
+  También
+
+  This may or may not be related to the current task.</ide_selection>
+
+❯ Me suena raro lo que mencionas de que ""Subir wd empeora la accuracy" no vale
+  para la última época de Adam (0.9820 → 0.9752 → 0.9768)." Esta raro que está
+  conclusión de la tarea no se sostenga. Estoy empezando a considerar si vale
+  la pena quedarme directamente con la normalización usando los 60 k en vez de
+  los 54 k, qué opinas?
+
+⏺ Te recomiendo no cambiar. Cambiar a las constantes de 60k no recupera esa
+  conclusión de la Tarea 5. Ya lo probamos en la sección 9.1: el control corre
+  el grid con las constantes de 60k (0.1307/0.3081) y la val_acc de Adam en la
+  última época tampoco baja de forma monótona.
+
+  ┌─────────────────────────────┬────────┬─────────┬─────────┬──────────────┐
+  │ Adam, val_acc en la época   │  wd=0  │ wd=1e-4 │ wd=1e-3 │  ¿Baja al    │
+  │             30              │        │         │         │  subir wd?   │
+  ├─────────────────────────────┼────────┼─────────┼─────────┼──────────────┤
+  │ Proyecto (54k)              │ 0.9820 │ 0.9752  │ 0.9768  │ No           │
+  ├─────────────────────────────┼────────┼─────────┼─────────┼──────────────┤
+  │ Control (60k, las           │ 0.9797 │ 0.9750  │ 0.9765  │ No           │
+  │ constantes de la Tarea 5)   │        │         │         │              │
+  ├─────────────────────────────┼────────┼─────────┼─────────┼──────────────┤
+  │ Código de la Tarea 5        │ 0.9797 │ 0.9750  │ 0.9765  │ No           │
+  │ ejecutado hoy (9.5)         │        │         │         │              │
+  ├─────────────────────────────┼────────┼─────────┼─────────┼──────────────┤
+  │ Salida guardada de la Tarea │ 0.9813 │ 0.9785  │ 0.9758  │ Sí           │
+  │  5                          │        │         │         │              │
+  └─────────────────────────────┴────────┴─────────┴─────────┴──────────────┘
+
+  Con las constantes de 60k seguirías en la misma situación. Además, el cambio
+  te costaría algo:
+  1. Rompería la especificación congelada y tendrías que marcarlo como
+     corrección.
+  2. Metodológicamente es peor: las constantes de 60k incluyen validación. Usar
+     solo train fue una decisión explícita tuya, la misma que pide la
+     especificación.
+
+  Lo que sí explica el patrón, según los datos:
+  - Adam oscila mucho entre épocas. Con wd=0, la val_acc se mueve entre 0.9747 y
+    0.9825 en las últimas 20 épocas. La diferencia entre wd=1e-4 y wd=1e-3 en
+    la última época (0.16 pp) es menor que esa oscilación.
+  - La salida guardada de la Tarea 5 es una sola ejecución con una sola semilla,
+    y ni siquiera su propio texto coincide con ella (sección 9.7). Que ahí
+    bajara de forma monótona pudo depender de esa ejecución.
+  - Con una medida menos ruidosa, la conclusión sí se sostiene en el proyecto:
+    el promedio de las últimas 5 épocas baja de forma monótona (0.9791 → 0.9779
+    → 0.9759). Ese es un buen argumento para tu interpretación.
+
+  Mi recomendación: quedarte con 54k. En la interpretación puedes decir que la
+  conclusión "más wd, menos accuracy" en Adam se sostiene con el promedio de las
+  últimas 5 épocas, pero no con la última época sola, por la oscilación de
+  Adam. Ese matiz también te sirve para la Fase 5: la ganadora se elige por la
+  val_acc de la última época, y en Adam esa medida es ruidosa.
+
+  Una opción de mayor alcance sería repetir las corridas de Adam con varias
+  semillas. Separaría el efecto del wd del ruido, pero cambia la especificación
+  (una sola semilla) y no creo que valga la pena ahora. Solo la menciono por si
+  te interesa.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Okay, me parece adecuado, ya me siento más tranquilo con la decisión de
+  mantener los 54k. Le hice unos últimos ajustes a la intepretación, dime como
+  la ves y si consideras que es suficiente para pasar a la siguiente fase
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La interpretación está bien y los números siguen siendo correctos. El cambio
+  que agregaste sobre wd = 0 está bien fundamentado en los datos, y el punto 4
+  recoge el matiz del promedio. Antes de cerrar la fase hay que corregir una
+  cosa:
+
+  Para corregir
+  - Frase incompleta: "ya que se verifico con distintas corridas que los números
+    escritos." La frase se corta. Supongo que querías decir algo como: "…que
+    los números escritos en el texto de la Tarea 5 no coinciden con sus salidas
+    guardadas ni con su código ejecutado hoy (al menos tres ejecuciones
+    distintas)".
+
+  Opcional
+  - Punto 4 sin cifras: el resto de la interpretación cita números. Aquí serían:
+    promedio de las últimas 5 épocas 0.9791 → 0.9779 → 0.9759, contra la última
+    época 0.9820 → 0.9752 → 0.9768.
+  - Calibración de Adam: en la versión anterior decías que subir wd mejora la
+    calibración (ECE 0.0133 → 0.0128 → 0.0051) y ahora no aparece. Si lo quieres
+    de vuelta: solo la mejora con wd=1e-3 es distinguible del ruido.
+  - Punto 2: la frase del ECE ("baja y vuelve a subir…, pero su val_acc cierra
+    en 0.9812") no saca ninguna conclusión. Si quieres cerrarla, tienes el
+    cambio de signo (de sobreconfianza a subconfianza con wd=1e-3) y el hecho de
+    que las diferencias están dentro del ruido.
+  - Erratas: "se verifico" → se verificó; "varación" → variación. Faltan
+    espacios en **(Tarea 5 y en wd=0)y`.
+
+  ¿Alcanza para pasar a la Fase 5? Sí, una vez que completes la frase cortada.
+  La calibración cumplió su objetivo:
+  - El código reproduce a la Tarea 5 donde es reproducible (SGD y SGD+momentum).
+  - Las diferencias en Adam quedaron explicadas con evidencia, no con
+    suposiciones.
+  - Tenemos dos aprendizajes para Fashion-MNIST: la última época es ruidosa en
+    Adam, y el ECE necesita su signo.
+
+  Cuando me confirmes, cierro la Fase 4: la marco en el plan, copio la
+  transcripción a transcripcion/ y actualizo su README, para que hagas /export y
+  tu commit. Después arranco la Fase 5.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Ya hice la mayoría de las corrreciones, ayudame a arreglar las erratas y dame
+  una idea para escribir la conclusión del punto 2 de la frase de ece
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +7 -7
+      2139     "source": [
+      2140      "### Interpretación\n",
+      2141      "\n",
+      2142 -    "Los resultados difieren de los escritos y obtenidos en e
+           -l notebook de la `Tarea_5_Solucion.ipynb`. Aunque las variaci
+           -ones son muy modestas, cambia la configuración ganadora tanto
+           - al usar la métrica de ECE como `val_acc`.\n",               
+      2142 +    "Los resultados difieren de los escritos y obtenidos en e
+           +l notebook de la `Tarea5_Solucion.ipynb`. Aunque las variacio
+           +nes son muy modestas, cambia la configuración ganadora tanto 
+           +al usar la métrica de ECE como `val_acc`.\n",                
+      2143      "\n",
+      2144 -    " 1. **Mejor val_acc: Adam wd=0 → val_acc=0.9820, ECE=0.0
+           -133**(Tarea 5: SGD+momentum wd=1e-4, val_acc=0.9817, ECE=0.00
+           -55)\n",                                                      
+      2145 -    " 2. **Mejor ECE: Adam wd=0.001 → ECE=0.0051, val_acc=0.9
+           -768**  (Tarea 5: SGD+momentum con wd=0.0001 -> ECE=0.0055 (va
+           -l_acc=0.9817))\n",                                           
+      2144 +    " 1. **Mejor val_acc: Adam wd=0 → val_acc=0.9820, ECE=0.0
+           +133** (Tarea 5: SGD+momentum wd=1e-4, val_acc=0.9817, ECE=0.0
+           +055)\n",                                                     
+      2145 +    " 2. **Mejor ECE: Adam wd=0.001 → ECE=0.0051, val_acc=0.9
+           +768** (Tarea 5: SGD+momentum con wd=0.0001 -> ECE=0.0055 (val
+           +_acc=0.9817))\n",                                            
+      2146      "\n",
+      2147 -    "Se corrieron varias pruebas para verificar si esta difer
+           -encia proviene del cambio que se hizo al normalizar con estad
+           -ísticas de solo train (54k en vez de 60k). Las pruebas mostra
+           -ron que una misma perturbación diminuta casi no mueve a SGD, 
+           -mientras que en Adam con `wd=0` y `1e-4` crece cientos de vec
+           -es a lo largo del entrenamiento. La diferencia en parte puede
+           - venir de esto, pero no la explica del todo. También se verif
+           -icó que no fueran problemas de split o de semilla y se conclu
+           -yó que no lo son con distintas pruebas. Una posible razón de 
+           -este cambio puede ser el ambiente virtual (versión de paquete
+           -rías) ya que se verifico con distintas corridas que los númer
+           -os escritos en el texto de la Tarea 5 no coinciden con sus sa
+           -lidas guardadas ni con su código ejecutado hoy (al menos tres
+           - ejecuciones distintas). Otra razón, aunque menos probable po
+           -rque la varación más grande en Adam es sin weight decay, se s
+           -ostiene en la misma advertencia de la tarea de que \"en PyTor
+           -ch `weight_decay` se implementa sumando `wd·θ` **al gradiente
+           -**, y Adam después divide ese gradiente por `√v̂` (la raíz del
+           - segundo momento estimado). Para un parámetro con gradiente d
+           -e datos pequeño, `√v̂` también es pequeño, así que el término 
+           -`wd·θ` sale **amplificado**: el mismo `wd=1e-3` encoge mucho 
+           -más agresivamente bajo Adam que bajo SGD, y de forma desigual
+           - entre parámetros.\". \n",                                   
+      2147 +    "Se corrieron varias pruebas para verificar si esta difer
+           +encia proviene del cambio que se hizo al normalizar con estad
+           +ísticas de solo train (54k en vez de 60k). Las pruebas mostra
+           +ron que una misma perturbación diminuta casi no mueve a SGD, 
+           +mientras que en Adam con `wd=0` y `1e-4` crece cientos de vec
+           +es a lo largo del entrenamiento. La diferencia en parte puede
+           + venir de esto, pero no la explica del todo. También se verif
+           +icó que no fueran problemas de split o de semilla y se conclu
+           +yó que no lo son con distintas pruebas. Una posible razón de 
+           +este cambio puede ser el ambiente virtual (versión de paquete
+           +rías) ya que se verificó con distintas corridas que los númer
+           +os escritos en el texto de la Tarea 5 no coinciden con sus sa
+           +lidas guardadas ni con su código ejecutado hoy (al menos tres
+           + ejecuciones distintas). Otra razón, aunque menos probable po
+           +rque la variación más grande en Adam es sin weight decay, se 
+           +sostiene en la misma advertencia de la tarea de que \"en PyTo
+           +rch `weight_decay` se implementa sumando `wd·θ` **al gradient
+           +e**, y Adam después divide ese gradiente por `√v̂` (la raíz de
+           +l segundo momento estimado). Para un parámetro con gradiente 
+           +de datos pequeño, `√v̂` también es pequeño, así que el término
+           + `wd·θ` sale **amplificado**: el mismo `wd=1e-3` encoge mucho
+           + más agresivamente bajo Adam que bajo SGD, y de forma desigua
+           +l entre parámetros\".\n",                                    
+      2148      "\n",
+      2149      "Ahora bien, tomando como válidos los resultados dadas la
+            s pruebas, podemos confirmar algunos hechos. En ambos experim
+            entos con MNIST (tarea y proyecto) se sostiene la caída de la
+             norma conforme aumenta el WD. \n",
+      2150 -    "1. Para SGD el weight decay es casi irrelevante, el camb
+           -io en la norma es muy leve (`SGD: 14.85 → 14.69 → 13.35`.), d
+           -emostrando de nuevo que el modelo está subajustado y que el r
+           -egularizador empeora las cosas (`wd=1e-3` es la peor de las t
+           -res). \n",                                                   
+      2151 -    "2. Para Momentum, aquí sí hay sobreajuste (`train_acc = 
+           -1.0000` con `wd=0`)y el `val_acc` pasa de `0.9808 a 0.9805` c
+           -on `wd=1e-4` y a `0.9812` con `wd=1e-3`. Sin embargo, el ECE 
+           -baja y vuelve a subir (`0.0070 → 0.0063 → 0.0069`), pero su v
+           -al_acc cierra en `0.9812`. \n",                              
+      2150 +    "1. Para SGD el weight decay es casi irrelevante, el camb
+           +io en la norma es muy leve (`SGD: 14.85 → 14.69 → 13.35`), de
+           +mostrando de nuevo que el modelo está subajustado y que el re
+           +gularizador empeora las cosas (`wd=1e-3` es la peor de las tr
+           +es). \n",                                                    
+      2151 +    "2. Para Momentum, aquí sí hay sobreajuste (`train_acc = 
+           +1.0000` con `wd=0`) y el `val_acc` pasa de `0.9808 a 0.9805` 
+           +con `wd=1e-4` y a `0.9812` con `wd=1e-3`. Sin embargo, el ECE
+           + baja y vuelve a subir (`0.0070 → 0.0063 → 0.0069`), pero su 
+           +val_acc cierra en `0.9812`. \n",                             
+      2152      "3. Para Adam, sin weight decay, Adam infla la norma hast
+            a `55.84`, **tres veces** la de SGD+momentum, y produce el pa
+            trón clásico de sobreajuste de confianza: la `val_loss` tiene
+             forma de U (`0.0690` en la época 6 → `0.1194` en la 30) **mi
+            entras la `val_acc` sigue subiendo** (`0.9800 → 0.9820`). \n"
+            ,
+      2153      "4. En Adam, también se sostiene la conclusión \"más wd,
+            menos accuracy\", aunque solo con el promedio de las últimas
+            5 épocas, no con la última época sola. Promedio de las última
+            s 5 épocas `0.9791 → 0.9779 → 0.9759`, contra la última época
+             `0.9820 → 0.9752 → 0.9768`. \n",
+      2154 -    "5. Finalmente, también se sostiene el hecho que a mayor 
+           -WD, menor ECE en Adam ya que con `wd=1e-3` el ECE cae más de 
+           -la mitad y cierra en `0.0051`. "                             
+      2154 +    "5. Finalmente, también se sostiene el hecho de que a may
+           +or WD, menor ECE en Adam ya que con `wd=1e-3` el ECE cae más 
+           +de la mitad y cierra en `0.0051`. "                          
+      2155     ]
+      2156    },
+      2157    {
+
+⏺ Corregí las erratas en tu celda de interpretación. No cambié nada de
+  contenido:
+  - El nombre del archivo: Tarea_5_Solucion.ipynb → Tarea5_Solucion.ipynb, que
+    es como se llama en tareas/.
+  - Espacios después de ** en los puntos 1 y 2 (y quité uno doble), y en `wd=0`)
+    y.
+  - "verifico" → verificó; "varación" → variación.
+  - Un punto suelto en 13.35`.) y la puntuación doble al cerrar la cita (.".  →
+    ".).
+  - "el hecho que" → "el hecho de que".
+
+  Si tenías el notebook abierto, recárgalo.
+
+  Idea para cerrar la frase del ECE en el punto 2. Puedes armarla con tres
+  ideas:
+
+  1. Qué esconde el "rebote": el ECE suma valores absolutos, así que no
+     distingue la dirección del error. Con el signo se ve que SGD+momentum pasa
+     de sobreconfianza (+0.0067 con wd=0 y +0.0054 con wd=1e-4) a subconfianza
+     (−0.0064 con wd=1e-3). El ECE no "empeora" con wd=1e-3: el error cruza al
+     otro lado de la diagonal, y el valor absoluto lo registra como un rebote.
+  2. Una posible causa, para que la valides tú: con wd=1e-3 la norma cae 44%
+     (18.65 → 10.51). Pesos más chicos producen logits más chicos y, por lo
+     tanto, probabilidades menos extremas. Eso es consistente con el paso a
+     subconfianza. Es tu interpretación; los datos de la norma y del signo la
+     respaldan.
+  3. Cuánto pesa: las diferencias de ECE entre los tres valores de wd están
+     dentro del ruido de muestreo (bootstrap, bitácora 10.6). En SGD+momentum,
+     el weight decay cambia de forma clara la dirección de la descalibración,
+     pero no su magnitud.
+
+  Por ejemplo, el cierre podría quedar así: "…pero el rebote del ECE no indica
+  peor calibración: con wd=1e-3 el modelo pasa de sobreconfiado a subconfiado
+  (+0.0067 → +0.0054 → −0.0064), consistente con la caída de la norma (18.65 →
+  10.51), y las diferencias de magnitud están dentro del ruido de muestreo."
+  Ajústalo a tu estilo.
+
+  Cuando lo tengas, me avisas para cerrar la Fase 4: la marco en el plan y hago
+  el corte de la transcripción.
+
+❯ Listo. ya quedó la sección corregida. Sigamos con la fase 5
+
+⏺ Cierro la Fase 4 (plan y corte de la transcripción) y reviso qué dice el plan
+  para la Fase 5.
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Bash(cp ~/.claude/projects/-Users-main-Documents-ciencia-de-datos-final-aprend
+      izaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8.jsonl
+      transcripcion/sesion_1_c…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     transcripcion/sesion_1_cce227c1-5f18-450b-849d-3a1928ec5ca8.jsonl
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      ruta = "transcripcion/README.md"…)
+  ⎿  Updated transcripcion/README.md +1
+      12  | Fecha | Sesión | Hasta dónde llega |
+      13  |---|---|---|
+      14  | 2026-12-03 | 1 (`cce227c1`) | Fases 1–3 del plan y reorganiza
+          ción del código en `src/` |
+      15 +| 2026-12-04 | 1 (`cce227c1`) | Fase 4 (calibración en MNIST) c
+         +ompleta: controles de normalización, semilla, split y medición 
+         +de train_acc; tres versiones de la Tarea 5; revisión del ECE y 
+         +columna del signo; interpretación del autor |                  
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Ya tengo todo lo necesario: el corte de la transcripción está copiado y la
+  predicción (a) sale textual de la especificación. Escribo la sección 7 del
+  proyecto.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +152
+      2154      "5. Finalmente, también se sostiene el hecho de que a may
+            or WD, menor ECE en Adam ya que con `wd=1e-3` el ECE cae más
+            de la mitad y cierra en `0.0051`. "
+      2155     ]
+      2156    },
+      2157 +  {                                                          
+      2158 +   "cell_type": "markdown",                                  
+      2159 +   "id": "dd104055",                                         
+      2160 +   "metadata": {},                                           
+      2161 +   "source": [                                               
+      2162 +    "## 7. Experimento 2 (inciso a): grid optimizador × weigh
+           +t decay en Fashion-MNIST\n",                                 
+      2163 +    "\n",                                                    
+      2164 +    "**Objetivo.** Repetir en Fashion-MNIST el grid calibrado
+           + en MNIST (sección 6) y elegir la **configuración ganadora**,
+           + que será la base de los experimentos siguientes (pocos datos
+           +, dropout y test).\n",                                       
+      2165 +    "\n",                                                    
+      2166 +    "**Configuración.** La misma de la sección 6. El único ca
+           +mpo que cambia respecto a cada corrida de MNIST es el `datase
+           +t`. La normalización usa las constantes de los 54k de train d
+           +e Fashion-MNIST (sección 3.2).\n",                           
+      2167 +    "\n",                                                    
+      2168 +    "**Criterio de selección** (especificación): la mayor **v
+           +al_acc de la última época**. Como columnas informativas tambi
+           +én se reportan la val_acc promedio de las últimas 5 épocas, e
+           +l ECE y su signo (confianza − accuracy). En MNIST, la última 
+           +época de Adam resultó ruidosa (sección 6).\n",               
+      2169 +    "\n",                                                    
+      2170 +    "**Predicción** (textual de la especificación):\n",      
+      2171 +    "> Esperaría que se mantengan parcialmente las conclusion
+           +es del grid de la tarea 5. Supongo que el mejor optimizador s
+           +eguirá siendo Adam o Momentum con WD igual a 0.001. Entre cor
+           +ridas, a medida que aumente el valor de WD, en Adam espero ve
+           +r una reducción de la norma mucho más agresiva que en Momentu
+           +m, en SGD espero que la norma casi no cambie porque seguramen
+           +te el modelo esté subajustando.\n",                          
+      2172 +    "\n",                                                    
+      2173 +    "> Finalmente, creo que el resultado de ECE apuntaría a u
+           +n modelo sobreconfiado, particularmente cuando el optimizador
+           + sea Adam. Sería interesante observar que se repita el patrón
+           + de ECE para Adam y que termine siendo el más bajo de todas l
+           +as configuraciones cuando el WD sea 0.001, como sucedió con M
+           +NIST.\n"                                                     
+      2174 +   ]                                                         
+      2175 +  },                                                         
+      2176 +  {                                                          
+      2177 +   "cell_type": "code",                                      
+      2178 +   "execution_count": null,                                  
+      2179 +   "id": "bf7e4241",                                         
+      2180 +   "metadata": {},                                           
+      2181 +   "outputs": [],                                            
+      2182 +   "source": [                                               
+      2183 +    "# ======================================================
+           +======================\n",                                   
+      2184 +    "# 7.1 Grid optimizador × weight decay en Fashion-MNIST (
+           +9 corridas)\n",                                              
+      2185 +    "# ======================================================
+           +======================\n",                                   
+      2186 +    "# Misma base que MNIST; el único cambio es el dataset (s
+           +e verifica en la bitácora).\n",                              
+      2187 +    "configuracion_base_fashion = replace(configuracion_base_
+           +mnist, nombre=\"base grid Fashion-MNIST\", dataset=\"FashionM
+           +NIST\")\n",                                                  
+      2188 +    "configuraciones_grid_fashion = construir_configuraciones
+           +_grid(configuracion_base_fashion)\n",                        
+      2189 +    "\n",                                                    
+      2190 +    "resultados_grid_fashion = []\n",                        
+      2191 +    "for configuracion in configuraciones_grid_fashion:\n",  
+      2192 +    "    print(f\"\\n=== {configuracion.nombre} (lr={configur
+           +acion.tasa_aprendizaje:g}) ===\")\n",                        
+      2193 +    "    resultados_grid_fashion.append(ejecutar_experimento(
+           +configuracion))\n",                                          
+     … +118 lines (ctrl+o to expand)
+
+⏺ Ejecuto el notebook del proyecto completo, que corre los grids de MNIST y de
+  Fashion, unos 10 minutos. No edites proyecto_final.ipynb mientras corre.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Mientras corre, preparo la sección 13 de la bitácora con las verificaciones de
+  la Fase 5.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +147
+      31      "| 10 | 2026-12-03 | ECE: revisión del cálculo y del patrón
+           no monótono con weight decay | Cálculo correcto; el rebote de
+          SGD+momentum wd=1e-3 es subconfianza y está dentro del ruido |\
+          n",
+      32      "| 11 | 2026-12-04 | Adam: val_loss en U mientras val_acc s
+          ube (afirmación de la Tarea 5) | ver tabla de la sección |\n",
+      33      "| 12 | 2026-12-04 | Columna nueva: signo de la calibración
+           (confianza − accuracy) | OK: coincide con cálculo independient
+          e; el resto del CSV no cambia |\n",
+      34 +    "| 13 | 2026-12-04 | Fase 5: grid en Fashion-MNIST, factor 
+         +único, datos correctos, ganadora y reproducibilidad | ver resum
+         +en de la sección |\n",                                         
+      35      "\n",
+      36      "---"
+      37     ]
+     ...
+      8007      "\n",
+      8008      "**Decisión:** la columna queda en `tabla_resumen` para t
+            odas las fases siguientes.\n"
+      8009     ]
+      8010 +  },                                                         
+      8011 +  {                                                          
+      8012 +   "cell_type": "markdown",                                  
+      8013 +   "id": "788655cc",                                         
+      8014 +   "metadata": {},                                           
+      8015 +   "source": [                                               
+      8016 +    "## 13. Fase 5: grid optimizador × weight decay en Fashio
+           +n-MNIST (inciso a)\n",                                       
+      8017 +    "\n",                                                    
+      8018 +    "| | Verificación | Por qué importa |\n",                
+      8019 +    "|---|---|---|\n",                                       
+      8020 +    "| 13.1 | Cada configuración de Fashion-MNIST difiere de 
+           +su par de MNIST **solo en el dataset**; dentro de cada optimi
+           +zador solo cambia el weight decay | Factor único: la comparac
+           +ión MNIST vs Fashion-MNIST es válida |\n",                   
+      8021 +    "| 13.2 | Los cargadores de una corrida de Fashion-MNIST 
+           +usan los tensores de Fashion-MNIST (train y validación), norm
+           +alizados con sus constantes de los 54k | Que la corrida no us
+           +e por error datos o constantes de MNIST |\n",                
+      8022 +    "| 13.3 | Sanidad de los historiales guardados: 30 épocas
+           +, sin NaN, train limpio ≥ validación | \"Cuando algo se vea d
+           +emasiado bien, sospecha primero de fuga o de un bug de evalua
+           +ción\" |\n",                                                 
+      8023 +    "| 13.4 | La ganadora se recalcula de forma independiente
+           + desde el historial (val_acc de la época 30) y coincide con l
+           +a elegida por el proyecto; se revisan empates; las columnas v
+           +al_acc y promedio de las últimas 5 coinciden con el historial
+           + | El criterio de selección de la especificación se aplica bi
+           +en |\n",                                                     
+      8024 +    "| 13.5 | Repetir la corrida ganadora en este kernel repr
+           +oduce exactamente su historial guardado | La ganadora es la b
+           +ase de las fases 6 a 9 |\n"                                  
+      8025 +   ]                                                         
+      8026 +  },                                                         
+      8027 +  {                                                          
+      8028 +   "cell_type": "code",                                      
+      8029 +   "execution_count": null,                                  
+      8030 +   "id": "4d1cd528",                                         
+      8031 +   "metadata": {},                                           
+      8032 +   "outputs": [],                                            
+      8033 +   "source": [                                               
+      8034 +    "# ------------------------------------------------------
+           +----------------------\n",                                   
+      8035 +    "# 13.1 Configuraciones del grid de Fashion-MNIST: factor
+           + único\n",                                                   
+      8036 +    "# ------------------------------------------------------
+           +----------------------\n",                                   
+      8037 +    "ejecutar_definiciones_de_celda(\"# 7.1 Grid\", [\"config
+           +uracion_base_fashion\", \"configuraciones_grid_fashion\"], va
+           +rs(proyecto))\n",                                            
+      8038 +    "configuraciones_fashion = proyecto.configuraciones_grid_
+           +fashion\n",                                                  
+      8039 +    "print(\"número de configuraciones:\", len(configuracione
+           +s_fashion))\n",                                              
+     … +119 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La sección 13 está lista. Espero a que termine la ejecución del proyecto para
+  lanzar la bitácora.
+
+⏺ Background command "Execute project notebook with the Fashion-MNIST grid"
+  completed (exit code 0)
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Ganó Adam con wd=1e-4, por muy poco. Lanzo la bitácora (unos 18 minutos) y
+  mientras tanto reviso las curvas y saco los hechos para las observaciones.
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Antes de escribir las observaciones, reviso una de las figuras de curvas.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ La figura se ve bien. Escribo las observaciones (solo hechos) en el notebook
+  del proyecto. La bitácora sigue corriendo y solo lee ese archivo al final.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +31 -1
+      3653     "source": [
+      3654      "### Observaciones (hechos, sin interpretación)\n",
+      3655      "\n",
+      3656 -    "*(Se completan después de ejecutar.)*"                  
+      3656 +    "**Configuración ganadora** (criterio: val_acc de la últi
+           +ma época): **Adam con wd=1e-4**, val_acc = 0.8978.\n",       
+      3657 +    "- Las cuatro mejores quedan dentro de 0.18 pp: Adam wd=1
+           +e-4 (0.8978), SGD+momentum wd=0 (0.8973, −0.05 pp), SGD+momen
+           +tum wd=1e-3 (0.8967, −0.11 pp) y SGD+momentum wd=1e-4 (0.8960
+           +, −0.18 pp).\n",                                             
+      3658 +    "- Por val_acc promedio de las últimas 5 épocas también g
+           +ana Adam wd=1e-4 (0.8962). Siguen SGD+momentum wd=1e-3 (0.895
+           +4) y SGD+momentum wd=0 (0.8951): el segundo y el tercer lugar
+           + se invierten respecto a la última época.\n",                
+      3659 +    "- Entre las épocas 16 y 30, la val_acc de las corridas d
+           +e SGD+momentum y Adam oscila en rangos de 1.2 a 1.3 pp (por e
+           +jemplo, Adam wd=1e-4: 0.8895–0.9015). En la época 29, cinco c
+           +orridas alcanzan su máximo (0.8965–0.9018) y en la 30 bajan.\
+           +n",                                                          
+      3660 +    "- La ganadora tiene ECE = 0.0445 (séptimo lugar de 9 por
+           + ECE), es sobreconfiada (confianza − accuracy = +0.0445), con
+           + $\\|\\theta\\|_2$ = 33.60, brecha = 0.0644 y val_loss = 0.34
+           +60.\n",                                                      
+      3661 +    "\n",                                                    
+      3662 +    "**MNIST contra Fashion-MNIST** (tabla de 7.4):\n",      
+      3663 +    "- **val_acc:** entre 8.6 y 9.4 pp menor en Fashion-MNIST
+           +, según la configuración.\n",                                
+      3664 +    "- **Brecha train limpio − validación:** mucho mayor en F
+           +ashion-MNIST con SGD+momentum y Adam (por ejemplo, SGD+moment
+           +um wd=0: 0.0741 contra 0.0191; Adam wd=0: 0.0793 contra 0.017
+           +4). Con SGD es 0.0144–0.0157, contra 0.0086–0.0097 en MNIST.\
+           +n",                                                          
+      3665 +    "- **Lugar por val_acc:** la ganadora de MNIST, Adam wd=0
+           +, queda quinta en Fashion-MNIST. Adam wd=1e-4 pasa del sexto 
+           +lugar al primero. SGD ocupa los lugares 7–9 en ambos datasets
+           +.\n",                                                        
+      3666 +    "- **Norma:** baja al subir el weight decay en los tres o
+           +ptimizadores, igual que en MNIST. Con wd=1e-3 cae: SGD −10% (
+           +−10% en MNIST), SGD+momentum −42% (−44%) y Adam −81% (−80%).\
+           +n",                                                          
+      3667 +    "- **ECE:** mayor en Fashion-MNIST con SGD+momentum y Ada
+           +m (por ejemplo, Adam wd=0: 0.0626 contra 0.0133). Baja de for
+           +ma monótona al subir el wd en Adam (0.0626 → 0.0445 → 0.0170)
+           + y en SGD+momentum (0.0386 → 0.0367 → 0.0180).\n",           
+      3668 +    "- **Signo:** las 6 corridas de SGD+momentum y Adam son *
+           +*sobreconfiadas**, incluso con wd=1e-3 (+0.0140 y +0.0129), q
+           +ue en MNIST era subconfiada. SGD es subconfiado en ambos data
+           +sets (−0.0084 / −0.0090 / −0.0125).\n",                      
+      3669 +    "- **Mejor ECE:** SGD wd=1e-4 (0.0129). Adam wd=1e-3 (0.0
+           +170) queda cuarto y es el mejor entre Adam y SGD+momentum. En
+           + MNIST, Adam wd=1e-3 tenía el ECE más bajo de las 9.\n",     
+      3670 +    "\n",                                                    
+      3671 +    "**Curvas:**\n",                                         
+      3672 +    "- **SGD:** la val_loss baja hasta la época 30 en los tre
+           +s wd (0.3258 / 0.3262 / 0.3299), y train limpio llega a 0.898
+           + todavía subiendo.\n",                                       
+      3673 +    "- **SGD+momentum:** la val_loss tiene su mínimo entre la
+           +s épocas 15 y 17 (0.2873–0.2904). Después sube a 0.3180 (wd=0
+           +) y 0.3157 (wd=1e-4), y queda en 0.2939 con wd=1e-3.\n",     
+      3674 +    "- **Adam:**\n",                                         
+      3675 +    "  - wd=0: la val_loss tiene su mínimo en la época 10 (0.
+           +2992) y sube a 0.4453 en la 30. La val_acc tiene su máximo en
+           + la época 23 (0.9013) y cierra en 0.8887. La norma crece sin 
+           +estabilizarse (17.09 → 66.24).\n",                           
+      3676 +    "  - wd=1e-4: mínimo de val_loss en la época 10 (0.3021),
+           + 0.3460 en la 30. La norma crece cada vez más despacio (16.32
+           + → 33.60).\n",                                               
+      3677 +    "  - wd=1e-3: mínimo de val_loss en la época 22 (0.2968),
+           + 0.3185 en la 30. La norma queda casi plana (12.3–12.9).\n", 
+      3678 +    "- **Norma del gradiente (última época):** SGD 1.40–1.44;
+           + SGD+momentum 1.26 / 1.28 / 1.35; Adam 0.76 / 0.91 / 1.22. En
+           + Adam con wd=0 baja durante todo el entrenamiento; con wd=1e-
+           +3 sube a partir de la época ~8.\n",                          
+      3679 +    "\n",                                                    
+      3680 +    "**Datos de la predicción** (sin juicio; la contrastación
+           + es del autor):\n",                                          
+      3681 +    "- \"El mejor optimizador seguirá siendo Adam o Momentum 
+           +con WD igual a 0.001\": la ganadora es Adam wd=1e-4. SGD+mome
+           +ntum wd=1e-3 queda tercera (−0.11 pp) y Adam wd=1e-3 sexta (0
+           +.8877).\n",                                                  
+      3682 +    "- \"En Adam … una reducción de la norma mucho más agresi
+           +va que en Momentum; en SGD … que la norma casi no cambie\": c
+           +on wd=1e-3, Adam −81%, SGD+momentum −42% y SGD −10%. SGD tien
+           +e train limpio 0.898 y brecha 0.0157.\n",                    
+      3683 +    "- \"ECE … sobreconfiado, particularmente cuando el optim
+           +izador sea Adam\": Adam wd=0 tiene el ECE más alto (0.0626) y
+           + es sobreconfiado (+0.0616). Las 6 corridas de SGD+momentum y
+           + Adam son sobreconfiadas.\n",                                
+      3684 +    "- \"Que [el ECE de Adam] termine siendo el más bajo de t
+           +odas las configuraciones cuando el WD sea 0.001\": el más baj
+           +o es SGD wd=1e-4 (0.0129). Adam wd=1e-3 (0.0170) es el cuarto
+           +.\n",                                                        
+      3685 +    "\n",                                                    
+      3686 +    "**Tiempo:** 4.8 minutos para las 9 corridas en MPS.\n"  
+      3687     ]
+      3688    },
+      3689    {
+
+⏺ Reviso tres cifras de las observaciones que escribí de memoria contra los
+  datos.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Encontré cuatro cifras equivocadas en lo que escribí. Las corrijo.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +5 -5
+      3656      "**Configuración ganadora** (criterio: val_acc de la últi
+            ma época): **Adam con wd=1e-4**, val_acc = 0.8978.\n",
+      3657      "- Las cuatro mejores quedan dentro de 0.18 pp: Adam wd=1
+            e-4 (0.8978), SGD+momentum wd=0 (0.8973, −0.05 pp), SGD+momen
+            tum wd=1e-3 (0.8967, −0.11 pp) y SGD+momentum wd=1e-4 (0.8960
+            , −0.18 pp).\n",
+      3658      "- Por val_acc promedio de las últimas 5 épocas también g
+            ana Adam wd=1e-4 (0.8962). Siguen SGD+momentum wd=1e-3 (0.895
+            4) y SGD+momentum wd=0 (0.8951): el segundo y el tercer lugar
+             se invierten respecto a la última época.\n",
+      3659 -    "- Entre las épocas 16 y 30, la val_acc de las corridas d
+           -e SGD+momentum y Adam oscila en rangos de 1.2 a 1.3 pp (por e
+           -jemplo, Adam wd=1e-4: 0.8895–0.9015). En la época 29, cinco c
+           -orridas alcanzan su máximo (0.8965–0.9018) y en la 30 bajan.\
+           -n",                                                          
+      3660 -    "- La ganadora tiene ECE = 0.0445 (séptimo lugar de 9 por
+           - ECE), es sobreconfiada (confianza − accuracy = +0.0445), con
+           - $\\|\\theta\\|_2$ = 33.60, brecha = 0.0644 y val_loss = 0.34
+           -60.\n",                                                      
+      3659 +    "- Entre las épocas 16 y 30, la val_acc de las corridas d
+           +e SGD+momentum y Adam oscila en rangos de 1.2 a 1.7 pp (por e
+           +jemplo, Adam wd=1e-4: 0.8895–0.9015). En la época 29, cinco c
+           +orridas alcanzan su máximo (0.8965–0.9018) y en la 30 bajan.\
+           +n",                                                          
+      3660 +    "- La ganadora tiene ECE = 0.0445 (octavo lugar de 9 por 
+           +ECE), es sobreconfiada (confianza − accuracy = +0.0445), con 
+           +$\\|\\theta\\|_2$ = 33.60, brecha = 0.0644 y val_loss = 0.346
+           +0.\n",                                                       
+      3661      "\n",
+      3662      "**MNIST contra Fashion-MNIST** (tabla de 7.4):\n",
+      3663 -    "- **val_acc:** entre 8.6 y 9.4 pp menor en Fashion-MNIST
+           -, según la configuración.\n",                                
+      3663 +    "- **val_acc:** entre 7.7 y 9.3 pp menor en Fashion-MNIST
+           +, según la configuración.\n",                                
+      3664      "- **Brecha train limpio − validación:** mucho mayor en F
+            ashion-MNIST con SGD+momentum y Adam (por ejemplo, SGD+moment
+            um wd=0: 0.0741 contra 0.0191; Adam wd=0: 0.0793 contra 0.017
+            4). Con SGD es 0.0144–0.0157, contra 0.0086–0.0097 en MNIST.\
+            n",
+      3665      "- **Lugar por val_acc:** la ganadora de MNIST, Adam wd=0
+            , queda quinta en Fashion-MNIST. Adam wd=1e-4 pasa del sexto
+            lugar al primero. SGD ocupa los lugares 7–9 en ambos datasets
+            .\n",
+      3666      "- **Norma:** baja al subir el weight decay en los tres o
+            ptimizadores, igual que en MNIST. Con wd=1e-3 cae: SGD −10% (
+            −10% en MNIST), SGD+momentum −42% (−44%) y Adam −81% (−80%).\
+            n",
+     ...
+      3674      "- **Adam:**\n",
+      3675      "  - wd=0: la val_loss tiene su mínimo en la época 10 (0.
+            2992) y sube a 0.4453 en la 30. La val_acc tiene su máximo en
+             la época 23 (0.9013) y cierra en 0.8887. La norma crece sin
+            estabilizarse (17.09 → 66.24).\n",
+      3676      "  - wd=1e-4: mínimo de val_loss en la época 10 (0.3021),
+             0.3460 en la 30. La norma crece cada vez más despacio (16.32
+             → 33.60).\n",
+      3677 -    "  - wd=1e-3: mínimo de val_loss en la época 22 (0.2968),
+           - 0.3185 en la 30. La norma queda casi plana (12.3–12.9).\n", 
+      3678 -    "- **Norma del gradiente (última época):** SGD 1.40–1.44;
+           - SGD+momentum 1.26 / 1.28 / 1.35; Adam 0.76 / 0.91 / 1.22. En
+           - Adam con wd=0 baja durante todo el entrenamiento; con wd=1e-
+           -3 sube a partir de la época ~8.\n",                          
+      3677 +    "  - wd=1e-3: mínimo de val_loss en la época 22 (0.2968),
+           + 0.3185 en la 30. La norma queda casi plana (11.9–12.9).\n", 
+      3678 +    "- **Norma del gradiente (última época):** SGD 1.40–1.44;
+           + SGD+momentum 1.26 / 1.28 / 1.35; Adam 0.76 / 0.91 / 1.22. En
+           + Adam con wd=0 baja durante todo el entrenamiento; con wd=1e-
+           +3 sube a partir de la época 11.\n",                          
+      3679      "\n",
+      3680      "**Datos de la predicción** (sin juicio; la contrastación
+             es del autor):\n",
+      3681      "- \"El mejor optimizador seguirá siendo Adam o Momentum
+            con WD igual a 0.001\": la ganadora es Adam wd=1e-4. SGD+mome
+            ntum wd=1e-3 queda tercera (−0.11 pp) y Adam wd=1e-3 sexta (0
+            .8877).\n",
+
+⏺ La Fase 5 ya corrió; falta que termine la bitácora (sección 13) para cerrarla.
+  Ganó Adam con wd=1e-4, pero con un margen muy chico.
+
+  Configuración ganadora (val_acc de la última época, como dice la
+  especificación)
+
+  ┌───────┬───────────────┬─────────┬───────────┬────────┬──────────────────┐
+  │       │               │         │ Promedio  │        │   Signo de la    │
+  │ Lugar │ Configuración │ val_acc │  de las   │  ECE   │ calibración (+ = │
+  │       │               │         │ últimas 5 │        │  sobreconfiado)  │
+  ├───────┼───────────────┼─────────┼───────────┼────────┼──────────────────┤
+  │ 1     │ Adam wd=1e-4  │ 0.8978  │ 0.8962    │ 0.0445 │ +0.0445          │
+  ├───────┼───────────────┼─────────┼───────────┼────────┼──────────────────┤
+  │ 2     │ SGD+momentum  │ 0.8973  │ 0.8951    │ 0.0386 │ +0.0385          │
+  │       │ wd=0          │         │           │        │                  │
+  ├───────┼───────────────┼─────────┼───────────┼────────┼──────────────────┤
+  │ 3     │ SGD+momentum  │ 0.8967  │ 0.8954    │ 0.0180 │ +0.0140          │
+  │       │ wd=1e-3       │         │           │        │                  │
+  ├───────┼───────────────┼─────────┼───────────┼────────┼──────────────────┤
+  │ 4     │ SGD+momentum  │ 0.8960  │ 0.8941    │ 0.0367 │ +0.0367          │
+  │       │ wd=1e-4       │         │           │        │                  │
+  └───────┴───────────────┴─────────┴───────────┴────────┴──────────────────┘
+
+  - Adam wd=1e-4 le gana a la segunda por 0.05 pp. Entre las épocas 16 y 30, la
+    val_acc de estas corridas oscila de 1.2 a 1.7 pp.
+  - También gana por el promedio de las últimas 5 épocas, así que la elección no
+    depende solo de la última época.
+  - Su calibración es de las peores: queda octava de 9 por ECE y es
+    sobreconfiada.
+
+  Lo que cambia respecto a MNIST
+  - El ganador: Adam wd=0, que ganó en MNIST, queda quinto. Adam wd=1e-4 pasa
+    del sexto lugar al primero.
+  - El sobreajuste: la brecha entre train limpio y validación es mucho mayor. En
+    SGD+momentum wd=0 es 0.074, contra 0.019 en MNIST. En Adam wd=0, la
+    val_loss sube de 0.2992 (época 10) a 0.4453 (época 30), mientras la norma
+    crece de 17 a 66.
+  - La calibración: las 6 corridas de SGD+momentum y Adam son sobreconfiadas,
+    incluso con wd=1e-3, que en MNIST era subconfiada.
+  - El mejor ECE: es SGD wd=1e-4 (0.0129), no Adam wd=1e-3 (0.0170, cuarto
+    lugar).
+
+  Lo que se mantiene respecto a MNIST
+  - La norma baja al subir el weight decay en los tres optimizadores, casi con
+    los mismos porcentajes. Con wd=1e-3: SGD −10%, SGD+momentum −42% y Adam
+    −81%.
+  - SGD sigue en los lugares 7 a 9.
+
+  En el notebook, la sección 7 tiene las curvas, los rankings y la comparación
+  MNIST contra Fashion-MNIST. Las observaciones incluyen los datos para
+  contrastar cada frase de tu predicción, sin juicio. Al revisarlas encontré
+  cuatro cifras mías mal escritas (un rango, un lugar del ranking, una norma y
+  una época) y ya las corregí. La celda de interpretación queda para ti.
+
+  Para que lo decidas tú: la ganadora será la base de las Fases 6 a 9 (pocos
+  datos, dropout y test). Por el criterio de la especificación es Adam wd=1e-4.
+  Toma en cuenta que su ventaja es de 0.05 pp y que es de las peor calibradas.
+  Si mantienes la elección, no hay que cambiar nada. Si quieres otra, sería una
+  corrección marcada a la especificación.
+
+  Te aviso cuando termine la bitácora con la sección 13: factor único, uso de
+  los datos de Fashion-MNIST, recálculo independiente de la ganadora y
+  reproducibilidad.
+
+⏺ Background command "Execute verification log including section 13" completed
+  (exit code 0)
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +16 -1
+      31      "| 10 | 2026-12-03 | ECE: revisión del cálculo y del patrón
+           no monótono con weight decay | Cálculo correcto; el rebote de
+          SGD+momentum wd=1e-3 es subconfianza y está dentro del ruido |\
+          n",
+      32      "| 11 | 2026-12-04 | Adam: val_loss en U mientras val_acc s
+          ube (afirmación de la Tarea 5) | ver tabla de la sección |\n",
+      33      "| 12 | 2026-12-04 | Columna nueva: signo de la calibración
+           (confianza − accuracy) | OK: coincide con cálculo independient
+          e; el resto del CSV no cambia |\n",
+      34 -    "| 13 | 2026-12-04 | Fase 5: grid en Fashion-MNIST, factor 
+         -único, datos correctos, ganadora y reproducibilidad | ver resum
+         -en de la sección |\n",                                         
+      34 +    "| 13 | 2026-12-04 | Fase 5: grid en Fashion-MNIST, factor 
+         +único, datos correctos, ganadora y reproducibilidad | OK: ganad
+         +ora Adam wd=1e-4 (0.8978, +0.05 pp) |\n",                      
+      35      "\n",
+      36      "---"
+      37     ]
+     ...
+      8258      "print(f\"{ganadora_proyecto}: las 8 series por época son
+             idénticas al CSV del proyecto: {all(series_identicas_ganador
+            a.values())}\")\n",
+      8259      "print(series_identicas_ganadora)\n"
+      8260     ]
+      8261 +  },                                                         
+      8262 +  {                                                          
+      8263 +   "cell_type": "markdown",                                  
+      8264 +   "id": "483c713c",                                         
+      8265 +   "metadata": {},                                           
+      8266 +   "source": [                                               
+      8267 +    "**Resultado observado.**\n",                            
+      8268 +    "- **13.1 Factor único:** cada configuración de Fashion-M
+           +NIST difiere de su par de MNIST solo en `dataset`, en el mism
+           +o orden. Dentro de cada optimizador solo cambia `weight_decay
+           +`.\n",                                                       
+      8269 +    "- **13.2 Datos correctos:** las etiquetas de train y val
+           +idación de los cargadores son las de Fashion-MNIST en los índ
+           +ices del split. El control con MNIST da False, como se espera
+           +. Al des-normalizar con las constantes de Fashion-MNIST (medi
+           +a 0.285671, desviación 0.352880) se recuperan los píxeles ori
+           +ginales (diferencia ≤ 6.0e-8), y el train normalizado tiene m
+           +edia 0.0000 y desviación 1.0000.\n",                         
+      8270 +    "- **13.3 Sanidad:** 9 corridas de 30 épocas, sin NaN, y 
+           +train limpio ≥ validación en la última época en todas. Solo e
+           +n las épocas 1 y 2 de las tres corridas de SGD la val_acc sup
+           +era a train limpio.\n",                                      
+      8271 +    "- **13.4 Ganadora:** recalculada desde el historial es *
+           +*Adam wd=1e-4** (0.8978), la misma que elige el proyecto, sin
+           + empates. Su ventaja sobre la segunda es de 0.05 pp. Las colu
+           +mnas val_acc y promedio de las últimas 5 coinciden con el his
+           +torial.\n",                                                  
+      8272 +    "- **13.5 Reproducibilidad:** al repetir la corrida ganad
+           +ora en este kernel, las 8 series por época son idénticas al C
+           +SV.\n",                                                      
+      8273 +    "\n",                                                    
+      8274 +    "**Decisión:** la ganadora del grid es Adam wd=1e-4, segú
+           +n el criterio de la especificación. Queda pendiente el visto 
+           +bueno del autor antes de usarla como base de las fases 6 a 9.
+           +\n"                                                          
+      8275 +   ]                                                         
+      8276    }
+      8277   ],
+      8278   "metadata": {
+
+⏺ La bitácora terminó sin errores y las verificaciones de la Fase 5 (sección 13)
+  pasan todas:
+
+  - Un solo factor: cada corrida de Fashion-MNIST difiere de su par de MNIST
+    solo en el dataset. Dentro de cada optimizador solo cambia el weight decay.
+  - Datos correctos: los cargadores usan las etiquetas de Fashion-MNIST, no las
+    de MNIST, y sus propias constantes de normalización (0.2857/0.3529). El
+    train normalizado queda con media 0.0000 y desviación 1.0000.
+  - Sanidad: las 9 corridas tienen 30 épocas, sin NaN, y en la última época el
+    train limpio supera a la validación en todas. La validación solo queda
+    arriba en las épocas 1 y 2 de SGD.
+  - Ganadora: la recalculé de forma independiente desde el historial y sale la
+    misma, Adam wd=1e-4 (0.8978), sin empates y con 0.05 pp de ventaja.
+  - Reproducibilidad: al repetir la ganadora en otro kernel, las 8 series por
+    época salen idénticas al CSV.
+
+  Lo anoté en el "Resultado observado" de la sección 13 y en el índice.
+
+  Para cerrar la Fase 5 faltan dos cosas tuyas:
+  1. Tu interpretación en la sección 7 del notebook.
+  2. Tu visto bueno a Adam wd=1e-4 como base de las Fases 6 a 9.
+
+❯ Antes del visto bueno sobre la coniguración ganadora, ya inclui la
+  intepretación, revisala y dime si encuentras algun error con los numeros
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Revisé cada cifra contra los CSV. Hay dos errores; lo demás está bien.
+
+  Errores
+  1. Punto 2, mejor ECE: escribiste "SGD wd=1e-4 → ECE=0.0129, val_acc=0.8832".
+     La val_acc de SGD wd=1e-4 es 0.8825, la misma que SGD wd=0.
+  2. Cuarto párrafo: escribiste "incluso con wd=1e-3 (ECE = 0.0180 y 0.0180,
+     respectivamente)". El ECE de Adam wd=1e-3 es 0.0170; el 0.0180 es de
+     Momentum.
+     - Ojo además con el dato que respalda la frase: el ECE no dice si un modelo
+       es sobreconfiado, solo cuánto se descalibra. La evidencia de "terminan
+       sobreconfiadas" es el signo: +0.0140 (Momentum wd=1e-3) y +0.0129 (Adam
+       wd=1e-3). Te sugiero citar esos valores, o ambos.
+
+  Cifras correctas
+  - Adam wd=1e-4: 0.8978 y ECE 0.0445. Adam wd=0: 0.9820 en MNIST, y quinto
+    lugar con 0.8887 en Fashion.
+  - Mejor ECE de MNIST: 0.0051. Adam wd=1e-3 queda cuarto en Fashion con 0.0170.
+  - Promedio de las últimas 5: 0.8962. Rango de las cuatro mejores: 0.8978 a
+    0.8960. Calibración de la ganadora: +0.0445, octavo lugar de 9.
+  - Caída de la norma: 10%, 42% y 81% en Fashion, contra 10%, 44% y 80% en
+    MNIST.
+  - Caída de val_acc: 7.7 a 9.3 pp. Brecha de Adam wd=0: 0.0174 → 0.0793.
+  - Norma de Adam wd=0: 66.24. "Más de cinco veces" la de wd=1e-3 es correcto:
+    66.24 / 12.90 = 5.1.
+  - ECE de Adam: 0.0626 → 0.0445 → 0.0170, baja al subir el WD.
+  - Para "SGD no alcanza a converger en 30 épocas", el dato que lo respalda es
+    que su val_loss sigue bajando en la época 30.
+
+  Erratas: "Mmomentum" → Momentum; "En linea" → En línea; "Me sorprendió que
+  val_acc cae" → caiga.
+
+  ¿Quieres que corrija las erratas y los dos números directamente en tu celda,
+  como la vez pasada? Después de eso solo faltaría tu visto bueno a Adam wd=1e-4
+  como base de las Fases 6 a 9.
+
+❯ Si corrigelos
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +4 -4
+      3695      "\n",
+      3696      "Los resultados en Fashion-MNIST cambian con respecto a l
+            o observado en MNIST, esto puede deberse a que es un problema
+             con mayor complejidad visual. \n",
+      3697      "1. **Mejor val_acc**: Adam wd=1e-4 → val_acc=0.8978, ECE
+            =0.0445 (en MNIST ganaba Adam wd=0 con 0.9820, que aquí cae a
+            l quinto puesto con 0.8887).\n",
+      3698 -    "2. **Mejor ECE**: SGD wd=1e-4 → ECE=0.0129, val_acc=0.88
+           -32 (en MNIST el mejor ECE era Adam wd=1e-3 con 0.0051, que aq
+           -uí queda en cuarto lugar con 0.0170).\n",                    
+      3698 +    "2. **Mejor ECE**: SGD wd=1e-4 → ECE=0.0129, val_acc=0.88
+           +25 (en MNIST el mejor ECE era Adam wd=1e-3 con 0.0051, que aq
+           +uí queda en cuarto lugar con 0.0170).\n",                    
+      3699      "\n",
+      3700 -    "A diferencia de MNIST, donde no incluir WD en Adam daba 
+           -el mejor accuracy, aquí al fijar wd=1e-4 termina siendo el me
+           -jor resultado, tanto en la última época (0.8978) como en el p
+           -romedio de las últimas cinco (0.8962). Sin embargo, las cuatr
+           -o mejores configuraciones (Adam wd=1e-4 y las tres de Mmoment
+           -um) quedan dentro de un margen muy estrecho (0.8978 a 0.8960)
+           -. En la práctica están empatadas en accuracy, pero la ganador
+           -a resulta ser bastante sobreconfiada (+0.0445, octavo lugar d
+           -e 9 en calibración). Esto va acorde a la predicción hecha en 
+           -la especificación previa. \n",                               
+      3700 +    "A diferencia de MNIST, donde no incluir WD en Adam daba 
+           +el mejor accuracy, aquí al fijar wd=1e-4 termina siendo el me
+           +jor resultado, tanto en la última época (0.8978) como en el p
+           +romedio de las últimas cinco (0.8962). Sin embargo, las cuatr
+           +o mejores configuraciones (Adam wd=1e-4 y las tres de Momentu
+           +m) quedan dentro de un margen muy estrecho (0.8978 a 0.8960).
+           + En la práctica están empatadas en accuracy, pero la ganadora
+           + resulta ser bastante sobreconfiada (+0.0445, octavo lugar de
+           + 9 en calibración). Esto va acorde a la predicción hecha en l
+           +a especificación previa. \n",                                
+      3701      "\n",
+      3702 -    "En contraste, la caída de la norma al subir el WD se rep
+           -ite casi idéntica que en MNIST. En linea con la predicción, c
+           -on wd=1e-3, la norma baja 10% en SGD, 42% en Momentum y 81% e
+           -n Adam (prácticamente igual al 10%, 44% y 80% de MNIST). En p
+           -articular, para SGD el modelo sigue subajustado. El WD casi n
+           -o le mueve la norma y en 30 épocas no alcanza a converger. \n
+           -",                                                           
+      3702 +    "En contraste, la caída de la norma al subir el WD se rep
+           +ite casi idéntica que en MNIST. En línea con la predicción, c
+           +on wd=1e-3, la norma baja 10% en SGD, 42% en Momentum y 81% e
+           +n Adam (prácticamente igual al 10%, 44% y 80% de MNIST). En p
+           +articular, para SGD el modelo sigue subajustado. El WD casi n
+           +o le mueve la norma y en 30 épocas no alcanza a converger. \n
+           +",                                                           
+      3703      "\n",
+      3704 -    "Me sorprendió que val_acc cae entre 7.7 y 9.3 pp respect
+           -o a MNIST y la brecha entre train y validación se dispara (po
+           -r ejemplo, de 0.0174 a 0.0793 en Adam wd=0). Las seis corrida
+           -s de Momentum y Adam terminan sobreconfiadas, incluso con wd=
+           -1e-3 (ECE = 0.0180 y 0.0180, respectivamente). \n",          
+      3704 +    "Me sorprendió que val_acc caiga entre 7.7 y 9.3 pp respe
+           +cto a MNIST y la brecha entre train y validación se dispara (
+           +por ejemplo, de 0.0174 a 0.0793 en Adam wd=0). Las seis corri
+           +das de Momentum y Adam terminan sobreconfiadas, incluso con w
+           +d=1e-3 (ECE = 0.0180 y 0.0170; confianza − accuracy = +0.0140
+           + y +0.0129, respectivamente). \n",                           
+      3705      "\n",
+      3706      "Finalmente, en Adam sin WD se repite el sobreajuste de c
+            onfianza, pero más agresivo. Sin regularizador, Adam infla la
+             norma sin frenarse hasta 66.24 (más de cinco veces la norma
+            de Adam con wd=1e-3). A medida que sube el WD mejora el ECE,
+            pero no le alcanza a Adam para ser el más bajo a diferencia d
+            e MNIST. \n"
+      3707     ]
+
+⏺ Listo, corregí tu celda de interpretación:
+  - val_acc de SGD wd=1e-4: 0.8832 → 0.8825.
+  - Paréntesis del cuarto párrafo: ahora dice "(ECE = 0.0180 y 0.0170; confianza
+    − accuracy = +0.0140 y +0.0129, respectivamente)". Además de corregir el
+    ECE de Adam, agregué el signo como dato de la sobreconfianza, que fue lo que
+    te sugerí. Si prefieres dejar solo el ECE, bórralo.
+  - Erratas: Mmomentum → Momentum, linea → línea, cae → caiga.
+
+  Si tienes el notebook abierto, recárgalo.
+
+  Para cerrar la Fase 5 solo falta tu visto bueno: ¿confirmas Adam wd=1e-4 como
+  configuración base para las Fases 6 a 9?
+
+❯ Se que con base en la especificación dije que el mejor modelo se decidiría
+  con base en val_acc, sin embaro, me llama mucho la atención el segundo y
+  tercer lugar de esa metrica. Puedo observar que en momentum es un poco más
+  baja la metrica, pero compensa basnate bien en los demás parametros como ECE,
+  confianza menos accurady y la norma de parametros.
+
+  Haz una comparativa de cada una de estas configuraciones, dame pros y contras
+  de cada una de ellas y dame tu recomendación.
+
+⏺ Para compararlas con datos, saco del historial guardado algunas métricas extra
+  (estabilidad, tendencia de la val_loss y de la norma) y reviso qué
+  optimizador usó la Tarea 5 en su ejercicio de pocos datos, porque la ganadora
+  será la base de la Fase 6.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Aquí va la comparación de las tres, con datos del historial de la Fase 5.
+  Agregué a SGD+momentum wd=1e-4, cuarto lugar, como referencia.
+
+  ┌───────────────┬───────────┬───────────────┬───────────────┬───────────┐
+  │               │   Adam    │ SGD+momentum  │ SGD+momentum  │ SGD+mom.  │
+  │               │ wd=1e-4   │  wd=0 (2.º)   │ wd=1e-3 (3.º) │ wd=1e-4   │
+  │               │   (1.º)   │               │               │   (4.º)   │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │ val_acc       │ 0.8978    │ 0.8973        │ 0.8967        │ 0.8960    │
+  │ (época 30)    │           │               │               │           │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │ val_acc,      │           │               │               │           │
+  │ promedio      │ 0.8962 /  │ 0.8951 /      │ 0.8954 /      │ 0.8941 /  │
+  │ últimas 5 /   │ 0.8950    │ 0.8951        │ 0.8949        │ 0.8942    │
+  │ últimas 10    │           │               │               │           │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │ Desviación de │           │               │               │           │
+  │  val_acc,     │ 0.40 pp   │ 0.37 pp       │ 0.37 pp       │ 0.46 pp   │
+  │ épocas 21–30  │           │               │               │           │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │ val_loss      │ 0.3021    │ 0.2885 (ép.   │ 0.2873 (ép.   │ 0.2904    │
+  │ mínima →      │ (ép. 10)  │ 17) → 0.3180  │ 17) → 0.2939  │ (ép. 15)  │
+  │ época 30      │ → 0.3460  │               │               │ → 0.3157  │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │               │ 0.0445    │               │               │           │
+  │ ECE           │ (8.º de   │ 0.0386        │ 0.0180        │ 0.0367    │
+  │               │ 9)        │               │               │           │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │ Confianza −   │ +0.0445   │ +0.0385       │ +0.0140       │ +0.0367   │
+  │ accuracy      │           │               │               │           │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │ Norma, época  │ 31.89 →   │ 20.03 → 22.84 │ 12.81 → 13.32 │ 18.98 →   │
+  │ 20 → 30       │ 33.60     │               │               │ 21.26     │
+  ├───────────────┼───────────┼───────────────┼───────────────┼───────────┤
+  │ Train limpio  │ 0.9623 /  │ 0.9715 /      │ 0.9470 /      │ 0.9675 /  │
+  │ / brecha      │ 0.0644    │ 0.0741        │ 0.0504        │ 0.0715    │
+  └───────────────┴───────────┴───────────────┴───────────────┴───────────┘
+
+  En val_acc, las cuatro están empatadas en la práctica: les separan como mucho
+  0.18 pp, menos que la oscilación de cualquiera de ellas entre épocas
+  (desviación de 0.37 a 0.46 pp). Además, el orden cambia según cómo se mida:
+  con la última época gana Adam; con el promedio de las últimas 10, SGD+momentum
+  wd=0.
+
+  Pros y contras
+
+  Adam wd=1e-4
+  - Pros:
+    - Es la ganadora según tu especificación, así que no hay que corregir nada.
+    - También gana por el promedio de las últimas 5 épocas.
+  - Contras:
+    - Es la peor calibrada del grupo (ECE 0.0445, sobreconfiada).
+    - La val_loss sube desde la época 10 (0.3021 → 0.3460) y la norma sigue
+      creciendo.
+    - En MNIST, Adam fue el optimizador más sensible a perturbaciones diminutas
+      (bitácora, 9.3). Como base de experimentos con una sola semilla, es la
+      opción más frágil.
+
+  SGD+momentum wd=0
+  - Pros:
+    - Es exactamente la receta del Ejercicio 3 de la Tarea 5 (SGD+momentum,
+      lr=1e-2, sin WD). Lo revisé en su código.
+    - Sin weight decay, en las Fases 6 y 7 el aumento de datos y el dropout
+      serían los únicos regularizadores. Eso haría más limpia la atribución de
+      cada efecto.
+  - Contras:
+    - Tiene la brecha más grande (0.0741).
+    - Su val_loss sube desde la época 17 (0.2885 → 0.3180).
+    - Es sobreconfiada (+0.0385) y su norma sigue creciendo.
+
+  SGD+momentum wd=1e-3
+  - Pros:
+    - Tiene la val_loss más baja de las 9 configuraciones (0.2939). La val_loss
+      es la NLL, que penaliza a la vez errores y exceso de confianza.
+    - Tiene el mejor ECE de las cuatro, menos de la mitad que Adam.
+    - Es la menos sobreconfiada, con la menor brecha, y su norma está casi
+      estable.
+    - Después de su mínimo, la val_loss apenas sube (0.2873 → 0.2939).
+    - Es la configuración que pronosticaste en la especificación ("Momentum con
+      WD igual a 0.001").
+  - Contras:
+    - Queda 0.11 pp abajo en la última época, aunque dentro del ruido.
+    - Elegirla exige una corrección marcada al criterio.
+    - Su weight decay pesará mucho menos con pocos datos. En el grid aplica
+      12,660 actualizaciones (422 lotes × 30 épocas); con N=2000, lote 64 y 40
+      épocas, son 1,280 (32 × 40), unas 10 veces menos. Esto vale para cualquier
+      WD distinto de 0, pero con 1e-3 se nota más.
+
+  Mi recomendación: SGD+momentum wd=1e-3, como corrección marcada
+
+  Con un empate en val_acc dentro del ruido, decidir por 0.05 pp es decidir por
+  azar. En cambio, en val_loss, ECE, signo y norma la diferencia es amplia y
+  apunta en la misma dirección. Además, como base de las Fases 6 a 9, una
+  configuración estable y bien calibrada hace más interpretables los efectos del
+  aumento de datos y del dropout.
+
+  Cómo hacerlo de forma defendible:
+  1. Declara la regla, no solo el resultado. Por ejemplo: "Si la diferencia de
+     val_acc con la máxima es menor que la desviación de val_acc entre épocas
+     (~0.4 pp), las configuraciones se consideran empatadas; entre ellas se
+     elige la de menor val_loss." Con esa regla empatan las cuatro y gana
+     SGD+momentum wd=1e-3. Si en lugar de val_loss se desempata por ECE, el
+     resultado es el mismo, así que la elección no depende de la métrica de
+     desempate.
+  2. Marca la corrección y sé transparente: la regla se definió después de ver
+     los resultados. Eso hay que decirlo en el reporte, junto con que por el
+     criterio original ganaba Adam wd=1e-4. Así nadie lo puede leer como
+     acomodar el criterio a conveniencia.
+  3. Registro: lo anoto en el plan como corrección, agrego a la bitácora la
+     verificación de la regla, recalculada desde el CSV, y conservamos a Adam
+     wd=1e-4 en las tablas como la ganadora por el criterio original.
+
+  Si prefieres no tocar la especificación, Adam wd=1e-4 sigue siendo válida. Ya
+  está verificada y no requiere ninguna corrección. La decisión es tuya: ¿cuál
+  usamos como base?
+
+❯ <ide_selection>The user selected the lines 1 to 7 from
+  /Users/main/Documents/ciencia_de_datos/final-aprendizaje-profundo-jamv/notebo
+  oks/proyecto_final.ipynb:
+  Una vez observados los resultados, vale la pena reconsiderar la decisión
+  sobre elegir la configuración ganadora basando el resultado unicamente en
+  val_acc. Considerando que el margen entre las tres mejores configuraciones es
+  muy reducido y que el primer lugar (Adam con wd=1e-4) es un modelo muy
+  sobreconfiado, se podría cambiar la regla por la siguiente:
+
+  > Si la diferencia de val_acc con la máxima es menor que la desviación de
+  val_acc entre épocas (~0.4 pp), las configuraciones se consideran empatadas;
+  entre ellas se elige la de menor val_loss."
+
+  Con esa regla empatan las primeras cuatro configuraciones con mayor val_acc y
+  gana SGD+momentum wd=1e-3. Esta configuración además se respalda por el
+  hecho de que en ECE, signo y norma la diferencia es amplia y apunta en la
+  misma dirección. Además, una configuración estable y bien calibrada como esta
+  hace más interpretables los efectos del aumento de datos y del dropout.
+
+  Con ello, la configuración del experimento ganador sería:
+  ConfiguracionExperimento(nombre='SGD+momentum wd=0.001',
+  dataset='FashionMNIST', optimizador='SGD+momentum', tasa_aprendizaje=0.001,
+  weight_decay=0.001, epocas=30, tamano_lote=128, tamano_entrenamiento=None,
+  con_aumento=False, probabilidad_dropout=0.0, semilla=1234)
+
+  This may or may not be related to the current task.</ide_selection>
+
+❯ Que te parece la siguiente justificación:
+  Una vez observados los resultados, vale la pena reconsiderar la decisión
+  sobre elegir la configuración ganadora basando el resultado unicamente en
+  val_acc. Considerando que el margen entre las tres mejores configuraciones es
+  muy reducido y que el primer lugar (Adam con wd=1e-4) es un modelo muy
+  sobreconfiado, se podría cambiar la regla por la siguiente:
+
+  > Si la diferencia de val_acc con la máxima es menor que la desviación de
+  val_acc entre épocas (~0.4 pp), las configuraciones se consideran empatadas;
+  entre ellas se elige la de menor val_loss."
+
+  Con esa regla empatan las primeras cuatro configuraciones con mayor val_acc y
+  gana SGD+momentum wd=1e-3. Esta configuración además se respalda por el
+  hecho de que en ECE, signo y norma la diferencia es amplia y apunta en la
+  misma dirección. Además, una configuración estable y bien calibrada como esta
+  hace más interpretables los efectos del aumento de datos y del dropout.
+
+  Con ello, la configuración del experimento ganador sería:
+  ConfiguracionExperimento(nombre='SGD+momentum wd=0.001',
+  dataset='FashionMNIST', optimizador='SGD+momentum', tasa_aprendizaje=0.001,
+  weight_decay=0.001, epocas=30, tamano_lote=128, tamano_entrenamiento=None,
+  con_aumento=False, probabilidad_dropout=0.0, semilla=1234)
+
+⏺ La justificación está bien armada. Antes de darla por buena hay que corregir
+  un error y precisar tres cosas.
+
+  Error
+  - tasa_aprendizaje=0.001 es incorrecto. El lr de SGD+momentum es 0.01 (1e-2);
+    0.001 es el de Adam. Debe decir tasa_aprendizaje=0.01. No conviene copiar
+    este bloque a mano: cuando lo implemente, el notebook va a imprimir la
+    configuración real.
+
+  Para precisar
+  1. Definir el umbral sin "~". Una regla tiene que ser reproducible. Por
+     ejemplo: "…menor que la desviación estándar de val_acc en las épocas 21–30
+     (0.37–0.46 pp entre las cuatro mejores; se usa 0.4 pp)". A tu favor: el
+     conjunto de empatadas es el mismo con cualquier umbral entre 0.18 pp (la
+     diferencia con la cuarta) y 0.91 pp (la diferencia con la quinta, Adam
+     wd=0). Vale la pena decirlo, porque muestra que el resultado no depende del
+     umbral exacto.
+  2. Decir que la regla se definió después de ver los resultados y que, con el
+     criterio original, gana Adam wd=1e-4. Tu texto lo sugiere ("una vez
+     observados los resultados"), pero conviene decirlo explícitamente y
+     llamarlo corrección a la especificación. Eso es lo que pide la profesora y
+     lo que hace defendible el cambio.
+  3. Mencionar la robustez a la métrica de desempate. Si se desempata por ECE en
+     lugar de val_loss, también gana SGD+momentum wd=1e-3. Esto descarta que la
+     métrica se haya escogido para favorecerla.
+
+  Detalles
+  - Inconsistencia: dices "el margen entre las tres mejores", pero después
+    empatan cuatro. Puedes cuantificarlo: "las cuatro mejores quedan dentro de
+    0.18 pp".
+  - Erratas: "unicamente" → únicamente. Al final de la regla hay unas comillas
+    de cierre " que sobran.
+
+  Cuando la cierres, implemento la corrección:
+  - En el notebook: una celda 7.6 que aplica la regla en código (empatadas,
+    desempate por val_loss y comprobación con ECE) y define
+    configuracion_ganadora_grid como la ganadora corregida. Adam wd=1e-4 se
+    conserva en las tablas como ganadora por el criterio original.
+  - En el plan: registro la corrección en la tabla de decisiones, marcada como
+    tal.
+  - En la bitácora: una sección que recalcula la regla desde el CSV y comprueba
+    que la configuración de la ganadora difiere de Adam wd=1e-4 solo en
+    optimizador, lr y weight decay.
+
+  ¿Te parece?
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Ayudame a reescribir con los cambios sugeridos.
+
+⏺ Te dejo la versión con los cambios, conservando tu redacción donde se pudo:
+
+  ---
+
+  Corrección a la especificación: criterio de selección de la configuración
+  ganadora
+
+  Una vez observados los resultados, vale la pena reconsiderar la decisión de
+  elegir la configuración ganadora únicamente por val_acc. Las cuatro mejores
+  configuraciones quedan dentro de 0.18 pp (0.8978 a 0.8960). Esa diferencia es
+  menor que la oscilación de val_acc de cualquiera de ellas entre épocas: la
+  desviación estándar en las épocas 21–30 va de 0.37 a 0.46 pp. Además, el
+  primer lugar (Adam con wd=1e-4) es un modelo muy sobreconfiado (ECE = 0.0445,
+  confianza − accuracy = +0.0445, octavo lugar de 9 en calibración). Por ello,
+  se cambia la regla por la siguiente:
+
+  ▎ Si la diferencia de val_acc (última época) con la máxima es menor que 0.4
+  ▎ pp, aproximadamente la desviación estándar de val_acc en las épocas 21–30,
+  ▎ las configuraciones se consideran empatadas. Entre ellas se elige la de
+  ▎ menor val_loss.
+
+  Con esa regla empatan las cuatro configuraciones con mayor val_acc y gana
+  SGD+momentum wd=1e-3, con la menor val_loss de las 9 configuraciones (0.2939).
+  El resultado es robusto en dos sentidos:
+  - Al umbral: el conjunto de empatadas es el mismo con cualquier umbral entre
+    0.18 pp (la diferencia con la cuarta) y 0.91 pp (la diferencia con la
+    quinta, Adam wd=0).
+  - A la métrica de desempate: si se desempata por ECE en lugar de val_loss,
+    también gana SGD+momentum wd=1e-3 (0.0180).
+
+  Esta configuración además se respalda en que, en ECE, signo y norma, la
+  diferencia con las demás es amplia y apunta en la misma dirección. Por último,
+  una configuración estable y bien calibrada como esta hace más interpretables
+  los efectos del aumento de datos y del dropout en los experimentos siguientes.
+
+  Transparencia: esta regla se definió después de ver los resultados del grid.
+  Con el criterio original de la especificación (mayor val_acc en la última
+  época), la ganadora es Adam con wd=1e-4 (0.8978). Por eso se conserva en las
+  tablas como referencia.
+
+  ---
+
+  Cambios respecto a tu versión:
+  - Quité el bloque ConfiguracionExperimento(...). Lo va a imprimir la celda 7.6
+    desde el código, ya con el lr correcto (0.01), y así no hay riesgo de que
+    el texto y el código difieran.
+  - Agregué el título "Corrección a la especificación" para que quede marcada.
+  - Pasé de "~0.4 pp" a un umbral fijo de 0.4 pp, con su origen explicado.
+  - Agregué los dos argumentos de robustez y el párrafo de transparencia.
+
+  ¿Quieres que la pegue en la celda donde la tienes, en lugar de tu versión
+  actual? Si me das el visto bueno, en el mismo paso implemento la celda 7.6 y
+  los registros del plan y de la bitácora.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Ya la pegue yo
+
+⏺ Veo dónde quedó tu texto para poner la celda 7.6 justo después.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Ya apliqué la corrección en las celdas 7.6, 7.3, las notas de la sección 7 y
+  la bitácora; ahora sigo con la verificación. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)  ⎿  Updated notebooks/proyecto_final.ipynb +68 -10
+      2165      "\n",
+      2166      "**Configuración.** La misma de la sección 6. El único ca
+            mpo que cambia respecto a cada corrida de MNIST es el `datase
+            t`. La normalización usa las constantes de los 54k de train d
+            e Fashion-MNIST (sección 3.2).\n",
+      2167      "\n",
+      2168 -    "**Criterio de selección** (especificación): la mayor **v
+           -al_acc de la última época**. Como columnas informativas tambi
+           -én se reportan la val_acc promedio de las últimas 5 épocas, e
+           -l ECE y su signo (confianza − accuracy). En MNIST, la última 
+           -época de Adam resultó ruidosa (sección 6).\n",               
+      2168 +    "**Criterio de selección** (especificación): la mayor **v
+           +al_acc de la última época**. *(Corregido después de ver los r
+           +esultados: ver \"Corrección a la especificación\" y la celda 
+           +7.6 al final de esta sección.)* Como columnas informativas ta
+           +mbién se reportan la val_acc promedio de las últimas 5 épocas
+           +, el ECE y su signo (confianza − accuracy). En MNIST, la últi
+           +ma época de Adam resultó ruidosa (sección 6).\n",            
+      2169      "\n",
+      2170      "**Predicción** (textual de la especificación):\n",
+      2171      "> Esperaría que se mantengan parcialmente las conclusion
+            es del grid de la tarea 5. Supongo que el mejor optimizador s
+            eguirá siendo Adam o Momentum con WD igual a 0.001. Entre cor
+            ridas, a medida que aumente el valor de WD, en Adam espero ve
+            r una reducción de la norma mucho más agresiva que en Momentu
+            m, en SGD espero que la norma casi no cambie porque seguramen
+            te el modelo esté subajustando.\n",
+     ...
+      3286     ],
+      3287     "source": [
+      3288      "# ======================================================
+            ======================\n",
+      3289 -    "# 7.3 Tabla resumen y configuración ganadora (criterio: 
+           -val_acc de la última época)\n",                              
+      3289 +    "# 7.3 Tabla resumen, rankings y ganadora por el criterio
+           + original (val_acc de la última época)\n",                   
+      3290      "# ======================================================
+            ======================\n",
+      3291      "tabla_grid_fashion = tabla_resumen(resultados_grid_fashi
+            on, len(indices_entrenamiento))\n",
+      3292      "display(tabla_grid_fashion)\n",
+     ...
+      3299      "print(\"Ranking por ECE (informativo):\")\n",
+      3300      "display(tabla_grid_fashion.sort_values(columna_ece)[COLU
+            MNAS_RANKING].reset_index(drop=True))\n",
+      3301      "\n",
+      3302 -    "# La ganadora se conserva como objeto de configuración: 
+           -es la base de las fases 6 a 9.\n",                           
+      3303 -    "nombre_ganadora_grid = tabla_grid_fashion.loc[tabla_grid
+           -_fashion[\"val_acc\"].idxmax(), \"nombre\"]\n",              
+      3304 -    "configuracion_ganadora_grid = next(configuracion for con
+           -figuracion in configuraciones_grid_fashion\n",               
+      3305 -    "                                   if configuracion.nomb
+           -re == nombre_ganadora_grid)\n",                              
+      3302 +    "# Ganadora por el criterio ORIGINAL de la especificación
+           + (mayor val_acc de la última época).\n",                     
+      3303 +    "# La base de las fases 6 a 9 se define en 7.6, con el cr
+           +iterio corregido.\n",                                        
+      3304 +    "nombre_ganadora_criterio_original = tabla_grid_fashion.l
+           +oc[tabla_grid_fashion[\"val_acc\"].idxmax(), \"nombre\"]\n", 
+      3305 +    "configuracion_ganadora_criterio_original = next(configur
+           +acion for configuracion in configuraciones_grid_fashion\n",  
+      3306 +    "                                                if confi
+           +guracion.nombre == nombre_ganadora_criterio_original)\n",    
+      3307      "segunda_val_acc = tabla_grid_fashion[\"val_acc\"].nlarge
+            st(2).iloc[1]\n",
+      3307 -    "print(f\"Ganadora del grid: {nombre_ganadora_grid} → val
+           -_acc={tabla_grid_fashion['val_acc'].max():.4f} \"\n",        
+      3308 -    "      f\"(ventaja sobre la segunda: {(tabla_grid_fashion
+           -['val_acc'].max() - segunda_val_acc) * 100:.2f} pp)\")\n",   
+      3309 -    "print(configuracion_ganadora_grid)\n"                   
+      3308 +    "print(f\"Ganadora por el criterio original: {nombre_gana
+           +dora_criterio_original} → val_acc={tabla_grid_fashion['val_ac
+           +c'].max():.4f} \"\n",                                        
+      3309 +    "      f\"(ventaja sobre la segunda: {(tabla_grid_fashion
+           +['val_acc'].max() - segunda_val_acc) * 100:.2f} pp)\")\n"    
+      3310     ]
+      3311    },
+      3312    {
+     ...
+      3653     "source": [
+      3654      "### Observaciones (hechos, sin interpretación)\n",
+      3655      "\n",
+     … +69 lines (ctrl+o to expand)
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Ahora registro la corrección en el plan y agrego la sección 14 de la bitácora.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      ruta = "docs/plan_de_trabajo.md"…)
+  ⎿  Updated docs/plan_de_trabajo.md +2 -2
+      29  |---|---|
+      30  | Normalización | Constantes calculadas solo sobre los 54k de t
+          rain y aplicadas igual a todos los N, a validación, a test y a
+          la réplica en MNIST. La Tarea 5 usa estadísticas de los 60k, qu
+          e incluyen validación (bitácora, sección 2). |
+      31  | Dropout | Después de la ReLU de la capa de 512 y antes de `Li
+          near(512, 10)`. No se reutiliza `DeepMLP` de clase, que con una
+           sola capa oculta no agrega dropout (bitácora, sección 3). |
+      32 -| Ganadora del grid | Se elige en Fashion-MNIST por val_acc. Au
+         -n así se reporta el ECE de todas las configuraciones. |        
+      32 +| Ganadora del grid | Se elige en Fashion-MNIST por val_acc. Au
+         +n así se reporta el ECE de todas las configuraciones. **Correcc
+         +ión (2026-12-04, después de ver los resultados de la fase 5):**
+         + si la val_acc de la última época está a menos de 0.4 pp de la 
+         +máxima (≈ desviación de val_acc entre épocas), las configuracio
+         +nes se consideran empatadas y entre ellas gana la de menor val_
+         +loss. Ganadora corregida: SGD+momentum wd=1e-3; por el criterio
+         + original ganaba Adam wd=1e-4 (+0.05 pp). Justificación en la s
+         +ección 7 del notebook; verificación en la bitácora, sección 14.
+         + |                                                             
+      33  | Pocos datos | 40 épocas y batch 64, como el Ejercicio 3 de la
+           Tarea 5. El optimizador, el lr y el WD son los de la ganadora
+          del grid. Así interpretamos "los hiperparámetros de arriba" de
+          la especificación. Limitación: con épocas fijas, el número de a
+          ctualizaciones crece con N (~320 / 1,280 / 6,280). |
+      34  | Subconjuntos de N | Solo de train, balanceados por clase (N/1
+          0 ejemplos por clase) y anidados (500 ⊂ 2000 ⊂ 10000); son los
+          mismos para todas las configuraciones. |
+      35  | Inciso (d) | Diagramas de confiabilidad de las dos mejores co
+          nfiguraciones del grid de Fashion-MNIST, más el de la receta ga
+          nadora de N=2000. |
+     ...
+      82  - *Verificación:* contraste con los resultados de la Tarea 5. L
+          as diferencias por el cambio de normalización se documentan.
+      83 
+      84  ### Fase 5 (a): Grid en Fashion-MNIST
+      85 -- Mismo grid que la fase 4. Se elige la ganadora por val_acc.  
+      85 +- Mismo grid que la fase 4. Se elige la ganadora por val_acc. *
+         +*Corrección:** con regla de empate (0.4 pp) y desempate por val
+         +_loss (ver la tabla de decisiones).                            
+      86  - Tabla comparativa MNIST vs. Fashion-MNIST: ¿se mantienen las
+          conclusiones del grid?
+      87 
+      88  ### Fase 6 (b): Pocos datos
+  ⎿  Updated verificacion/verificacion.ipynb +85 -2
+      31      "| 10 | 2026-12-03 | ECE: revisión del cálculo y del patrón
+           no monótono con weight decay | Cálculo correcto; el rebote de
+          SGD+momentum wd=1e-3 es subconfianza y está dentro del ruido |\
+          n",
+      32      "| 11 | 2026-12-04 | Adam: val_loss en U mientras val_acc s
+          ube (afirmación de la Tarea 5) | ver tabla de la sección |\n",
+      33      "| 12 | 2026-12-04 | Columna nueva: signo de la calibración
+           (confianza − accuracy) | OK: coincide con cálculo independient
+          e; el resto del CSV no cambia |\n",
+      34 -    "| 13 | 2026-12-04 | Fase 5: grid en Fashion-MNIST, factor 
+         -único, datos correctos, ganadora y reproducibilidad | OK: ganad
+         -ora Adam wd=1e-4 (0.8978, +0.05 pp) |\n",                      
+      34 +    "| 13 | 2026-12-04 | Fase 5: grid en Fashion-MNIST, factor 
+         +único, datos correctos, ganadora y reproducibilidad | OK: ganad
+         +ora por el criterio original Adam wd=1e-4 (0.8978, +0.05 pp) |\
+         +n",                                                            
+      35 +    "| 14 | 2026-12-04 | Corrección: regla de empate para la ga
+         +nadora del grid de Fashion-MNIST | ver resumen de la sección |\
+         +n",                                                            
+      36      "\n",
+      37      "---"
+      38     ]
+     ...
+      8272      "- **13.4 Ganadora:** recalculada desde el historial es *
+            *Adam wd=1e-4** (0.8978), la misma que elige el proyecto, sin
+             empates. Su ventaja sobre la segunda es de 0.05 pp. Las colu
+            mnas val_acc y promedio de las últimas 5 coinciden con el his
+            torial.\n",
+      8273      "- **13.5 Reproducibilidad:** al repetir la corrida ganad
+            ora en este kernel, las 8 series por época son idénticas al C
+            SV.\n",
+      8274      "\n",
+      8274 -    "**Decisión:** la ganadora del grid es Adam wd=1e-4, segú
+           -n el criterio de la especificación. Queda pendiente el visto 
+           -bueno del autor antes de usarla como base de las fases 6 a 9.
+           -\n"                                                          
+      8275 +    "**Decisión:** por el criterio de la especificación, la g
+           +anadora es Adam wd=1e-4. Después de ver estos resultados, el 
+           +autor corrigió el criterio (regla de empate, sección 14).\n" 
+      8276 +   ]                                                         
+      8277 +  },                                                         
+      8278 +  {                                                          
+      8279 +   "cell_type": "markdown",                                  
+      8280 +   "id": "944afb4f",                                         
+      8281 +   "metadata": {},                                           
+      8282 +   "source": [                                               
+      8283 +    "## 14. Corrección: regla de empate para elegir la ganado
+           +ra del grid de Fashion-MNIST\n",                             
+      8284 +    "\n",                                                    
+      8285 +    "**Contexto.** Después de ver los resultados de la fase 5
+           +, el autor corrigió el criterio de selección de la especifica
+           +ción (mayor val_acc de la última época):\n",                 
+      8286 +    "\n",                                                    
+      8287 +    "> Si la diferencia de val_acc (última época) con la máxi
+           +ma es menor que 0.4 pp, las configuraciones se consideran emp
+           +atadas; entre ellas se elige la de menor val_loss.\n",       
+      8288 +    "\n",                                                    
+      8289 +    "| | Verificación | Por qué importa |\n",                
+      8290 +    "|---|---|---|\n",                                       
+      8291 +    "| 14.1 | La regla, recalculada de forma independiente de
+           +sde el CSV del historial (época 30, sin redondear), da el mis
+           +mo conjunto de empatadas y la misma ganadora que la celda 7.6
+           + del proyecto (se lee su salida guardada) | La corrección se 
+           +aplica como está escrita |\n",                               
+      8292 +    "| 14.2 | Robustez: intervalo de umbrales que da el mismo
+           + conjunto de empatadas; desempate por ECE como comprobación; 
+           +desviación de val_acc en las épocas 21–30 | La elección no de
+           +pende del valor exacto del umbral ni de la métrica de desempa
+           +te |\n",                                                     
+      8293 +    "| 14.3 | La configuración ganadora corregida tiene el lr
+           + fijo de su optimizador (1e-2) y difiere de la ganadora origi
+           +nal solo en optimizador, lr y weight decay | La base de las f
+           +ases 6–9 es una configuración del grid, sin cambios ocultos |
+           +\n"                                                          
+      8294 +   ]                                                         
+      8295 +  },                                                         
+      8296 +  {                                                          
+      8297 +   "cell_type": "code",                                      
+      8298 +   "execution_count": null,                                  
+      8299 +   "id": "8fb942ce",                                         
+      8300 +   "metadata": {},                                           
+      8301 +   "outputs": [],                                            
+     … +59 lines (ctrl+o to expand)
+
+  Ran 2 shell commands, wrote 1 memory (ctrl+o to expand)
+
+⏺ Estoy ejecutando el notebook del proyecto con la celda 7.6 (unos 10 minutos).
+  No lo edites mientras corre. Después ejecuto la bitácora con la sección 14 y
+  te paso los resultados.
+
+  Esto es lo que cambié:
+  - Celda 7.3: ahora calcula configuracion_ganadora_criterio_original (Adam
+    wd=1e-4) y la imprime como "ganadora por el criterio original".
+  - Celda 7.6 (nueva, después de tu texto): aplica la regla con los valores sin
+    redondear y muestra las empatadas, el intervalo de umbrales que da el mismo
+    resultado y el desempate por ECE como comprobación. Define
+    configuracion_ganadora_grid, que será la base de las Fases 6 a 9.
+  - Notas de corrección: en el encabezado de la sección 7 y en mis
+    observaciones.
+  - Plan de trabajo: la tabla de decisiones y la descripción de la Fase 5
+    registran la corrección, marcada y fechada.
+  - Bitácora, sección 14 (nueva):
+    - Recalcula la regla desde el CSV y la compara con la salida de la 7.6.
+    - Comprueba que el resultado no cambia con el umbral ni con la métrica de
+      desempate.
+    - Comprueba que la ganadora corregida usa el lr de su optimizador (0.01) y
+      difiere de Adam wd=1e-4 solo en optimizador, lr y weight decay.
+
+⏺ Background command "Execute project notebook with cell 7.6" completed (exit
+  code 0)
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+⏺ El proyecto se ejecutó y la celda 7.6 da lo esperado:
+  - Empatadas: las cuatro (Adam wd=1e-4 y las tres de SGD+momentum).
+  - Ganadora corregida: SGD+momentum wd=1e-3, con tasa_aprendizaje=0.01.
+  - Desempate por ECE: da la misma ganadora.
+
+  Corrección a tu texto (error mío): te pasé el límite superior del umbral como
+  0.91 pp, pero calculado con los valores sin redondear es 0.92 pp (0.9167). Yo
+  restaba val_acc ya redondeadas (0.8978 − 0.8887). En tu celda de
+  justificación, cambia "0.91 pp (la diferencia con la quinta, Adam wd=0)" por
+  "0.92 pp". El intervalo correcto, como lo imprime la 7.6, es (0.18, 0.92] pp.
+  No lo cambié yo porque es tu celda; si quieres, lo hago.
+
+  Ya está corriendo la bitácora con la sección 14 (unos 20 minutos). Te aviso
+  cuando termine.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Quiero hacer aqui un checkpoint. ya hice un export de la coversación y me
+  gustaría hacer push a git. Puedo hacerlo ahora o me recomiendas esperar a que
+  termine de correr la bitacora?
+
+⏺ Te recomiendo esperar a que termine la bitácora, que debe faltarle poco más de
+  10 minutos. Mientras corre, nbconvert tiene verificacion.ipynb "en el aire":
+  al terminar lo reescribe completo. Si haces commit ahora, guardarías la
+  versión anterior, sin las salidas de la sección 14, y el archivo cambiaría
+  justo después.
+
+  Cuando termine, hago lo que me toca del checkpoint:
+  1. Reviso que la sección 14 pase y escribo su "Resultado observado".
+  2. Vuelvo a copiar el .jsonl de la sesión a transcripcion/ y agrego la fila
+     del corte al README. Así la copia incluye todo lo que pase hasta ese
+     momento.
+
+  Después tú haces add, commit y push.
+
+  Antes del commit, dos cosas:
+  - Tu celda de justificación todavía dice "0.91 pp"; el valor correcto es 0.92
+    pp.
+  - Archivos .pyc en git: src/__pycache__/*.pyc está versionado; aparece como
+    modificado en el git status. Son archivos compilados que cambian con cada
+    ejecución. Te sugiero agregar __pycache__/ al .gitignore y sacarlos del
+    índice con git rm -r --cached src/__pycache__. ¿Quieres que lo haga en el
+    mismo paso? No borra nada de tu disco.
+
+  Te aviso en cuanto termine la bitácora.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Si haz lo que me recomiednas de los archivos cache
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Bash(printf '\n# Bytecode de Python (se regenera al importar
+      src/)\n__pycache__/\n*.pyc\n' >> .gitignore && git rm -r --cached -q
+      src/__pycache__ && git status --sho…)
+  ⎿  Updated .gitignore +4
+      3 
+      4  # Datos descargados (cada dataset en su subcarpeta: notebooks/da
+         ta/<Dataset>/)
+      5  notebooks/data/
+      6 +                                                                
+      7 +# Bytecode de Python (se regenera al importar src/)             
+      8 +__pycache__/                                                    
+      9 +*.pyc                                                           
+
+⏺ Listo:
+  - .gitignore: agregué __pycache__/ y *.pyc, con un comentario.
+  - Índice de git: saqué los 7 .pyc de src/__pycache__/ con git rm --cached. En
+    git status aparecen como borrados (D, ya en staging), pero siguen en tu
+    disco; solo dejan de versionarse. Cuando hagas el commit, salen del
+    repositorio.
+
+  Al revisar el git status noté que resultados/ no está versionada (aparece como
+  ??). Ahí están los CSV de las Fases 4 y 5, que la bitácora usa como
+  evidencia. Te recomiendo incluirla en el commit, junto con los CSV nuevos de
+  verificacion/referencias/ y tu segundo_corte_transcripcion.txt.
+
+  Sigo esperando a la bitácora para cerrar el checkpoint (sección 14, copia del
+  .jsonl y fila del README).
+
+⏺ Background command "Check errors and run verification log with section 14"
+  completed (exit code 0)
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Todo pasó. Antes de cerrar reviso una cosa: la sección 14 da 0.12 pp para
+  SGD+momentum wd=1e-3, y en mis observaciones escribí −0.11 pp, calculado con
+  valores redondeados.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated docs/plan_de_trabajo.md +1 -1
+      44  | [x] | 2 | Split, normalización, subconjuntos de N y data load
+          ers | – | – |
+      45  | [x] | 3 | Modelo y utilidades (entrenamiento, evaluación, ECE
+          , diagrama de confiabilidad, matriz de confusión) | – | – |
+      46  | [x] | 4 | Calibración: grid optimizador × WD en MNIST | base
+          | 9 |
+      47 -| [ ] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora p
+         -or val_acc | (a) | 9 |                                         
+      47 +| [x] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora p
+         +or val_acc (corregido: regla de empate) | (a) | 9 |            
+      48  | [ ] | 6 | Pocos datos: N ∈ {500, 2000, 10000} × {sin, con aum
+          ento} | (b) | 6 |
+      49  | [ ] | 7 | Dropout p=0.5 sobre la ganadora de N=2000, más la e
+          xtensión de Adam con WD=0 y dropout | (c) | 1 + 1 |
+      50  | [ ] | 8 | ECE y diagramas de confiabilidad (dos mejores del g
+          rid y receta de N=2000) | (d) | – |
+  ⎿  Updated notebooks/proyecto_final.ipynb +2 -2
+      3653      "### Observaciones (hechos, sin interpretación)\n",
+      3654      "\n",
+      3655      "**Configuración ganadora por el criterio original** (val
+            _acc de la última época): **Adam con wd=1e-4**, val_acc = 0.8
+            978. *(La ganadora corregida está en 7.6.)*\n",
+      3656 -    "- Las cuatro mejores quedan dentro de 0.18 pp: Adam wd=1
+           -e-4 (0.8978), SGD+momentum wd=0 (0.8973, −0.05 pp), SGD+momen
+           -tum wd=1e-3 (0.8967, −0.11 pp) y SGD+momentum wd=1e-4 (0.8960
+           -, −0.18 pp).\n",                                             
+      3656 +    "- Las cuatro mejores quedan dentro de 0.18 pp: Adam wd=1
+           +e-4 (0.8978), SGD+momentum wd=0 (0.8973, −0.05 pp), SGD+momen
+           +tum wd=1e-3 (0.8967, −0.12 pp) y SGD+momentum wd=1e-4 (0.8960
+           +, −0.18 pp).\n",                                             
+      3657      "- Por val_acc promedio de las últimas 5 épocas también g
+            ana Adam wd=1e-4 (0.8962). Siguen SGD+momentum wd=1e-3 (0.895
+            4) y SGD+momentum wd=0 (0.8951): el segundo y el tercer lugar
+             se invierten respecto a la última época.\n",
+      3658      "- Entre las épocas 16 y 30, la val_acc de las corridas d
+            e SGD+momentum y Adam oscila en rangos de 1.2 a 1.7 pp (por e
+            jemplo, Adam wd=1e-4: 0.8895–0.9015). En la época 29, cinco c
+            orridas alcanzan su máximo (0.8965–0.9018) y en la 30 bajan.\
+            n",
+      3659      "- La ganadora tiene ECE = 0.0445 (octavo lugar de 9 por
+            ECE), es sobreconfiada (confianza − accuracy = +0.0445), con
+            $\\|\\theta\\|_2$ = 33.60, brecha = 0.0644 y val_loss = 0.346
+            0.\n",
+     ...
+      3677      "- **Norma del gradiente (última época):** SGD 1.40–1.44;
+             SGD+momentum 1.26 / 1.28 / 1.35; Adam 0.76 / 0.91 / 1.22. En
+             Adam con wd=0 baja durante todo el entrenamiento; con wd=1e-
+            3 sube a partir de la época 11.\n",
+      3678      "\n",
+      3679      "**Datos de la predicción** (sin juicio; la contrastación
+             es del autor):\n",
+      3680 -    "- \"El mejor optimizador seguirá siendo Adam o Momentum 
+           -con WD igual a 0.001\": la ganadora es Adam wd=1e-4. SGD+mome
+           -ntum wd=1e-3 queda tercera (−0.11 pp) y Adam wd=1e-3 sexta (0
+           -.8877).\n",                                                  
+      3680 +    "- \"El mejor optimizador seguirá siendo Adam o Momentum 
+           +con WD igual a 0.001\": la ganadora es Adam wd=1e-4. SGD+mome
+           +ntum wd=1e-3 queda tercera (−0.12 pp) y Adam wd=1e-3 sexta (0
+           +.8877).\n",                                                  
+      3681      "- \"En Adam … una reducción de la norma mucho más agresi
+            va que en Momentum; en SGD … que la norma casi no cambie\": c
+            on wd=1e-3, Adam −81%, SGD+momentum −42% y SGD −10%. SGD tien
+            e train limpio 0.898 y brecha 0.0157.\n",
+      3682      "- \"ECE … sobreconfiado, particularmente cuando el optim
+            izador sea Adam\": Adam wd=0 tiene el ECE más alto (0.0626) y
+             es sobreconfiado (+0.0616). Las 6 corridas de SGD+momentum y
+             Adam son sobreconfiadas.\n",
+      3683      "- \"Que [el ECE de Adam] termine siendo el más bajo de t
+            odas las configuraciones cuando el WD sea 0.001\": el más baj
+            o es SGD wd=1e-4 (0.0129). Adam wd=1e-3 (0.0170) es el cuarto
+            .\n",
+  ⎿  Updated transcripcion/README.md +1
+      13  |---|---|---|
+      14  | 2026-12-03 | 1 (`cce227c1`) | Fases 1–3 del plan y reorganiza
+          ción del código en `src/` |
+      15  | 2026-12-04 | 1 (`cce227c1`) | Fase 4 (calibración en MNIST) c
+          ompleta: controles de normalización, semilla, split y medición
+          de train_acc; tres versiones de la Tarea 5; revisión del ECE y
+          columna del signo; interpretación del autor |
+      16 +| 2026-12-04 | 1 (`cce227c1`) | Fase 5 (grid en Fashion-MNIST) 
+         +completa: ganadora por el criterio original (Adam wd=1e-4), cor
+         +rección marcada con regla de empate → SGD+momentum wd=1e-3; `.g
+         +itignore` de bytecode |                                        
+  ⎿  Updated verificacion/verificacion.ipynb +18 -1
+      32      "| 11 | 2026-12-04 | Adam: val_loss en U mientras val_acc s
+          ube (afirmación de la Tarea 5) | ver tabla de la sección |\n",
+      33      "| 12 | 2026-12-04 | Columna nueva: signo de la calibración
+           (confianza − accuracy) | OK: coincide con cálculo independient
+          e; el resto del CSV no cambia |\n",
+      34      "| 13 | 2026-12-04 | Fase 5: grid en Fashion-MNIST, factor
+          único, datos correctos, ganadora y reproducibilidad | OK: ganad
+          ora por el criterio original Adam wd=1e-4 (0.8978, +0.05 pp) |\
+          n",
+      35 -    "| 14 | 2026-12-04 | Corrección: regla de empate para la ga
+         -nadora del grid de Fashion-MNIST | ver resumen de la sección |\
+         -n",                                                            
+      35 +    "| 14 | 2026-12-04 | Corrección: regla de empate para la ga
+         +nadora del grid de Fashion-MNIST | OK: ganadora corregida SGD+m
+         +omentum wd=1e-3; robusta al umbral (0.18, 0.92] pp y al desempa
+         +te por ECE |\n",                                               
+      36      "\n",
+      37      "---"
+      38     ]
+     ...
+      8398      "print(\"campos distintos respecto a la ganadora original
+            :\",\n",
+      8399      "      proyecto.diferencias_entre_configuraciones(configu
+            racion_ganadora_original, configuracion_ganadora_corregida))\
+            n"
+      8400     ]
+      8401 +  },                                                         
+      8402 +  {                                                          
+      8403 +   "cell_type": "markdown",                                  
+      8404 +   "id": "9be7c37e",                                         
+      8405 +   "metadata": {},                                           
+      8406 +   "source": [                                               
+      8407 +    "**Resultado observado.**\n",                            
+      8408 +    "- **14.1:** la regla, recalculada desde el CSV (época 30
+           +, sin redondear), da el **mismo conjunto de empatadas** que l
+           +a celda 7.6 del proyecto: Adam wd=1e-4 y SGD+momentum con wd 
+           += 0, 1e-4 y 1e-3. También da la **misma ganadora corregida: S
+           +GD+momentum wd=1e-3**.\n",                                   
+      8409 +    "- **14.2 Robustez:**\n",                                
+      8410 +    "  - Diferencias con la máxima: 0.05 / 0.12 / 0.18 pp den
+           +tro del conjunto y 0.92 pp en la primera fuera de él (Adam wd
+           +=0). El conjunto de empatadas es el mismo con cualquier umbra
+           +l en (0.18, 0.92] pp.\n",                                    
+      8411 +    "  - El desempate por ECE da la misma ganadora.\n",      
+      8412 +    "  - La desviación de val_acc en las épocas 21–30 de las 
+           +empatadas va de 0.37 a 0.46 pp.\n",                          
+      8413 +    "- **14.3:** la ganadora corregida tiene el lr fijo de SG
+           +D+momentum (0.01). Respecto a la ganadora original difiere so
+           +lo en optimizador, lr y weight decay, sin otros cambios.\n", 
+      8414 +    "- *Nota de redondeo:* con valores redondeados a 4 decima
+           +les, las diferencias salen 0.11 y 0.91 pp. Sin redondear (com
+           +o aplica la regla) son 0.1167 y 0.9167 pp. En el proyecto se 
+           +usan los valores sin redondear.\n",                          
+      8415 +    "\n",                                                    
+      8416 +    "**Decisión:** la base de las fases 6 a 9 es **SGD+moment
+           +um wd=1e-3** (`configuracion_ganadora_grid`, celda 7.6). Adam
+           + wd=1e-4 queda como ganadora por el criterio original, como r
+           +eferencia.\n"                                                
+      8417 +   ]                                                         
+      8418    }
+      8419   ],
+      8420   "metadata": {
+  ⎿  … +1 file changed
+     transcripcion/sesion_1_cce227c1-5f18-450b-849d-3a1928ec5ca8.jsonl
+
+⏺ El checkpoint está listo para que hagas tu commit y push. La bitácora terminó
+  sin errores y la sección 14 pasa todas sus comprobaciones.
+
+  Sección 14: regla de empate
+  - Recalculada de forma independiente desde el CSV, da las mismas cuatro
+    empatadas y la misma ganadora que la celda 7.6: SGD+momentum wd=1e-3.
+  - El resultado no cambia con ningún umbral entre 0.18 y 0.92 pp, y desempatar
+    por ECE da la misma ganadora.
+  - La ganadora usa el lr de su optimizador (0.01). Respecto a Adam wd=1e-4 solo
+    cambian optimizador, lr y weight decay.
+
+  Ajustes del cierre
+  - En mis observaciones de la Fase 5 corregí "−0.11 pp" a −0.12 pp (dos
+    lugares), para que coincida con la 7.6, que usa valores sin redondear. En la
+    bitácora dejé una nota sobre esa diferencia de redondeo.
+  - Tu justificación ya dice 0.92 pp; no hay que cambiar nada ahí.
+  - En el plan, la Fase 5 quedó marcada [x] con la nota "corregido: regla de
+    empate".
+  - Copié de nuevo el .jsonl de la sesión a transcripcion/ y agregué la fila de
+    la Fase 5 al README de la transcripción.
+
+  Para el commit, verifica que entren:
+  - resultados/, que todavía no está versionada.
+  - Los CSV nuevos de verificacion/referencias/.
+  - Tu segundo_corte_transcripcion.txt.
+  - Los borrados de los .pyc, que ya están en staging.
+
+  La siguiente es la Fase 6: pocos datos, con N ∈ {500, 2000, 10000}, sin y con
+  aumento de datos. Usará SGD+momentum wd=1e-3 con 40 épocas y lote 64. Cuando
+  quieras, arrancamos.
