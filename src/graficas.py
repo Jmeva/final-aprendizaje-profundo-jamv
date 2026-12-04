@@ -1,4 +1,4 @@
-"""Gráficas: estilo, ejemplos por clase, curvas, diagramas de confiabilidad y matriz de confusión.
+"""Gráficas: estilo, ejemplos por clase y aumentados, curvas, accuracy contra N, diagramas de confiabilidad y matriz de confusión.
 
 Paleta categórica en orden fijo (validada para daltonismo): el color sigue a la
 configuración, nunca a su posición en un ranking. Tintas y cuadrícula recesivas;
@@ -9,7 +9,7 @@ from typing import Optional
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.ticker import FuncFormatter, MaxNLocator, NullFormatter
+from matplotlib.ticker import FuncFormatter, LogLocator, MaxNLocator, NullFormatter
 
 COLORES_SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 TINTA_PRIMARIA, TINTA_SECUNDARIA = "#191919", "#666666"
@@ -58,6 +58,44 @@ def graficar_un_ejemplo_por_clase(dataset_torchvision, titulo: str) -> None:
     plt.show()
 
 
+def graficar_ejemplos_aumentados(dataset_con_aumento, posiciones: list, nombres_clases: list, media: float,
+                                 desviacion: float, numero_variantes: int = 6, titulo: str = "") -> None:
+    """Cuadrícula: cada fila es un ejemplo; la primera columna es la imagen original y las demás,
+    versiones aumentadas tal como las recibe la red (des-normalizadas para mostrarlas).
+
+    Usa el mismo DatasetConAumento del entrenamiento, así que muestra exactamente la
+    transformación que se aplica. Consume el generador global de torch: fijar la
+    semilla antes de llamarla para que la figura sea reproducible.
+
+    Parámetros:
+        dataset_con_aumento: DatasetConAumento (src/datos.py).
+        posiciones: posiciones dentro de ese dataset que se muestran (una por fila).
+        nombres_clases: nombre de cada clase, para rotular las filas.
+        media, desviacion: constantes de normalización, para des-normalizar.
+        numero_variantes: versiones aumentadas por ejemplo.
+    """
+    figura, ejes = plt.subplots(len(posiciones), numero_variantes + 1,
+                                figsize=(1.3 * (numero_variantes + 1), 1.4 * len(posiciones)), squeeze=False)
+    for fila, posicion in enumerate(posiciones):
+        etiqueta = int(dataset_con_aumento.etiquetas[posicion])
+        ejes[fila, 0].imshow(dataset_con_aumento.imagenes_uint8[posicion].numpy(), cmap="gray", vmin=0, vmax=255)
+        ejes[fila, 0].set_ylabel(nombres_clases[etiqueta], fontsize=8, rotation=0, ha="right", va="center")
+        for columna in range(1, numero_variantes + 1):
+            imagen_aumentada, etiqueta_aumentada = dataset_con_aumento[posicion]
+            assert int(etiqueta_aumentada) == etiqueta, "el aumento no debe cambiar la etiqueta"
+            ejes[fila, columna].imshow((imagen_aumentada.squeeze(0) * desviacion + media).numpy(),
+                                       cmap="gray", vmin=0, vmax=1)
+    for columna, eje in enumerate(ejes[0]):
+        eje.set_title("original" if columna == 0 else f"aumento {columna}", fontsize=8)
+    for eje in ejes.flat:
+        eje.set_xticks([])
+        eje.set_yticks([])
+        eje.grid(False)
+    figura.suptitle(titulo, fontsize=11)
+    figura.tight_layout()
+    plt.show()
+
+
 def graficar_curvas(resultados: list, titulo: str, colores: Optional[dict] = None) -> None:
     """Curvas por época de varias corridas, en 4 paneles con el mismo eje x.
 
@@ -89,12 +127,43 @@ def graficar_curvas(resultados: list, titulo: str, colores: Optional[dict] = Non
         if escala == "log":
             eje.yaxis.set_major_formatter(FORMATO_NUMERO_SIMPLE)
             limite_inferior, limite_superior = eje.get_ylim()
-            # Etiquetas en los ticks menores solo si el rango cubre menos de una década;
-            # con más, se enciman (0.009, 0.008, ...).
-            eje.yaxis.set_minor_formatter(FORMATO_NUMERO_SIMPLE if limite_superior / limite_inferior < 10
-                                          else NullFormatter())
+            if limite_superior / limite_inferior < 10:
+                # Menos de una década: se etiquetan también los ticks menores (0.7, 0.8, 0.9, ...).
+                eje.yaxis.set_minor_formatter(FORMATO_NUMERO_SIMPLE)
+            else:
+                # Una década o más: ticks principales en 1, 2 y 5 de cada década (0.05, 0.1, 0.2, 0.5, ...);
+                # sin etiquetas en los menores, que se enciman.
+                eje.yaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+                eje.yaxis.set_minor_formatter(NullFormatter())
     ejes[0].legend(loc="best")
     figura.suptitle(titulo, fontsize=13)
+    figura.tight_layout()
+    plt.show()
+
+
+def graficar_accuracy_contra_tamano(tabla, titulo: str, referencia: Optional[tuple] = None) -> None:
+    """val_acc (sólida) y train limpio (punteada) contra N, sin y con aumento, en escala log de N.
+
+    Parámetros:
+        tabla: salida de tabla_resumen con columnas N, aumento, train_acc y val_acc.
+        titulo: título de la figura.
+        referencia: (etiqueta, valor) opcional, dibujado como línea horizontal gris
+            (por ejemplo, la val_acc de la ganadora del grid con los 54k).
+    """
+    figura, eje = plt.subplots(figsize=(10, 4.5))
+    for con_aumento, color in [(False, COLORES_SERIES[0]), (True, COLORES_SERIES[1])]:
+        datos = tabla[tabla["aumento"] == con_aumento].sort_values("N")
+        etiqueta = "con aumento" if con_aumento else "sin aumento"
+        eje.plot(datos["N"], datos["val_acc"], color=color, marker="o", markersize=8, label=f"validación, {etiqueta}")
+        eje.plot(datos["N"], datos["train_acc"], color=color, marker="o", markersize=8, linestyle="--", alpha=0.8,
+                 label=f"train limpio, {etiqueta}")
+    if referencia is not None:
+        eje.axhline(referencia[1], color=COLOR_REFERENCIA, linestyle=":", linewidth=1.2, label=referencia[0])
+    tamanos = sorted(tabla["N"].unique())
+    eje.set(xscale="log", xlabel="N (ejemplos de entrenamiento)", ylabel="accuracy", title=titulo)
+    eje.set_xticks(tamanos, [f"{tamano:,}" for tamano in tamanos])
+    eje.xaxis.set_minor_formatter(NullFormatter())
+    eje.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0))      # fuera del área de datos: no tapa líneas
     figura.tight_layout()
     plt.show()
 

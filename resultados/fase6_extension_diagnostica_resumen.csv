@@ -1,0 +1,7 @@
+nombre,épocas,variante_aumento,dataset,optimizador,lr,weight_decay,N,aumento,dropout,train_acc,val_acc,val_acc_promedio_ultimas_5,brecha,val_loss,norma_parametros,norma_gradiente,ECE(15 bins),confianza_menos_accuracy
+N=2000 sin aumento,40,—,FashionMNIST,SGD+momentum,0.01,0.001,2000,False,0.0,0.997,0.8377,0.8362,0.1593,0.59,14.15,0.6261,0.0813,0.0813
+N=2000 con aumento,40,especificacion,FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,0.87,0.8132,0.8149,0.0568,0.5111,13.77,1.7277,0.017,0.0153
+"N=2000 sin aumento, 80 épocas",80,—,FashionMNIST,SGD+momentum,0.01,0.001,2000,False,0.0,1.0,0.8365,0.8362,0.1635,0.6474,13.56,0.2669,0.0934,0.0934
+"N=2000 con aumento, 80 épocas",80,especificacion,FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,0.9055,0.8373,0.8306,0.0682,0.4884,14.12,1.6717,0.0228,0.0185
+N=2000 con aumento ±5°,40,rotacion ±5°,FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,0.8835,0.8277,0.8256,0.0558,0.486,13.82,1.6346,0.0162,0.0111
+N=2000 con aumento sin rotación,40,sin rotacion,FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,0.89,0.8288,0.8269,0.0612,0.4827,13.92,1.6385,0.0268,0.0242

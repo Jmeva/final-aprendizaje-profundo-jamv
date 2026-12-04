@@ -84,3 +84,46 @@ def tabla_resumen(resultados: list, numero_ejemplos_completo: int,
             "confianza_menos_accuracy": round(metricas["confianza_menos_accuracy"], 4),
         })
     return pd.DataFrame(filas)
+
+
+def seleccionar_con_regla_de_empate(resultados: list, umbral_empate_pp: float,
+                                    epocas_desviacion: range = range(21, 31)) -> tuple:
+    """Aplica la regla de selección corregida (corrección a la especificación, fase 5).
+
+    Regla: las corridas cuya val_acc de la última época esté a menos de
+    umbral_empate_pp puntos porcentuales de la máxima se consideran empatadas;
+    entre ellas gana la de menor val_loss. Se usan los valores sin redondear.
+
+    Parámetros:
+        resultados: lista de salidas de ejecutar_experimento.
+        umbral_empate_pp: umbral de empate en puntos porcentuales.
+        epocas_desviacion: épocas (base 1) sobre las que se informa la desviación
+            estándar de val_acc, para documentar el umbral.
+
+    Devuelve:
+        (tabla_seleccion, nombre_ganadora, nombre_ganadora_por_ece): la tabla tiene una
+        fila por corrida, ordenada por val_acc, con la columna "empatada"; el desempate
+        por ECE se reporta como comprobación.
+    """
+    filas = []
+    for resultado in resultados:
+        val_acc_epocas = pd.Series(resultado["historial"]["accuracy_validacion"])
+        epocas_disponibles = [epoca for epoca in epocas_desviacion if epoca <= len(val_acc_epocas)]
+        filas.append({
+            "nombre": resultado["configuracion"].nombre,
+            "val_acc": resultado["metricas_finales"]["accuracy_validacion"],
+            "val_loss": resultado["metricas_finales"]["perdida_validacion"],
+            "ECE": resultado["metricas_finales"]["ece"],
+            "confianza_menos_accuracy": resultado["metricas_finales"]["confianza_menos_accuracy"],
+            f"desviacion val_acc épocas {epocas_desviacion.start}-{epocas_desviacion.stop - 1} (pp)":
+                val_acc_epocas.iloc[[epoca - 1 for epoca in epocas_disponibles]].std() * 100,
+        })
+    tabla_seleccion = pd.DataFrame(filas)
+    tabla_seleccion["diferencia con la máxima (pp)"] = (tabla_seleccion["val_acc"].max() - tabla_seleccion["val_acc"]) * 100
+    tabla_seleccion["empatada"] = tabla_seleccion["diferencia con la máxima (pp)"] < umbral_empate_pp
+    tabla_seleccion = tabla_seleccion.sort_values("val_acc", ascending=False).reset_index(drop=True)
+
+    empatadas = tabla_seleccion[tabla_seleccion["empatada"]]
+    nombre_ganadora = empatadas.loc[empatadas["val_loss"].idxmin(), "nombre"]
+    nombre_ganadora_por_ece = empatadas.loc[empatadas["ECE"].idxmin(), "nombre"]
+    return tabla_seleccion, nombre_ganadora, nombre_ganadora_por_ece

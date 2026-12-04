@@ -34,6 +34,7 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 | Subconjuntos de N | Solo de train, balanceados por clase (N/10 ejemplos por clase) y anidados (500 ⊂ 2000 ⊂ 10000); son los mismos para todas las configuraciones. |
 | Inciso (d) | Diagramas de confiabilidad de las dos mejores configuraciones del grid de Fashion-MNIST, más el de la receta ganadora de N=2000. |
 | Test | Se evalúa una sola vez, al final, con la ganadora del grid. **Pendiente:** probablemente también haya que evaluar la receta de 2,000 ejemplos para sustentar la recomendación; si se hace, se marcará como corrección. |
+| Extensión diagnóstica del aumento (fase 6) | **Agregada el 2026-12-04, después de ver los resultados de la fase 6 (fuera de la especificación).** Como el aumento bajó la val_acc en los tres N, se agregan 4 corridas en N=2000: 80 épocas sin y con aumento, y aumento con rotación de ±5° y sin rotación. No cambian la receta de N=2000 ni la base del dropout; sirven para interpretar y para la recomendación. |
 | Extensión | Una corrida extra de Adam con WD=0 y dropout p=0.5, con datos completos, comparada contra Adam con WD=0 del grid. Sirve para contrastar la predicción de "menos sobreconfianza con Adam y WD=0". |
 
 ## Fases
@@ -45,8 +46,8 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 | [x] | 3 | Modelo y utilidades (entrenamiento, evaluación, ECE, diagrama de confiabilidad, matriz de confusión) | – | – |
 | [x] | 4 | Calibración: grid optimizador × WD en MNIST | base | 9 |
 | [x] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora por val_acc (corregido: regla de empate) | (a) | 9 |
-| [ ] | 6 | Pocos datos: N ∈ {500, 2000, 10000} × {sin, con aumento} | (b) | 6 |
-| [ ] | 7 | Dropout p=0.5 sobre la ganadora de N=2000, más la extensión de Adam con WD=0 y dropout | (c) | 1 + 1 |
+| [x] | 6 | Pocos datos: N ∈ {500, 2000, 10000} × {sin, con aumento} (+ extensión diagnóstica) | (b) | 6 + 4 |
+| [x] | 7 | Dropout p=0.5 sobre la ganadora de N=2000, más la extensión de Adam con WD=0 y dropout | (c) | 1 + 1 |
 | [ ] | 8 | ECE y diagramas de confiabilidad (dos mejores del grid y receta de N=2000) | (d) | – |
 | [ ] | 9 | Evaluación única en test de la ganadora del grid y su matriz de confusión | – | – |
 | [ ] | 10 | Tabla consolidada e insumos para la recomendación con 2,000 ejemplos | – | – |
@@ -91,6 +92,7 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 - train_acc medido sobre el train limpio.
 - Curva de val_acc contra N (con y sin aumento) y cuadrícula visual que muestra que las transformaciones preservan la etiqueta.
 - *Verificación:* que el aumento no llegue al loader de validación.
+- **Extensión diagnóstica** (fuera de la especificación): 80 épocas y variantes de rotación en N=2000 (ver la tabla de decisiones).
 
 ### Fase 7 (c): Dropout
 - La ganadora de N=2000 (con o sin aumento); su único cambio es dropout p=0.5.

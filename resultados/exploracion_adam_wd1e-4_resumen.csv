@@ -1,0 +1,8 @@
+nombre,dataset,optimizador,lr,weight_decay,N,aumento,dropout,train_acc,val_acc,val_acc_promedio_ultimas_5,brecha,val_loss,norma_parametros,norma_gradiente,ECE(15 bins),confianza_menos_accuracy
+Adam wd=1e-4 | N=500 sin aumento,FashionMNIST,Adam,0.001,0.0001,500,False,0.0,1.0,0.7898,0.791,0.2102,0.8632,16.09,0.1043,0.1237,0.1236
+Adam wd=1e-4 | N=500 con aumento,FashionMNIST,Adam,0.001,0.0001,500,True,0.0,0.896,0.7657,0.7513,0.1303,0.6708,16.69,2.3413,0.0596,0.0586
+Adam wd=1e-4 | N=2000 sin aumento,FashionMNIST,Adam,0.001,0.0001,2000,False,0.0,1.0,0.8372,0.8383,0.1628,0.7272,20.67,0.2351,0.106,0.106
+Adam wd=1e-4 | N=2000 con aumento,FashionMNIST,Adam,0.001,0.0001,2000,True,0.0,0.887,0.8185,0.8218,0.0685,0.5324,22.24,2.0614,0.0323,0.0313
+Adam wd=1e-4 | N=10000 sin aumento,FashionMNIST,Adam,0.001,0.0001,10000,False,0.0,0.9746,0.8578,0.861,0.1168,0.6172,32.39,1.0507,0.0889,0.0889
+Adam wd=1e-4 | N=10000 con aumento,FashionMNIST,Adam,0.001,0.0001,10000,True,0.0,0.8615,0.8398,0.8521,0.0217,0.4421,31.36,1.9435,0.0268,0.0268
+Adam wd=1e-4 | N=2000 sin aumento + dropout 0.5,FashionMNIST,Adam,0.001,0.0001,2000,False,0.5,0.987,0.8493,0.8423,0.1377,0.5636,22.65,1.3648,0.0726,0.0726

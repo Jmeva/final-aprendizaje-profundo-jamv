@@ -14,3 +14,5 @@ Historial de cortes:
 | 2026-12-03 | 1 (`cce227c1`) | Fases 1–3 del plan y reorganización del código en `src/` |
 | 2026-12-04 | 1 (`cce227c1`) | Fase 4 (calibración en MNIST) completa: controles de normalización, semilla, split y medición de train_acc; tres versiones de la Tarea 5; revisión del ECE y columna del signo; interpretación del autor |
 | 2026-12-04 | 1 (`cce227c1`) | Fase 5 (grid en Fashion-MNIST) completa: ganadora por el criterio original (Adam wd=1e-4), corrección marcada con regla de empate → SGD+momentum wd=1e-3; `.gitignore` de bytecode |
+| 2026-12-04 | 1 (`cce227c1`) | Fase 6 (pocos datos) completa: 6 corridas, receta de N=2000 = sin aumento; extensión diagnóstica (80 épocas, rotación ±5°/0°) fuera de la especificación; interpretación del autor |
+| 2026-12-04 | 1 (`cce227c1`) | Fase 7 (dropout) completa: inciso (c) y extensión Adam wd=0 con dropout; exploración con Adam wd=1e-4 como base (se mantiene la regla corregida); ejecución por sección de la bitácora; interpretación del autor |
