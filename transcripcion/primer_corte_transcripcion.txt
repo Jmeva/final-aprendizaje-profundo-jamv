@@ -1,0 +1,2857 @@
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ <browser_instruction># Claude in Chrome browser automation
+
+  You have access to browser automation tools (mcp__claude-in-chrome__*) for
+  interacting with web pages in Chrome. Follow these guidelines for effective
+  browser automation.
+
+  ## Loading deferred tools
+
+  If the mcp__claude-in-chrome__* tools are deferred (must be loaded via
+  ToolSearch before use), load every tool you expect to need in ONE ToolSearch
+  call — the select query accepts a comma-separated list — never one call per
+  tool. Start with the core set:
+
+  ToolSearch with query
+  "select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__naviga
+  te,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__read_page,mcp__clau
+  de-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp"
+
+  Add task-specific tools to the same call when the task obviously needs them:
+  read_console_messages / read_network_requests for debugging, form_input for
+  forms, gif_creator for recordings, javascript_tool for page scripting.
+
+  ## GIF recording
+
+  When performing multi-step browser interactions that the user may want to
+  review or share, use mcp__claude-in-chrome__gif_creator to record them.
+
+  You must ALWAYS:
+  * Capture extra frames before and after taking actions to ensure smooth
+  playback
+  * Name the file meaningfully to help the user identify it later (e.g.,
+  "login_process.gif")
+
+  ## Console log debugging
+
+  You can use mcp__claude-in-chrome__read_console_messages to read console
+  output. Console output may be verbose. If you are looking for specific log
+  entries, use the 'pattern' parameter with a regex-compatible pattern. This
+  filters results efficiently and avoids overwhelming output. For example, use
+  pattern: "[MyApp]" to filter for application-specific logs rather than
+  reading all console output.
+
+  ## Alerts and dialogs
+
+  IMPORTANT: Do not trigger JavaScript alerts, confirms, prompts, or browser
+  modal dialogs through your actions. These browser dialogs block all further
+  browser events and will prevent the extension from receiving any subsequent
+  commands. Instead, when possible, use console.log for debugging and then use
+  the mcp__claude-in-chrome__read_console_messages tool to read those log
+  messages. If a page has dialog-triggering elements:
+  1. Avoid clicking buttons or links that may trigger alerts (e.g., "Delete"
+  buttons with confirmation dialogs)
+  2. If you must interact with such elements, warn the user first that this may
+  interrupt the session
+  3. Use mcp__claude-in-chrome__javascript_tool to check for and dismiss any
+  existing dialogs before proceeding
+
+  If you accidentally trigger a dialog and lose responsiveness, inform the user
+  they need to manually dismiss it in the browser.
+
+  ## Avoid rabbit holes and loops
+
+  When using browser automation tools, stay focused on the specific task. If
+  you encounter any of the following, stop and ask the user for guidance:
+  - Unexpected complexity or tangential browser exploration
+  - Browser tool calls failing or returning errors after 2-3 attempts
+  - No response from the browser extension
+  - Page elements not responding to clicks or input
+  - Pages not loading or timing out
+  - Unable to complete the browser task despite multiple approaches
+
+  Explain what you attempted, what went wrong, and ask how the user would like
+  to proceed. Do not keep retrying the same failing browser action or explore
+  unrelated pages without checking in first.
+
+  ## Tab context and session startup
+
+  IMPORTANT: At the start of each browser automation session, call
+  mcp__claude-in-chrome__tabs_context_mcp first to get information about the
+  user's current browser tabs. Use this context to understand what the user
+  might want to work with before creating new tabs.
+
+  Never reuse tab IDs from a previous/other session. Follow these guidelines:
+  1. Only reuse an existing tab if the user explicitly asks to work with it
+  2. Otherwise, create a new tab with mcp__claude-in-chrome__tabs_create_mcp
+  3. If a tool returns an error indicating the tab doesn't exist or is invalid,
+  call tabs_context_mcp to get fresh tab IDs
+  4. When a tab is closed by the user or a navigation error occurs, call
+  tabs_context_mcp to see what tabs are available</browser_instruction>
+
+❯ Empezaremos a trabajar mi proyecto final para la clase de aprendizaje
+  profundo. Antes de empezar con el notbeook de trabajo, quiero que revises
+  todos los archivos del repositorio con detenimiento. Particularmente, quiero
+  que leas con atención los archivos de la carpeta docs, ahí encontrarás el
+  archivo general con las instrucciones de la profesora, así como mi
+  especificación previa antes de trabajar. De igual manera, revisa el virtual
+  environment que cree y verifica que funcione y todo este en orden.
+
+⏺ Voy a revisar el repositorio completo, empezando por la estructura.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Ahora la especificación (Entrega 1). Extraigo el texto del PDF y del DOCX para
+  compararlos.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ PDF y DOCX coinciden. Noto que el commit 0a03fe6 modificó la especificación;
+  reviso qué cambió respecto a la versión original (importa porque la profesora
+  pide que esté congelada).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Ahora los notebooks: el de trabajo, los de clase y la Tarea 5 (la base de la
+  opción 1).
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ La Tarea 5 está clara. Ahora los notebooks de clase (referencia para auditar).
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Hallazgo importante en ese código de clase; lo anoto para el resumen. Ahora
+  verifico el entorno virtual.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ El .venv está sincronizado con uv.lock. Ahora una prueba funcional: imports,
+  MPS, un paso de entrenamiento y reproducibilidad.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Todo revisado. Guardo el contexto del proyecto en memoria para sesiones
+  futuras.
+
+  Wrote 2 memories (ctrl+o to expand)
+
+⏺ Revisé todo el repositorio: las instrucciones de la profesora, tu
+  especificación (comparé PDF, DOCX y la versión del primer commit), la Tarea 5,
+  los dos notebooks de clase, el notebook de trabajo y el entorno virtual. No
+  modifiqué ningún archivo del proyecto.
+
+  Entorno virtual: funciona bien
+
+  - .venv está creado con uv 0.11.19 y Python 3.13.11 (arm64). uv sync --locked
+    no tiene cambios pendientes: el entorno coincide con uv.lock.
+  - Versiones: torch 2.14.0, torchvision 0.29.0, numpy 2.5.3, pandas 3.0.6,
+    matplotlib, seaborn, scikit-learn, scipy y jupyter. Todos se importan sin
+    error.
+  - La GPU de tu Mac (MPS) está disponible. Corrí dos veces un
+    mini-entrenamiento con dropout y semilla 1234: dio exactamente el mismo
+    resultado en MPS y en CPU, así que la reproducibilidad funciona.
+  - datasets.FashionMNIST y el RandomAffine de tu especificación funcionan. El
+    servidor de descarga de Fashion-MNIST responde.
+  - El kernel de proyecto_final.ipynb (notebooks/proyecto_final.ipynb) apunta a
+    .venv, y su primera celda ya corrió en mps.
+
+  Hallazgos importantes
+
+  1. Tu especificación cambió después del primer commit. El commit 0a03fe6 (3
+     dic, 17:31) reescribió casi todo "Qué espero observar" y los puntos 4 y 7
+     del plan, sin marcar los cambios. Si la versión que entregaste en la
+     Entrega 1 es la anterior, esto choca con la regla de "especificación
+     congelada, correcciones marcadas", que vale 10 puntos. Confirma cuál
+     versión entregaste.
+  2. El modelo de clase desactiva el dropout en tu red. En DeepMLP de
+     Regularizacion.ipynb (notebooks/clase/Regularizacion.ipynb), la condición i
+     < len(hidden_sizes) - 1 impide poner dropout en la última capa oculta. Tu
+     red 784→512→10 solo tiene una capa oculta, así que con dropout_p=0.5 no se
+     aplicaría nada y no saldría ningún error. Tu especificación pide el dropout
+     justo después de la ReLU de la capa de 512 neuronas. Es un buen ejemplo
+     para el reporte de verificación.
+  3. La Tarea 5 normaliza con estadísticas de todo el set de entrenamiento. Usa
+     los valores estándar de MNIST (0.1307/0.3081), calculados sobre los 60k
+     ejemplos, que incluyen los de validación. Tu punto 7 exige usar solo
+     estadísticas de train. No hay que copiar esa parte.
+  4. Los números de la Tarea 5 no son idénticos entre corridas. El texto de
+     interpretación cita cifras distintas de las que imprime el propio notebook
+     (por ejemplo, val_acc 0.9813 en el texto contra 0.9817 en la salida). Al
+     reproducir el grid de MNIST, espera diferencias pequeñas. Las cifras del
+     reporte deben salir siempre de las salidas reales.
+
+  Ambigüedades de la especificación que hay que resolver en el plan
+
+  Ninguna obliga a reescribir la especificación, pero conviene decidirlas
+  explícitamente y, si alguna cambia lo escrito, marcarla como corrección:
+
+  - Criterio para elegir la ganadora del grid: de cuál grid sale (supongo que
+    del de Fashion-MNIST) y si se elige por val_acc o por ECE.
+  - Épocas con pocos datos: con 30 épocas y batch 128, N=500 recibe apenas unas
+    120 actualizaciones y N=10000 unas 2,400. El tamaño de N queda mezclado con
+    el número de pasos de entrenamiento. O se mantiene así y se documenta como
+    limitación, o se marca una corrección.
+  - Estadísticas de normalización para cada N: las de los 54k de train o las de
+    cada subconjunto.
+  - Tu predicción sobre dropout con Adam (WD=0): solo se puede probar si la
+    ganadora de N=2000 usa Adam.
+  - Una sola semilla: diferencias menores a unas décimas de punto pueden ser
+    ruido. Conviene reconocerlo como limitación en la interpretación.
+
+  Detalles menores
+
+  - notebooks/data/MNIST (63 MB, comprimido y descomprimido) está versionado en
+    git, y .gitignore no excluye datos. Sugiero decidir dónde descargar
+    Fashion-MNIST y dejar los datos fuera de git.
+  - El pyproject.toml conserva el nombre y la descripción de la plantilla. Es
+    solo cosmético.
+  - Transcripción: esta conversación cuenta como entregable. Expórtala completa
+    al terminar cada sesión (por ejemplo, con /export). Entregar sin ella es
+    descalificación automática.
+
+  Guardé este contexto en mi memoria del proyecto para las próximas sesiones.
+
+  Como siguiente paso, tu especificación dice que vas a definir reglas de
+  código. Puedo dejarlas en un CLAUDE.md; después armamos el plan de trabajo
+  antes de escribir código, empezando por las secciones de Dispositivo y
+  Reproducibilidad y de Data Loaders.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/tareas/Tarea5_Solucion.ipynb in the IDE.
+  This may or may not be related to the current task.</ide_opened_file>
+
+❯ Excelente, vayamos punto por punto de los hallazgos.
+
+  Respecto al cambio en la especificación, la profesora me brindó
+  retroalimentación de mi primera entrega y me pidió que corrigiera los puntos
+  antes de empezar a trabajar en el código con el agente. Esta versión es la
+  que queda congelada.
+
+  Respecto al notebook de la clase y que la configuración desactiva el dropout
+  en mi red, es correcta tu lectura. A la hora de codear la sección de dorpout
+  es necesario que corrijas este aspecto. Crea una nota en la memoria que se
+  llame pendientes de revisión y empieza con este punto.
+
+  Sobre la normalización, justo me refería a este aspecto, mi idea era poder
+  normalizar el set de fashion mnist tal y como lo hace la tarea 5. Ayudame a
+  comprender las diferencias entre una y otra. Sería correcto mi enfoque?
+
+  Sobre los números reportados, en efecto observo que hay diferencias pequeñas
+  entre lo escrito en markdown y las salidas de código, sin embargo las revise
+  y según yo se mantienen en general.
+
+  Ahora vamos con las ambigûedades:
+
+  La ganadora del grid será con los datos de Fashion MNIST y se eligirá por
+  val_acc, ya que, retomando la reflexión de la tarea, este no es un ejercicio
+  de política pública entonces es defendible que val_acc sea el parametro para
+  definir. De todas maneras, quiero observar como se comporta el ECE, así como
+  el diagrama de confiabilidad de las dos mejores configuraciones. Anota esto
+  también como pendiente en la lista que creaste en memoria.
+
+  Respecto a que son epocas con pocos datos, en el ejercicio de la tarea con
+  N_train=2000 observo las epocas aumentaron a 40 (no 30 como dijiste), y el
+  batch se redujo a 64. Te paso de nuevo la configuración, pero lee de nuevo y
+  por completo todo el notebook para que no cometas errores como este.
+  Ejercicio 3: Data augmentation en régimen de pocos datos
+
+  Setup. MNIST reducido a N_train = 2000 ejemplos (los primeros 2000 del split
+  de entrenamiento permutado, es decir una muestra aleatoria fija), la misma
+  red del ejercicio 1 (784 → 512 → 10), epochs=40, batch_size=64, lr=1e-2 con
+  SGD + momentum(0.9). La validación son los 6000 ejemplos del split de
+  validación, siempre sin augmentation.
+
+  Las tres condiciones.
+
+  | condición | transformación aplicada al train |
+  |---|---|
+  | baseline | ToTensor + Normalize |
+  | augment | RandomAffine(degrees=10, translate=(2/28, 2/28), scale=(0.95,
+  1.05)) + ToTensor + Normalize |
+  | gauss-noise | ToTensor + Normalize + ruido gaussiano σ=0.5 en unidades
+  normalizadas |
+  Sobre las estadisticas de normalización, quiero que igual tomes como base la
+  solución de la tarea para definirlo. Según yo es sobre las 54k de train, pero
+  igual verifica cual es y tomemos esa practica como referencia.
+
+⏺ Antes de responder, releo la Tarea 5 completa, esta vez con las salidas sin
+  recortar (en la primera lectura mi script cortaba las salidas largas), y
+  calculo las estadísticas de normalización para comprobarlas.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Voy a comprobar las estadísticas de normalización de MNIST y Fashion-MNIST,
+  tanto con los 54k de train que usa la Tarea 5 como con el conjunto completo,
+  descargando Fashion-MNIST en una carpeta temporal. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Ya tengo todo para responder. Actualizo la memoria: creo la nota de pendientes
+  y registro que la especificación vigente es la corregida.
+
+  Wrote 3 memories (ctrl+o to expand)
+
+⏺ Repasé tus puntos uno por uno.
+
+  1. Especificación
+
+  Entendido: la versión corregida según la retroalimentación de la profesora
+  (commit 0a03fe6) es la que queda congelada. Lo registré en memoria.
+
+  2. Dropout
+
+  Creé la nota "pendientes de revisión" en memoria. El punto 1 es corregir la
+  condición de DeepMLP: el dropout va después de la ReLU de la capa de 512 y
+  antes de Linear(512, 10), y hay que verificar que model.eval() lo apague en
+  validación y test.
+
+  3. Normalización: tu suposición no es correcta
+
+  Releí el código y calculé las estadísticas. La Tarea 5 no normaliza con los
+  54k de train. Usa las constantes fijas MEAN, STD = 0.1307, 0.3081, que son las
+  estadísticas de los 60k completos, incluida la validación:
+
+  ┌─────────────────────────────────┬───────────────┬───────────────────────┐
+  │           Subconjunto           │ MNIST media / │ Fashion-MNIST media / │
+  │                                 │      std      │          std          │
+  ├─────────────────────────────────┼───────────────┼───────────────────────┤
+  │ 60k (train + val), lo que usa   │ 0.1307 /      │ 0.2860 / 0.3530       │
+  │ la Tarea 5                      │ 0.3081        │                       │
+  ├─────────────────────────────────┼───────────────┼───────────────────────┤
+  │ 54k de train                    │ 0.1307 /      │ 0.2857 / 0.3529       │
+  │                                 │ 0.3082        │                       │
+  ├─────────────────────────────────┼───────────────┼───────────────────────┤
+  │ 6k de validación                │ 0.1301 /      │ 0.2894 / 0.3543       │
+  │                                 │ 0.3075        │                       │
+  ├─────────────────────────────────┼───────────────┼───────────────────────┤
+  │ N=500 (los primeros del train   │ 0.1320 /      │ 0.2835 / 0.3481       │
+  │ permutado)                      │ 0.3098        │                       │
+  └─────────────────────────────────┴───────────────┴───────────────────────┘
+
+  Además, en el ejercicio de N=2000 la Tarea 5 usa esas mismas constantes, sin
+  recalcularlas para el subconjunto.
+
+  En qué se diferencian los dos enfoques:
+  - En los números, casi nada. Con Fashion-MNIST la diferencia es de 0.0003 en
+    la media. Es un desplazamiento de las entradas que el sesgo de la primera
+    capa compensa, así que no cambiaría los resultados.
+  - En el protocolo, sí importa. Con los 60k, la validación participa en el
+    preprocesamiento y deja de estar del todo "sin ver". Tu punto 7, ya
+    congelado, exige estadísticas solo de train. La rúbrica pide revisar justo
+    eso: "¿se normalizó con estadísticas solo de train?". Si copias las
+    constantes estándar de Fashion-MNIST (0.2860/0.3530), contradices tu propia
+    especificación, y un revisor lo detectaría.
+
+  Mi recomendación: conserva la práctica de la Tarea 5 (constantes calculadas
+  una sola vez, normalización vectorizada y las mismas constantes en todos los
+  experimentos), pero calcúlalas solo sobre los 54k del split de train. Para
+  N=500, 2000 y 10000 mantendría esas mismas constantes, igual que hace la Tarea
+  5 con N=2000:
+  - No salen de la validación.
+  - No usan etiquetas.
+  - Evitan que la normalización cambie junto con N, lo que sería un segundo
+    factor variando a la vez.
+
+  Al test se le aplican las mismas constantes. Para la réplica en MNIST valdría
+  la misma regla (0.1307/0.3082), prácticamente idéntica a la de la Tarea 5.
+
+  4. Números reportados
+
+  De acuerdo: las diferencias son pequeñas y las conclusiones se mantienen. Al
+  releer la tabla completa noté algo útil para tu reporte. Tu predicción dice
+  que el ECE de Adam con WD=0.001 fue "el más bajo, como sucedió con MNIST". En
+  las salidas, ese valor es el más bajo entre las corridas de Adam (0.0056),
+  pero el más bajo de las nueve es SGD+momentum con WD=1e-4 (0.0055).
+  Prácticamente empatan. No hay que tocar la especificación; es un matiz para
+  cuando contrastes predicción contra resultado.
+
+  5. Criterio de la ganadora
+
+  Anotado como punto 2 de los pendientes: la ganadora sale del grid de
+  Fashion-MNIST por val_acc. De todos modos se reporta el ECE de todas las
+  configuraciones y se hace el diagrama de confiabilidad de las dos mejores.
+
+  6. Épocas en el régimen de pocos datos
+
+  Tienes razón en que debí señalar la discrepancia. Mi comentario se basaba en
+  tu especificación, que en el punto 3 dice "usando los hiperparámetros de
+  arriba", es decir, 30 épocas y batch 128. No lo contrasté con la Tarea 5, que
+  en el ejercicio 3 usa otra configuración. Releí el notebook completo, con
+  todas las salidas. Estas son las configuraciones reales:
+
+  ┌───────────────────┬──────┬────────┬───────┬─────────────────────────────┐
+  │                   │  N   │ Épocas │ Batch │         Optimizador         │
+  ├───────────────────┼──────┼────────┼───────┼─────────────────────────────┤
+  │ Ej. 1 (grid)      │ 54k  │ 30     │ 128   │ SGD / SGD+mom 1e-2, Adam    │
+  │                   │      │        │       │ 1e-3                        │
+  ├───────────────────┼──────┼────────┼───────┼─────────────────────────────┤
+  │ Ej. 2 (L1)        │ 54k  │ 30     │ 64    │ SGD+mom 1e-2                │
+  ├───────────────────┼──────┼────────┼───────┼─────────────────────────────┤
+  │ Ej. 3 (pocos      │ 2000 │ 40     │ 64    │ SGD+mom 1e-2, sin WD        │
+  │ datos)            │      │        │       │                             │
+  └───────────────────┴──────┴────────┴───────┴─────────────────────────────┘
+
+  El ejercicio 3 también evalúa en los 6,000 de validación sin aumento de datos
+  y mide train_acc sobre el train limpio. Toma los primeros 2,000 del train
+  permutado, una muestra aleatoria que no está balanceada por clase. Tu
+  especificación sí pide balance y subconjuntos anidados, así que en ese punto
+  te apartas de la tarea a propósito, y está bien.
+
+  Queda una decisión tuya: ¿qué épocas y batch usamos para N ∈ {500, 2000,
+  10000}?
+  - (a) 40 épocas y batch 64, como la Tarea 5. Choca con "los hiperparámetros de
+    arriba" de tu especificación, salvo que interpretes esa frase como el
+    optimizador, el lr y el WD de la ganadora del grid. En ese caso habría que
+    documentarlo como interpretación o marcarlo como corrección.
+  - (b) 30 épocas y batch 128, como la base de tu especificación. Se apega a la
+    letra, pero N=500 recibiría pocas actualizaciones.
+
+  En ambos casos, con épocas fijas el número de pasos de gradiente crece con N.
+  Con la opción (a), N=500 recibe unas 320 actualizaciones, N=2000 unas 1,280 y
+  N=10000 unas 6,280. Es la práctica estándar, pero conviene declararlo como
+  limitación.
+
+  Pendiente aparte
+
+  Falta decidir dónde guardar Fashion-MNIST, por ejemplo en notebooks/data junto
+  a MNIST, y si lo excluimos de git. Por ahora solo lo descargué a una carpeta
+  temporal para calcular las estadísticas.
+
+❯ Respecto al punto 2, me parece adecuada la recomendación y quiero seguirla,
+  así que guarda ese pendiente en la memoria. Adicional, quiero que crees una
+  nueva carpeta que se llame verificación, en ella quiero que vayas depositando
+  en un notebook (seccionado) todo código de prueba o verificación que vayas
+  corriendo como este ejemplo. El punto es que yo pueda ir verificando y
+  justificando, tal y como pide la entrega final. Si consideras más adelante
+  que algun codigo de prueba necesita ser incluido, dimelo y te contesto si
+  quiero que lo insertes o no.
+
+  Sobre la decisión, quiero que usemos 40 epocas y batch 64.
+
+  Sobre el pendiente, quiero que igual se guarde en noteboks/data aunque creo
+  conveniente que se creen subcarpetas para cada uno. Y sí está bien que se
+  exluya de git y que en en el notebook del proyecto haya una sección
+  especifica para descargar y guardar los datos.
+
+⏺ Entiendo que tu "punto 2" es la recomendación de normalización (la sección 3
+  de mi respuesta anterior), porque el pendiente del dropout ya estaba guardado.
+  Primero excluyo los datos de git, después creo la carpeta y el notebook de
+  verificación, y al final actualizo la memoria.
+
+⏺ Bash(printf '\n# Datos descargados (cada dataset en su subcarpeta:
+      notebooks/data/<Dataset>/)\nnotebooks/data/\n' >> .gitignore && cat
+      .gitignore && git rm -r --cach…)
+  ⎿  Updated .gitignore +3
+      2  .claude
+      3 
+      4 
+      5 +                                                                
+      6 +# Datos descargados (cada dataset en su subcarpeta: notebooks/da
+        +ta/<Dataset>/)                                                  
+      7 +notebooks/data/                                                 
+
+⏺ Bash(printf '.DS_Store\n.claude\n\n# Datos descargados (cada dataset en su
+      subcarpeta: notebooks/data/<Dataset>/)\nnotebooks/data/\n' > .gitignore &&
+      cat .gitignore…)
+  ⎿  Updated .gitignore -2
+      1  .DS_Store
+      2  .claude
+      3 
+      4 -                                                                
+      5 -                                                                
+      4  # Datos descargados (cada dataset en su subcarpeta: notebooks/da
+         ta/<Dataset>/)
+      5  notebooks/data/
+
+⏺ Ahora creo el notebook de verificación con las dos pruebas que ya corrí: el
+  entorno y las estadísticas de normalización.
+
+⏺ Bash(mkdir -p verificacion && cat >
+      /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-final-apren
+      dizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5c…)
+  ⎿  Created verificacion/verificacion.ipynb +220
+        1 +{                                                             
+        2 + "cells": [                                                   
+        3 +  {                                                           
+        4 +   "cell_type": "markdown",                                   
+        5 +   "id": "08021e66",                                          
+        6 +   "metadata": {},                                            
+        7 +   "source": [                                                
+        8 +    "# Verificación del proyecto final\n",                    
+        9 +    "\n",                                                     
+       10 +    "#### Juan Alejandro Méndez Vargas - A01362165\n",        
+       11 +    "\n",                                                     
+       12 +    "Bitácora de todo el código de **prueba y verificación** q
+          +ue se corre durante el proyecto, separado del notebook de trab
+          +ajo (`notebooks/proyecto_final.ipynb`). Cada sección registra:
+          +\n",                                                          
+       13 +    "\n",                                                     
+       14 +    "- **Qué se verifica y por qué** (qué punto de la especifi
+          +cación o de la rúbrica respalda).\n",                         
+       15 +    "- **Código** que se puede volver a correr.\n",           
+       16 +    "- **Resultado observado y decisión** que se tomó a partir
+          + de él.\n",                                                   
+       17 +    "\n",                                                     
+       18 +    "Sirve como evidencia para el **reporte de verificación** 
+          +(entregable 3). Las secciones van en orden cronológico.\n",   
+       19 +    "\n",                                                     
+       20 +    "| # | Fecha | Verificación | Resultado |\n",             
+       21 +    "|---|---|---|---|\n",                                    
+       22 +    "| 1 | 2026-12-03 | Entorno virtual, MPS y reproducibilida
+          +d | OK |\n",                                                  
+       23 +    "| 2 | 2026-12-03 | Estadísticas de normalización (Tarea 5
+          + vs. solo train) | La Tarea 5 usa estadísticas de 60k (incluye
+          + val) → se usarán las de los 54k de train |\n",               
+       24 +    "\n",                                                     
+       25 +    "---"                                                     
+       26 +   ]                                                          
+       27 +  },                                                          
+       28 +  {                                                           
+       29 +   "cell_type": "code",                                       
+       30 +   "execution_count": null,                                   
+       31 +   "id": "e2844e16",                                          
+       32 +   "metadata": {},                                            
+       33 +   "outputs": [],                                             
+       34 +   "source": [                                                
+       35 +    "# =======================================================
+          +=====================\n",                                     
+       36 +    "# Configuración común de la bitácora\n",                 
+       37 +    "# =======================================================
+          +=====================\n",                                     
+       38 +    "import os\n",                                            
+       39 +    "# Workaround de macOS: varias copias de libomp (numpy/tor
+          +ch) en el mismo proceso.\n",                                  
+       40 +    "os.environ.setdefault(\"KMP_DUPLICATE_LIB_OK\", \"TRUE\")
+          +\n",                                                          
+     … +180 lines (ctrl+o to expand)
+⏺ Lo ejecuto. La primera corrida descarga Fashion-MNIST en
+  notebooks/data/FashionMNIST/; la vuelvo a correr para que las salidas
+  guardadas queden limpias, sin la barra de descarga.
+
+⏺ Bash(cd verificacion && for i in 1 2; do ../.venv/bin/jupyter nbconvert --to
+      notebook --execute --inplace --ExecutePreprocessor.kernel_name=python3
+      --ExecutePreproce…)
+  ⎿  Updated verificacion/verificacion.ipynb +156 -15
+      27    },
+      28    {
+      29     "cell_type": "code",
+      30 -   "execution_count": null,                                    
+      30 +   "execution_count": 1,                                       
+      31     "id": "e2844e16",
+      32 -   "metadata": {},                                             
+      32 +   "metadata": {                                               
+      33 +    "execution": {                                             
+      34 +     "iopub.execute_input": "2026-12-04T00:33:48.860789Z",     
+      35 +     "iopub.status.busy": "2026-12-04T00:33:48.860647Z",       
+      36 +     "iopub.status.idle": "2026-12-04T00:33:49.653155Z",       
+      37 +     "shell.execute_reply": "2026-12-04T00:33:49.652506Z"      
+      38 +    }                                                          
+      39 +   },                                                          
+      40     "outputs": [],
+      41     "source": [
+      42      "# ========================================================
+          ====================\n",
+     ...
+      68    },
+      69    {
+      70     "cell_type": "code",
+      64 -   "execution_count": null,                                    
+      71 +   "execution_count": 2,                                       
+      72     "id": "d72007ed",
+      66 -   "metadata": {},                                             
+      67 -   "outputs": [],                                              
+      73 +   "metadata": {                                               
+      74 +    "execution": {                                             
+      75 +     "iopub.execute_input": "2026-12-04T00:33:49.654888Z",     
+      76 +     "iopub.status.busy": "2026-12-04T00:33:49.654738Z",       
+      77 +     "iopub.status.idle": "2026-12-04T00:33:49.783913Z",       
+      78 +     "shell.execute_reply": "2026-12-04T00:33:49.782937Z"      
+      79 +    }                                                          
+      80 +   },                                                          
+      81 +   "outputs": [                                                
+      82 +    {                                                          
+      83 +     "name": "stdout",                                         
+      84 +     "output_type": "stream",                                  
+      85 +     "text": [                                                 
+      86 +      "\u001b[2mWould use project environment at: \u001b[36m.ve
+         +nv\u001b[39m\u001b[0m\n",                                      
+     … +172 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La salida de uv quedó con códigos de color ANSI. La limpio y reviso la sección
+  2.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated verificacion/verificacion.ipynb +33 -33
+      31     "id": "e2844e16",
+      32     "metadata": {
+      33      "execution": {
+      34 -     "iopub.execute_input": "2026-12-04T00:33:48.860789Z",     
+      35 -     "iopub.status.busy": "2026-12-04T00:33:48.860647Z",       
+      36 -     "iopub.status.idle": "2026-12-04T00:33:49.653155Z",       
+      37 -     "shell.execute_reply": "2026-12-04T00:33:49.652506Z"      
+      34 +     "iopub.execute_input": "2026-12-04T00:34:09.360443Z",     
+      35 +     "iopub.status.busy": "2026-12-04T00:34:09.360270Z",       
+      36 +     "iopub.status.idle": "2026-12-04T00:34:10.101920Z",       
+      37 +     "shell.execute_reply": "2026-12-04T00:34:10.101316Z"      
+      38      }
+      39     },
+      40     "outputs": [],
+     ...
+      72     "id": "d72007ed",
+      73     "metadata": {
+      74      "execution": {
+      75 -     "iopub.execute_input": "2026-12-04T00:33:49.654888Z",     
+      76 -     "iopub.status.busy": "2026-12-04T00:33:49.654738Z",       
+      77 -     "iopub.status.idle": "2026-12-04T00:33:49.783913Z",       
+      78 -     "shell.execute_reply": "2026-12-04T00:33:49.782937Z"      
+      75 +     "iopub.execute_input": "2026-12-04T00:34:10.103594Z",     
+      76 +     "iopub.status.busy": "2026-12-04T00:34:10.103451Z",       
+      77 +     "iopub.status.idle": "2026-12-04T00:34:10.152901Z",       
+      78 +     "shell.execute_reply": "2026-12-04T00:34:10.152328Z"      
+      79      }
+      80     },
+      81     "outputs": [
+     ...
+      83       "name": "stdout",
+      84       "output_type": "stream",
+      85       "text": [
+      86 -      "\u001b[2mWould use project environment at: \u001b[36m.ve
+         -nv\u001b[39m\u001b[0m\n",                                      
+      87 -      "\u001b[2mResolved \u001b[1m145 packages\u001b[0m \u001b[
+         -2min 21ms\u001b[0m\u001b[0m\n",                                
+      88 -      "\u001b[2mChecked \u001b[1m121 packages\u001b[0m \u001b[2
+         -min 19ms\u001b[0m\u001b[0m\n",                                 
+      86 +      "Would use project environment at: .venv\n",             
+      87 +      "Resolved 145 packages in 4ms\n",                        
+      88 +      "Checked 121 packages in 15ms\n",                        
+      89        "Would make no changes\n"
+      90       ]
+      91      }
+     … +80 lines (ctrl+o to expand)
+  ⎿  (timeout 5m)
+
+⏺ Las salidas coinciden con lo que había calculado antes. Ahora actualizo la
+  memoria.
+
+  Wrote 3 memories (ctrl+o to expand)
+
+⏺ Todo quedó hecho. Supuse que tu "punto 2" era la recomendación de
+  normalización, porque el pendiente del dropout ya estaba guardado; si te
+  referías a otra cosa, dime.
+
+  Memoria
+
+  - La nota "pendientes de revisión" ya tiene cinco puntos:
+    a. Corregir la condición de dropout de DeepMLP.
+    b. Elegir la ganadora del grid de Fashion-MNIST por val_acc, reportar el ECE
+       de todas las configuraciones y hacer el diagrama de confiabilidad de las
+       dos mejores.
+    c. Normalización: constantes calculadas en código solo sobre los 54k de
+       train, y las mismas para todos los N, validación, test y la réplica en
+       MNIST.
+    d. Pocos datos: 40 épocas y batch 64, con el optimizador, lr y WD de la
+       ganadora del grid. Hay que documentar cómo interpretamos "los
+       hiperparámetros de arriba" y declarar como limitación que el número de
+       actualizaciones crece con N.
+    e. Sección de descarga de datos en el notebook del proyecto, en
+       notebooks/data/<Dataset>/.
+  - También guardé la regla de trabajo nueva: todo código de prueba va a la
+    bitácora de verificación.
+
+  Carpeta de verificación
+
+  Creé verificacion/verificacion.ipynb. Usé verificacion sin acento para evitar
+  problemas con las rutas; si la quieres con acento, la renombro. El notebook
+  empieza con una tabla índice (número, fecha, verificación, resultado). Cada
+  sección explica qué se verifica, por qué y cómo; luego viene el código, y al
+  final el resultado observado y la decisión. Ya lo ejecuté con el kernel del
+  .venv y las salidas quedaron guardadas:
+
+  1. Entorno, MPS y reproducibilidad: el .venv coincide con uv.lock, todas las
+     librerías se importan y con la misma semilla dos corridas dan resultados
+     idénticos. Agregué una nota: MPS y CPU no dan los mismos números entre sí,
+     así que todos los experimentos deben correr en el mismo dispositivo.
+  2. Normalización: la tabla de medias y desviaciones de MNIST y Fashion-MNIST
+     (60k, 54k, 6k de validación y N=10000, 2000 y 500) que sustenta la decisión
+     de usar solo los 54k.
+
+  Datos y git
+
+  - notebooks/data/ ya está en .gitignore. Hay una subcarpeta por dataset:
+    MNIST/ y FashionMNIST/, que se descargó al ejecutar la sección 2. La sección
+    de descarga del notebook del proyecto la detectará y no volverá a bajarla.
+  - Saqué los archivos de MNIST del índice de git con git rm --cached. Siguen en
+    tu disco; solo dejan de estar versionados. El cambio está preparado en el
+    área de staging, pero no hice commit. Los 63 MB de MNIST siguen en el
+    historial porque el commit 299d921 los incluyó. No es grave; quitarlos de
+    ahí requeriría reescribir el historial, y no lo recomiendo.
+
+  Una propuesta para la bitácora
+
+  ¿Agrego una sección 3 que demuestre el error del dropout? Construiría
+  DeepMLP(hidden_sizes=[512], dropout_p=0.5), tal cual está en el notebook de
+  clase, imprimiría sus capas para mostrar que no contiene nn.Dropout y lo
+  compararía con la versión corregida. Te serviría como evidencia directa para
+  el reporte de verificación.
+
+❯ Me parece adecuado lo que hiciste, sobre los archivos de mnist, yo después
+  hago el commit. Algo adicional que quiero que agregues a la memoria es una
+  instrucción de codigo: con la finalidad de que pueda revisar el código que
+  generes con mayor facilidad, evita abrievar variables. También manten buenas
+  prácticas de orden, modularización y documentación.
+
+  Sobre tu propuesta para la bitacora de verificación, me parece adecuado que
+  incluyas lo de dropout.
+
+⏺ Primero guardo la instrucción de estilo de código en memoria.
+
+  Wrote 2 memories (ctrl+o to expand)
+
+⏺ Reconstruyo la bitácora: reescribo las secciones 1 y 2 con nombres completos
+  sin cambiar su lógica, agrego la sección 3 sobre el dropout y cargo DeepMLP
+  del notebook de clase para probar el código original. · summary
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/bui…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     verificacion/verificacion.ipynb
+  ⎿  (timeout 10m)
+
+⏺ Las salidas confirman las conclusiones escritas en el notebook. Por último,
+  enlazo el pendiente 1 con esta evidencia.
+
+  Wrote 1 memory (ctrl+o to expand)
+
+⏺ La regla de estilo ya está en memoria y la bitácora tiene la sección 3.
+  Ejecuté el notebook completo y las salidas coinciden con las conclusiones
+  escritas.
+
+  Regla de estilo en memoria
+
+  - No abrevio variables, funciones ni parámetros, tampoco en los bucles. Por
+    ejemplo, for imagenes, etiquetas in cargador en vez de for xb, yb in loader.
+  - Solo dejo los alias estándar de importación (np, pd, nn, F, plt) y los
+    nombres propios de la API de PyTorch.
+  - El código va ordenado (configuración, utilidades, experimentos, resultados),
+    con funciones reutilizables y un docstring en cada una. Los comentarios
+    explican el por qué en los puntos críticos: split, normalización,
+    eval()/no_grad, dropout y ECE.
+
+  Como la regla también aplica al código que ya había escrito, reescribí las
+  secciones 1 y 2 con nombres completos (SEMILLA, RAIZ_DATOS,
+  indices_entrenamiento, entrenar_corrida_corta, etc.). La lógica no cambió y
+  los resultados son los mismos.
+
+  Sección 3: dropout en DeepMLP
+
+  verificacion/verificacion.ipynb carga DeepMLP directamente de la celda del
+  notebook de clase. Así se prueba el código original: una copia a mano podría
+  corregir el error sin querer.
+
+  ┌─────────────────────┬──────────────────┬───────────────┬───────────────┐
+  │                     │                  │ ¿train() da   │  ¿eval() da   │
+  │       Modelo        │ Capas nn.Dropout │   salidas     │   salidas     │
+  │                     │                  │  idénticas?   │  idénticas?   │
+  ├─────────────────────┼──────────────────┼───────────────┼───────────────┤
+  │ DeepMLP([512],      │                  │ Sí → el       │               │
+  │ p=0.5) de clase     │ 0                │ dropout no    │ Sí            │
+  │                     │                  │ existe        │               │
+  ├─────────────────────┼──────────────────┼───────────────┼───────────────┤
+  │ DeepMLP([512, 256,  │ 2 (omite el del  │               │               │
+  │ 128], p=0.5)        │ clasificador)    │ No            │ Sí            │
+  │ (contraste)         │                  │               │               │
+  ├─────────────────────┼──────────────────┼───────────────┼───────────────┤
+  │ Versión corregida   │                  │ No → el       │ Sí → se apaga │
+  │ 784→512→10          │ 1                │ dropout está  │  al evaluar   │
+  │                     │                  │ activo        │               │
+  └─────────────────────┴──────────────────┴───────────────┴───────────────┘
+
+  - Error confirmado: la clase ignora dropout_p=0.5 sin ningún aviso. Si se
+    reutilizara, el experimento de dropout compararía dos modelos idénticos.
+  - La versión corregida pone el dropout después de la ReLU y antes de
+    Linear(512, 10), y eval() lo apaga en la evaluación.
+  - Las funciones de prueba contar_capas_dropout y salidas_coinciden quedaron
+    reutilizables. Cuando exista el modelo del proyecto las volveré a correr
+    sobre él; lo anoté en el pendiente 1.
+
+  Lo siguiente, según tu especificación, son las secciones de Dispositivo y
+  Reproducibilidad, la descarga de datos y los Data Loaders del notebook del
+  proyecto. Avísame cuando quieras empezar.
+
+❯ <ide_selection>The user selected the lines 21 to 21 from
+  /Users/main/Documents/ciencia_de_datos/final-aprendizaje-profundo-jamv/docs/P
+  royectoColaboracionIA.md:
+  el grid optimizador × weight decay
+
+  This may or may not be related to the current task.</ide_selection>
+
+❯ Antes de continuar con el código, quiero que elaboremos un plan de trabajo
+  para que vayamos avanzando paso a paso, capturando resultados e
+  interpretando.
+
+⏺ Este es el plan que propongo. Lo armé contra tu especificación congelada, las
+  instrucciones de la profesora (opción 1: calibración y luego los incisos a–d)
+  y las decisiones que ya tomamos. Aún no he escrito código.
+
+  Plan de trabajo: Regularización y generalización en Fashion-MNIST
+
+  Cómo vamos a trabajar
+
+  - Una fase a la vez. Al terminar cada fase me detengo y te muestro resultados
+    (curvas, tabla y observaciones con números). Tú revisas, y no avanzo sin tu
+    visto bueno.
+  - Cada fase lleva sus verificaciones. Van a la bitácora
+    verificacion/verificacion.ipynb, con evidencia para el reporte.
+  - Predicción, resultado, interpretación. Cada experimento abre con tu
+    predicción copiada textual de la especificación. Al final pongo los
+    resultados y una sección de "observaciones" con hechos y números. La
+    interpretación la escribes tú o, si lo prefieres, la redacto como borrador
+    para que la corrijas; ver la decisión 4.
+  - Protocolo fijo: semilla 1234, el mismo split 54k/6k en todas las corridas,
+    un solo factor variado a la vez, métricas en la última época (como en la
+    Tarea 5) y el ECE de 15 bins sobre validación.
+
+  Resumen de fases
+
+  ┌──────┬──────────────────────────────────┬────────┬──────────┬───────────┐
+  │      │                                  │        │          │  Tiempo   │
+  │ Fase │            Contenido             │ Inciso │ Corridas │  aprox.   │
+  │      │                                  │        │          │   (MPS)   │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │ 1    │ Dispositivo, reproducibilidad y  │ –      │ –        │ –         │
+  │      │ descarga de datos                │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │ 2    │ Split, normalización y data      │ –      │ –        │ –         │
+  │      │ loaders                          │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │      │ Modelo y utilidades              │        │          │           │
+  │ 3    │ (entrenamiento, ECE, diagramas,  │ –      │ –        │ –         │
+  │      │ matriz de confusión)             │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │ 4    │ Calibración: grid optimizador ×  │ base   │ 9        │ ~5 min    │
+  │      │ WD en MNIST                      │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │      │ Grid optimizador × WD en         │        │          │           │
+  │ 5    │ Fashion-MNIST → ganadora por     │ (a)    │ 9        │ ~5 min    │
+  │      │ val_acc                          │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │ 6    │ Pocos datos: N ∈ {500, 2000,     │ (b)    │ 6        │ ~3 min    │
+  │      │ 10000} × {sin, con aumento}      │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │ 7    │ Dropout p=0.5 sobre la ganadora  │ (c)    │ 1        │ <1 min    │
+  │      │ de N=2000                        │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │ 8    │ Calibración: ECE y diagramas de  │ (d)    │ 0        │ –         │
+  │      │ confiabilidad de las dos mejores │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │ 9    │ Evaluación única en test y       │ –      │ 0        │ –         │
+  │      │ matriz de confusión              │        │          │           │
+  ├──────┼──────────────────────────────────┼────────┼──────────┼───────────┤
+  │      │ Tabla consolidada y              │        │          │           │
+  │ 10   │ recomendación para 2,000         │ –      │ 0        │ –         │
+  │      │ ejemplos                         │        │          │           │
+  └──────┴──────────────────────────────────┴────────┴──────────┴───────────┘
+
+  Detalle por fase
+
+  Fase 1: Dispositivo, reproducibilidad y datos. Reescribo la celda que ya
+  existe con la regla de estilo (sin abreviaturas). Agrego la sección de
+  descarga a notebooks/data/<Dataset>/.
+  Verifico: integridad de los archivos, formas (60k/10k de 28×28) y conteo de
+  ejemplos por clase.
+
+  Fase 2: Split, normalización y loaders. Hago un split 90/10 con permutación
+  fija, idéntico para MNIST y Fashion-MNIST. Las constantes de normalización se
+  calculan en código solo sobre los 54k (pendiente 3). Los datos se
+  pre-normalizan y quedan en la GPU, como en la Tarea 5.
+  - Los subconjuntos de pocos datos se construyen balanceados y anidados: por
+    clase, se barajan los índices de train con la semilla y se toman los
+    primeros N/10. Así se cumple 500 ⊂ 2000 ⊂ 10000 por construcción.
+  - Verifico:
+    - Que los conjuntos de train, validación y test no se crucen.
+    - Que el train normalizado tenga media ≈ 0 y desviación ≈ 1.
+    - Que cada subconjunto tenga exactamente N/10 ejemplos por clase y esté
+      contenido en el siguiente.
+    - Que la ruta con aumento de datos (que pasa por PIL) y la ruta vectorizada
+      normalicen igual cuando no hay aumento.
+
+  Fase 3: Modelo y utilidades. Una MLP 784→512→10 sin BatchNorm, con dropout
+  opcional en la posición corregida (pendiente 1). También escribo
+  entrenar_una_epoca, evaluar, norma_parametros, error_calibracion_esperado,
+  diagrama_confiabilidad, matriz_confusion y una función
+  ejecutar_experimento(configuracion) que usarán todas las fases.
+  - Verifico:
+    - 407,050 parámetros.
+    - CrossEntropyLoss aplicada sobre logits, sin un softmax previo.
+    - eval() y no_grad en la evaluación.
+    - Que todas las configuraciones arranquen con los mismos pesos iniciales y
+      vean los lotes en el mismo orden.
+    - El ECE contra casos sintéticos con respuesta conocida y contra una
+      implementación independiente.
+    - Las pruebas de dropout de la sección 3 de la bitácora.
+
+  Fase 4: Calibración en MNIST. Es el grid de la Tarea 5: 30 épocas, batch 128,
+  lr de 1e-2 para SGD y momentum y de 1e-3 para Adam.
+  Verifico: que los resultados se parezcan a los de la Tarea 5. No serán
+  idénticos porque cambió la normalización; documento las diferencias.
+
+  Fase 5 (a): Grid en Fashion-MNIST. Usa la misma configuración que la fase 4.
+  Elijo la ganadora por val_acc (pendiente 2) y reporto el ECE de las nueve
+  configuraciones. Al final hay una tabla comparativa MNIST vs. Fashion-MNIST
+  para responder si se mantienen las conclusiones del grid.
+
+  Fase 6 (b): Pocos datos. Usa el optimizador, lr y WD de la ganadora, con 40
+  épocas y batch 64 (pendiente 4). El aumento de datos se aplica solo a train;
+  validación usa los mismos 6k sin aumento. train_acc se mide sobre el train
+  limpio, como en la Tarea 5.
+  - Produce la curva de val_acc contra N (con y sin aumento) y la cuadrícula
+    visual que confirma que las transformaciones preservan la etiqueta.
+  - Verifico: que el aumento no llegue al loader de validación.
+
+  Fase 7 (c): Dropout. Toma la ganadora de N=2000 (con o sin aumento) y su único
+  cambio es p=0.5.
+  Verifico: que la configuración sea idéntica salvo el dropout, comparando las
+  configuraciones campo por campo.
+
+  Fase 8 (d): Calibración. Diagramas de confiabilidad de las dos mejores
+  configuraciones, más la tabla con val_acc, ‖θ‖₂ y ECE de todas las corridas.
+
+  Fase 9: Test. Una sola celda al final evalúa el modelo ganador sobre el test y
+  saca su matriz de confusión.
+  Verifico: que el cargador de test solo aparezca en esa celda.
+
+  Fase 10: Cierre. Una tabla consolidada y los insumos para tu recomendación
+  (qué receta usar con 2,000 ejemplos y con qué evidencia). Después vienen los
+  entregables 3–5 y la exportación de la transcripción.
+
+  Decisiones que necesito de ti
+
+  1. "Las dos mejores configuraciones" del inciso (d): ¿son las dos mejores del
+     grid de Fashion-MNIST (lo que anotamos) o las dos mejores de todo el
+     proyecto, que podrían incluir las de pocos datos? Mi sugerencia: las dos
+     del grid, y además el diagrama de la receta ganadora de N=2000, porque la
+     recomendación final es sobre 2,000 ejemplos.
+  2. Test: tu especificación dice "una sola vez con el modelo ganador". Propongo
+     evaluar solo la ganadora del grid de Fashion-MNIST. La alternativa es
+     evaluar también la receta de 2,000 ejemplos, pero sería una corrección
+     marcada.
+  3. Tu predicción sobre dropout con Adam y WD=0: solo se puede contrastar si
+     esa configuración gana en N=2000. ¿La dejamos como "no comprobable" en el
+     reporte, o agregamos una corrida extra de Adam WD=0 con dropout, marcada
+     como extensión?
+  4. Interpretaciones: ¿las escribes tú directamente, o prefieres que te deje un
+     borrador con los hechos para que lo corrijas?
+  5. Opcional: la profesora sugiere instrumentar desde el inicio. ¿Registramos
+     también la norma del gradiente por época? Cuesta muy poco.
+
+  Cuando respondas, guardo el plan definitivo en docs/plan_de_trabajo.md, con
+  una casilla de estado por fase para ir registrando el avance, y empezamos la
+  Fase 1.
+
+❯ Me parece adecuado el plan de trabajo. Me parece bien las dos del grid y
+  además el diagrama de la receta ganadora de N=2000.
+
+  Empecemos solo con la ganadora del grid, pero más adelante es probable que
+  también tengamos que evaluar con la receta de 2000 ejemplos para poder dar
+  una buena recomendación. Anotalo como pendiente.
+
+  Sobre dropout con adam y wd=0, agrega una corrida extra para evaluar que
+  sucede y metamoslo como extensión.
+
+  Sobre las interpretaciones, dejame primero interpretar yo y conforme la
+  marcha voy rebotando contigo sobre las respuestas.
+
+  Sobre instrumentar desde el inicio, estoy de acuerdo, de una vez inlciyamos
+  la norma del gradiente por epoca.
+
+⏺ Guardo el plan definitivo con tus decisiones, actualizo la memoria y arranco
+  la Fase 1.
+
+⏺ Write(docs/plan_de_trabajo.md)
+  ⎿  Wrote 110 lines to docs/plan_de_trabajo.md
+       1 # Plan de trabajo: Regularización y generalización en Fashion-MN
+         IST
+       2
+       3 **Proyecto final de Aprendizaje Profundo**, opción 1. Juan Aleja
+         ndro Méndez Vargas, A01362165.
+       4 Plan acordado con el agente el 2026-12-03, antes de escribir el
+         código de modelo, utilidades y experimentos (ver "Qué voy a pedi
+         r" en la especificación congelada).
+       5
+       6 - Notebook de trabajo: `notebooks/proyecto_final.ipynb`
+     … +104 lines (ctrl+o to expand)
+
+  Wrote 4 memories (ctrl+o to expand)
+
+⏺ Ahora la Fase 1. Reviso la estructura actual del notebook del proyecto antes
+  de reemplazar su celda de configuración.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/fas…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +257 -23
+      27     ]
+      28    },
+      29    {
+      30 -   "cell_type": "code",                                        
+      31 -   "execution_count": null,                                    
+      32 -   "id": "813e931b",                                           
+      30 +   "cell_type": "markdown",                                    
+      31 +   "id": "eb55d719",                                           
+      32     "metadata": {},
+      33 +   "source": [                                                 
+      34 +    "## 1. Dispositivo y reproducibilidad\n",                  
+      35 +    "\n",                                                      
+      36 +    "Todas las corridas que se comparan deben diferir **solo** 
+         +en el factor que se varía. Para eso:\n",                       
+      37 +    "\n",                                                      
+      38 +    "- `fijar_semilla()` se llama **antes** de construir cada m
+         +odelo y cada DataLoader: así todas las configuraciones arrancan
+         + con la misma inicialización y ven los minibatches en el mismo 
+         +orden.\n",                                                     
+      39 +    "- Todas las corridas usan el **mismo dispositivo**. MPS y 
+         +CPU no producen números idénticos entre sí (bitácora de verific
+         +ación, sección 1)."                                            
+      40 +   ]                                                           
+      41 +  },                                                           
+      42 +  {                                                            
+      43 +   "cell_type": "code",                                        
+      44 +   "execution_count": 1,                                       
+      45 +   "id": "1dda191a",                                           
+      46 +   "metadata": {                                               
+      47 +    "execution": {                                             
+      48 +     "iopub.execute_input": "2026-12-04T01:15:15.751914Z",     
+      49 +     "iopub.status.busy": "2026-12-04T01:15:15.751705Z",       
+      50 +     "iopub.status.idle": "2026-12-04T01:15:17.573674Z",       
+      51 +     "shell.execute_reply": "2026-12-04T01:15:17.573089Z"      
+      52 +    }                                                          
+      53 +   },                                                          
+      54     "outputs": [
+      55      {
+      56       "name": "stdout",
+      57       "output_type": "stream",
+      58       "text": [
+      39 -      "torch: 2.14.0 | device: mps\n"                          
+      59 +      "torch 2.14.0 | dispositivo: mps | semilla: 1234\n"      
+      60       ]
+      61      }
+      62     ],
+     … +278 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+⏺ Reviso la figura generada.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ La figura se ve bien. Ahora agrego las verificaciones de la Fase 1 a la
+  bitácora como sección 4.
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/fas…)
+  ⎿  Updated verificacion/verificacion.ipynb +158 -35
+      22      "| 1 | 2026-12-03 | Entorno virtual, MPS y reproducibilidad
+           | OK |\n",
+      23      "| 2 | 2026-12-03 | Estadísticas de normalización (Tarea 5
+          vs. solo train) | La Tarea 5 usa estadísticas de 60k (incluye v
+          al) → se usarán las de los 54k de train |\n",
+      24      "| 3 | 2026-12-03 | Dropout de `DeepMLP` (notebook de clase
+          ) con una sola capa oculta | Error confirmado: no agrega ningún
+           dropout → hay que corregir la arquitectura |\n",
+      25 +    "| 4 | 2026-12-03 | Fase 1: integridad y contenido de MNIST
+         + y Fashion-MNIST | OK: MD5 correctos, formas y rangos esperados
+         +; Fashion-MNIST balanceado, MNIST no |\n",                     
+      26      "\n",
+      27      "---"
+      28     ]
+     ...
+      33     "id": "a0b74092",
+      34     "metadata": {
+      35      "execution": {
+      35 -     "iopub.execute_input": "2026-12-04T00:42:30.558870Z",     
+      36 -     "iopub.status.busy": "2026-12-04T00:42:30.558641Z",       
+      37 -     "iopub.status.idle": "2026-12-04T00:42:31.322793Z",       
+      38 -     "shell.execute_reply": "2026-12-04T00:42:31.322247Z"      
+      36 +     "iopub.execute_input": "2026-12-04T01:15:46.725342Z",     
+      37 +     "iopub.status.busy": "2026-12-04T01:15:46.725105Z",       
+      38 +     "iopub.status.idle": "2026-12-04T01:15:47.375408Z",       
+      39 +     "shell.execute_reply": "2026-12-04T01:15:47.374799Z"      
+      40      }
+      41     },
+      42     "outputs": [],
+     ...
+      75     "id": "0807b120",
+      76     "metadata": {
+      77      "execution": {
+      77 -     "iopub.execute_input": "2026-12-04T00:42:31.324590Z",     
+      78 -     "iopub.status.busy": "2026-12-04T00:42:31.324446Z",       
+      79 -     "iopub.status.idle": "2026-12-04T00:42:31.481169Z",       
+      80 -     "shell.execute_reply": "2026-12-04T00:42:31.480435Z"      
+      78 +     "iopub.execute_input": "2026-12-04T01:15:47.377378Z",     
+      79 +     "iopub.status.busy": "2026-12-04T01:15:47.377185Z",       
+      80 +     "iopub.status.idle": "2026-12-04T01:15:47.516822Z",       
+      81 +     "shell.execute_reply": "2026-12-04T01:15:47.516083Z"      
+      82      }
+      83     },
+      84     "outputs": [
+     ...
+      87       "output_type": "stream",
+      88       "text": [
+      89        "Would use project environment at: .venv\n",
+      89 -      "Resolved 145 packages in 27ms\n",                       
+      90 -      "Checked 121 packages in 20ms\n",                        
+     … +225 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+⏺ Corrijo un detalle en mi texto: se revisan 4 archivos .gz por dataset, no 8.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated docs/plan_de_trabajo.md +1 -1
+      40 
+      41  | Estado | Fase | Contenido | Inciso | Corridas |
+      42  |---|---|---|---|---|
+      43 -| [ ] | 1 | Dispositivo, reproducibilidad y descarga de datos |
+         - – | – |                                                       
+      43 +| [x] | 1 | Dispositivo, reproducibilidad y descarga de datos |
+         + – | – |                                                       
+      44  | [ ] | 2 | Split, normalización, subconjuntos de N y data load
+          ers | – | – |
+      45  | [ ] | 3 | Modelo y utilidades (entrenamiento, evaluación, ECE
+          , diagrama de confiabilidad, matriz de confusión) | – | – |
+      46  | [ ] | 4 | Calibración: grid optimizador × WD en MNIST | base
+          | 9 |
+  ⎿  Updated verificacion/verificacion.ipynb +1 -1
+      760     "source": [
+      761      "**Resultado observado.**\n",
+      762      "\n",
+      763 -    "- Los 8 archivos de cada dataset tienen el **MD5 oficial*
+          -*: son los datos originales, sin corrupción.\n",              
+      763 +    "- Los 4 archivos `.gz` de cada dataset tienen el **MD5 of
+          +icial**: son los datos originales, sin corrupción.\n",        
+      764      "- Ambos datasets tienen 60,000 imágenes de entrenamiento
+           y 10,000 de prueba de 28×28 en `uint8`, con píxeles en [0, 255
+           ] y etiquetas 0–9.\n",
+      765      "- **Fashion-MNIST está perfectamente balanceado** (6,000
+           ejemplos por clase en entrenamiento y 1,000 en prueba). **MNIS
+           T no** (entre 5,421 y 6,742 por clase en entrenamiento).\n",
+      766      "\n",
+
+⏺ Guardé el plan con tus decisiones y terminé la Fase 1. Me detengo aquí para
+  que la revises.
+
+  Plan y memoria
+
+  - El plan quedó en docs/plan_de_trabajo.md, con una tabla de decisiones de
+    diseño y una casilla de estado por fase.
+  - Agregué a "pendientes de revisión":
+    - El alcance del inciso (d): las dos mejores del grid más la receta ganadora
+      de N=2000.
+    - Un pendiente abierto para evaluar también en test la receta de 2,000
+      ejemplos; lo retomamos en las fases 9 y 10.
+    - La extensión: Adam con WD=0 y dropout, con datos completos, contra Adam
+      con WD=0 del grid, con el dropout como único cambio.
+    - La norma del gradiente por época. Es la norma L2 del gradiente de la
+      pérdida de datos, después de backward() y promediada sobre los
+      minibatches. No incluye el weight decay que suma el optimizador
+      internamente; lo aclararé en el notebook.
+  - Guardé la regla sobre interpretaciones: yo solo pongo resultados y
+    observaciones con números, y dejo un espacio marcado "Interpretación
+    (pendiente del autor)".
+
+  Fase 1 en proyecto_final.ipynb (notebooks/proyecto_final.ipynb)
+
+  1. Dispositivo y reproducibilidad. Reescribí la celda de configuración con la
+     regla de estilo: SEMILLA, fijar_semilla() y seleccionar_dispositivo()
+     (CUDA, luego MPS, luego CPU). Quité el import de prune, que no se usa.
+     Resultado: torch 2.14.0 | dispositivo: mps | semilla: 1234.
+  2. Descarga y almacenamiento. La función descargar_dataset() guarda cada
+     dataset en notebooks/data/<Dataset>/. Agregué una tabla resumen y una
+     figura con un ejemplo por clase de Fashion-MNIST, que revisé y se ve
+     correcta. El test se carga aquí, pero el texto deja explícito que solo se
+     usará una vez, en la sección final.
+
+  El notebook se ejecutó completo sin errores y las salidas quedaron guardadas.
+
+  Verificación (sección 4 de la bitácora)
+
+  - Integridad: los 4 archivos .gz de cada dataset tienen el MD5 oficial.
+  - Contenido: 60,000 imágenes de entrenamiento y 10,000 de prueba de 28×28 en
+    uint8, con píxeles en [0, 255] y etiquetas 0–9.
+  - Balance: Fashion-MNIST tiene exactamente 6,000 ejemplos por clase en
+    entrenamiento y 1,000 en prueba. MNIST no está balanceado: va de 5,421 a
+    6,742 por clase.
+  - Implicación para la Fase 2: el split aleatorio de 54k no tiene por qué
+    quedar balanceado. Por eso el balance de los subconjuntos de N se impone al
+    construirlos y se verifica después.
+
+  Ya marqué la Fase 1 como completada en el plan; si algo no te convence, la
+  reabro. Si tienes proyecto_final.ipynb abierto en VS Code, recárgalo para ver
+  las salidas nuevas. Cuando me des el visto bueno sigo con la Fase 2: split,
+  normalización, subconjuntos de N y data loaders.
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Ya revise ambos notebooks y me parecen adecuados los resultados, prosigamos
+  con la fase 2
+
+⏺ Empiezo la Fase 2. Antes de escribir, reviso tres detalles técnicos que
+  afectan el diseño: de dónde saca su aleatoriedad RandomAffine, cómo convierte
+  torchvision las imágenes a PIL y si Image.fromarray con mode= genera avisos en
+  la versión instalada de Pillow.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ RandomAffine usa el generador global de CPU, así que fijar_semilla() también
+  fija el aumento; la traslación se redondea a píxeles enteros entre −2 y 2, y
+  Pillow no da avisos con mode="L". Con eso escribo la Fase 2 en el notebook.
+  · summary
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/fas…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     notebooks/proyecto_final.ipynb
+  ⎿  (timeout 10m)
+
+⏺ El notebook corre sin errores; ahora verifico la Fase 2 desde la bitácora
+  (sección 5), ejecutando las celdas del notebook del proyecto en un espacio de
+  nombres aparte y probando esos objetos. · summary
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/fas…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     verificacion/verificacion.ipynb
+  ⎿  (timeout 10m)
+
+⏺ Corrijo dos cifras de mi resumen previo: el rango por clase en train es
+  5,348–5,434, y las rutas PIL y vectorizada son idénticas bit a bit, no del
+  orden de 1e-7. También haré que la comparación de etiquetas imprima True en
+  lugar de tensor(True). · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated docs/plan_de_trabajo.md +1 -1
+      41  | Estado | Fase | Contenido | Inciso | Corridas |
+      42  |---|---|---|---|---|
+      43  | [x] | 1 | Dispositivo, reproducibilidad y descarga de datos |
+           – | – |
+      44 -| [ ] | 2 | Split, normalización, subconjuntos de N y data load
+         -ers | – | – |                                                  
+      44 +| [x] | 2 | Split, normalización, subconjuntos de N y data load
+         +ers | – | – |                                                  
+      45  | [ ] | 3 | Modelo y utilidades (entrenamiento, evaluación, ECE
+          , diagrama de confiabilidad, matriz de confusión) | – | – |
+      46  | [ ] | 4 | Calibración: grid optimizador × WD en MNIST | base
+          | 9 |
+      47  | [ ] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora p
+          or val_acc | (a) | 9 |
+  ⎿  Updated verificacion/verificacion.ipynb +70 -70
+      34     "id": "a0b74092",
+      35     "metadata": {
+      36      "execution": {
+      37 -     "iopub.execute_input": "2026-12-04T01:43:43.165897Z",     
+      38 -     "iopub.status.busy": "2026-12-04T01:43:43.165674Z",       
+      39 -     "iopub.status.idle": "2026-12-04T01:43:43.810292Z",       
+      40 -     "shell.execute_reply": "2026-12-04T01:43:43.809757Z"      
+      37 +     "iopub.execute_input": "2026-12-04T01:44:04.612055Z",     
+      38 +     "iopub.status.busy": "2026-12-04T01:44:04.611843Z",       
+      39 +     "iopub.status.idle": "2026-12-04T01:44:05.270875Z",       
+      40 +     "shell.execute_reply": "2026-12-04T01:44:05.270140Z"      
+      41      }
+      42     },
+      43     "outputs": [],
+     ...
+      76     "id": "0807b120",
+      77     "metadata": {
+      78      "execution": {
+      79 -     "iopub.execute_input": "2026-12-04T01:43:43.812190Z",     
+      80 -     "iopub.status.busy": "2026-12-04T01:43:43.812020Z",       
+      81 -     "iopub.status.idle": "2026-12-04T01:43:43.926940Z",       
+      82 -     "shell.execute_reply": "2026-12-04T01:43:43.926302Z"      
+      79 +     "iopub.execute_input": "2026-12-04T01:44:05.272696Z",     
+      80 +     "iopub.status.busy": "2026-12-04T01:44:05.272556Z",       
+      81 +     "iopub.status.idle": "2026-12-04T01:44:05.307981Z",       
+      82 +     "shell.execute_reply": "2026-12-04T01:44:05.307316Z"      
+      83      }
+      84     },
+      85     "outputs": [
+     ...
+      88       "output_type": "stream",
+      89       "text": [
+      90        "Would use project environment at: .venv\n",
+      91 -      "Resolved 145 packages in 18ms\n",                       
+      92 -      "Checked 121 packages in 16ms\n",                        
+      91 +      "Resolved 145 packages in 4ms\n",                        
+      92 +      "Checked 121 packages in 3ms\n",                         
+      93        "Would make no changes\n"
+      94       ]
+      95      }
+     ...
+      120     "id": "411ea0ea",
+      121     "metadata": {
+     … +222 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+⏺ Agrego a la memoria una regla para no repetir ese error.
+
+  Wrote 1 memory (ctrl+o to expand)
+
+⏺ La Fase 2 está terminada y verificada, y la marqué en el plan. Me detengo aquí
+  para que la revises.
+
+  En el notebook del proyecto: sección 3
+
+  Los resultados vienen de la ejecución del notebook completo, sin errores:
+
+  Subsección: 3.1 Split
+  Qué hace: dividir_entrenamiento_validacion(): permutación fija 90/10, la
+    misma para MNIST y Fashion-MNIST
+  Resultado: 54,000 / 6,000
+  ────────────────────────────────────────
+  Subsección: 3.2 Constantes
+  Qué hace: calcular_constantes_normalizacion() calcula media y desviación
+    solo con los 54k de train
+  Resultado: Fashion-MNIST: 0.2857 / 0.3529; MNIST: 0.1307 / 0.3082
+  ────────────────────────────────────────
+  Subsección: 3.3 Tensores
+  Qué hace: Train y validación pre-normalizados en MPS
+  Resultado: Train: media 0 y desviación 1; validación Fashion-MNIST: media
+    +0.0105 y desviación 1.0040
+  ────────────────────────────────────────
+  Subsección: 3.4 Subconjuntos
+  Qué hace: construir_subconjuntos_balanceados(): N/10 por clase, anidados por
+    construcción
+  Resultado: 50 / 200 / 1000 ejemplos por clase
+  ────────────────────────────────────────
+  Subsección: 3.5 Aumento
+  Qué hace: DatasetConAumento: PIL → RandomAffine → ToTensor → Normalize, solo
+    para train
+  Resultado: Se vuelve a muestrear en cada época
+  ────────────────────────────────────────
+  Subsección: 3.6 Loaders
+  Qué hace: Constructores de cargadores de entrenamiento (con semilla) y de
+    evaluación (sin mezclar), más una tabla de control
+  Resultado: Grid: 422 lotes por época; N=2000: 32 lotes
+
+  Además agregué from PIL import Image a la celda de configuración. El conjunto
+  de test no se toca en esta sección.
+
+  En la bitácora: sección 5
+
+  La bitácora ejecuta las celdas reales del proyecto en un espacio de nombres
+  aparte (cargar_proyecto) y las compara contra referencias calculadas de forma
+  independiente:
+  - Split: disjunto, cubre los 60k e es idéntico al de la Tarea 5.
+  - Normalización: las constantes coinciden con las de solo train y no con las
+    de los 60k.
+  - Subconjuntos: balanceados, anidados, sin duplicados, sin ejemplos de
+    validación y deterministas.
+  - Ruta PIL contra ruta vectorizada: dan tensores idénticos bit a bit. Las
+    corridas con y sin aumento solo difieren en el aumento.
+  - Aumento: cambia el ejemplo en cada lectura, conserva la etiqueta y es
+    reproducible con la semilla. La validación es fija.
+  - Cargadores: el orden es reproducible con la misma semilla y cambia entre
+    épocas; la validación no se mezcla.
+
+  Error mío, corregido: escribí el texto de "Resultado observado" antes de
+  ejecutar, y dos cifras no coincidían con las salidas: el rango por clase y la
+  diferencia entre rutas. Las corregí con los números reales y guardé en memoria
+  la regla de redactar ese texto siempre después de ejecutar. Te sirve como
+  ejemplo concreto para el reporte de verificación.
+
+  Para tu revisión
+
+  Hay dos detalles en tus datos que conviene que conozcas:
+  - El split aleatorio deja la validación de Fashion-MNIST ligeramente
+    desbalanceada: entre 566 y 652 ejemplos por clase. No afecta el protocolo,
+    porque la validación es la misma para todas las configuraciones. Pero la
+    accuracy de validación pondera un poco más algunas clases, como Pullover
+    (652) y Coat (638), que suelen ser de las más difíciles. Puede valer la pena
+    mencionarlo en las limitaciones.
+  - El aumento corre en CPU, ejemplo por ejemplo. Las corridas con aumento de la
+    Fase 6 serán más lentas que las demás; calculo alrededor de un minuto y
+    medio para N=10000.
+
+  Si estás de acuerdo, sigo con la Fase 3: el modelo y las utilidades de
+  entrenamiento, evaluación, ECE, diagrama de confiabilidad, matriz de confusión
+  y norma del gradiente.
+
+❯ Okay, está bien lo que me mencionas e igual ya corrí las celdas
+  correspondientes de los notebooks para verificar los resultados. Sobre el
+  split aleatorio y desbalance de clases, tengo entendido que esto es cuestión
+  de azar, aunque en parte es por la semilla, entonces no hay nada que hacer.
+  Sobre el aumento en CPU, por que no se puede hacer con la gpu?
+
+⏺ Sobre el desbalance del split
+
+  Tienes razón en que es azar. Con una división aleatoria, el número de ejemplos
+  de cada clase en validación sigue aproximadamente una binomial con media 600
+  y desviación de unos 23. Que una clase de diez se aleje unos 50 ejemplos, como
+  Pullover con 652, es una fluctuación normal.
+
+  Un matiz: sí habría algo que hacer. Un split estratificado, que baraja cada
+  clase por separado y toma el 10% de cada una, dejaría exactamente 600 por
+  clase. Aun así no lo recomiendo, por tres razones:
+  - Tu especificación congelada dice "90/10", sin estratificar, y es el mismo
+    split de la Tarea 5. Eso hace comparable la calibración en MNIST.
+  - El estándar del curso pide el mismo split para todas las configuraciones, y
+    eso ya se cumple. Todas se evalúan contra los mismos 6,000 ejemplos, así que
+    el desbalance no favorece a ninguna.
+  - El efecto sobre val_acc es pequeño: el peso de cada clase va de 9.4% a 10.9%
+    en vez de 10% exacto.
+
+  Lo que no conviene hacer es cambiar la semilla hasta encontrar un split más
+  parejo. Eso sería escoger el split a la medida y debilita el protocolo. Mi
+  recomendación: déjalo como está y menciónalo en las limitaciones. La matriz de
+  confusión normalizada por clase que ya está en el plan te da la accuracy de
+  cada clase sin ese efecto.
+
+  Sobre el aumento en GPU
+
+  Se puede, pero no lo recomiendo aquí. Está en CPU porque sigue el mismo camino
+  que la Tarea 5 y torchvision: PIL, luego RandomAffine, ToTensor y Normalize.
+  PIL solo trabaja en CPU, y esa ruta es la que ya verificamos bit a bit en la
+  sección 5.4 de la bitácora. Para llevarlo a la GPU habría dos caminos, y ambos
+  tienen un costo:
+
+  1. transforms.v2.RandomAffine sobre el lote completo en la GPU. Es lo más
+     sencillo, pero muestrea una sola transformación por lote: los 64 ejemplos
+     de un minibatch se rotarían y desplazarían igual. Eso reduce mucho la
+     diversidad del aumento y cambia el experimento respecto a la Tarea 5 y a tu
+     especificación.
+  2. Una transformación distinta por ejemplo en la GPU, con affine_grid y
+     grid_sample. Conserva la diversidad, pero es código nuevo que habría que
+     verificar. Además, interpola distinto: bilineal, mientras que PIL usa
+     vecino más cercano. Las imágenes aumentadas no serían las mismas que las de
+     la Tarea 5.
+
+  Y la ganancia sería mínima. La propia Tarea 5 lo mide en sus salidas: con
+  N=2000 y 40 épocas, la corrida sin aumento tardó 15.0 s y la corrida con
+  aumento 16.8 s. Las dos pasaban por PIL en CPU, así que el aumento solo costó
+  1.8 s. Con imágenes de 28×28 y una MLP pequeña, el tiempo se va sobre todo en
+  la sobrecarga por lote, no en transformar imágenes. Mi estimación para todas
+  las corridas con aumento de la Fase 6 es de dos a tres minutos en total.
+
+  Tampoco conviene paralelizar en CPU con num_workers > 0. Cada proceso auxiliar
+  tiene su propio generador aleatorio, y eso rompe la reproducibilidad que
+  verificamos en la sección 5.5, además de dar problemas en notebooks en macOS.
+
+  Recomendación: mantener el aumento en CPU. Si en la Fase 6 resulta más lento
+  de lo esperado, lo revisamos con tiempos medidos. ¿Seguimos con la Fase 3?
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/verificacion/verificacion.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ De acuerdo en ambos puntos, no vale la pena el split estratificado y que
+  corra en cpu tampoco es problema. Sigamos con la fase 3
+
+⏺ Antes de escribir las funciones de gráficas (curvas, diagrama de confiabilidad
+  y matriz de confusión) cargo la guía de visualización.
+
+⏺ Skill(dataviz)
+  ⎿  Loaded skill
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Aplico la paleta de referencia de la guía en matplotlib. Antes la paso por el
+  validador que trae la guía, porque las curvas compararán hasta tres o cuatro
+  configuraciones por figura.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La paleta pasa todos los controles, con solo un aviso de contraste en los
+  tonos claros que se compensa con leyendas y tablas resumen. Ahora escribo la
+  Fase 3 en el notebook: la sección 4 (modelo) y la sección 5 (utilidades).
+  · summary
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/fas…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     notebooks/proyecto_final.ipynb
+  ⎿  (timeout 10m)
+
+⏺ El notebook corre sin errores con 407,050 parámetros, igual que en la Tarea 5.
+  Ahora redacto las verificaciones de la Fase 3 en la bitácora, incluyendo una
+  prueba de humo con las gráficas. · summary
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/fas…)
+  ⎿  Updated verificacion/verificacion.ipynb +333
+      24      "| 3 | 2026-12-03 | Dropout de `DeepMLP` (notebook de clase
+          ) con una sola capa oculta | Error confirmado: no agrega ningún
+           dropout → hay que corregir la arquitectura |\n",
+      25      "| 4 | 2026-12-03 | Fase 1: integridad y contenido de MNIST
+           y Fashion-MNIST | OK: MD5 correctos, formas y rangos esperados
+          ; Fashion-MNIST balanceado, MNIST no |\n",
+      26      "| 5 | 2026-12-03 | Fase 2: split, normalización, subconjun
+          tos de N, aumento y loaders | OK: ver resumen de la sección |\n
+          ",
+      27 +    "| 6 | 2026-12-03 | Fase 3: modelo, pérdida, eval/no_grad, 
+         +normas, ECE, matriz de confusión, reproducibilidad | OK: ver re
+         +sumen de la sección |\n",                                      
+      28      "\n",
+      29      "---"
+      30     ]
+     ...
+      1139      "\n",
+      1140      "---"
+      1141     ]
+      1142 +  },                                                         
+      1143 +  {                                                          
+      1144 +   "cell_type": "markdown",                                  
+      1145 +   "id": "4c4ba9c8",                                         
+      1146 +   "metadata": {},                                           
+      1147 +   "source": [                                               
+      1148 +    "## 6. Fase 3: modelo y utilidades\n",                   
+      1149 +    "\n",                                                    
+      1150 +    "**Qué se verifica.** Los puntos críticos del código que 
+           +pide la rúbrica de verificación, más la instrumentación nueva
+           +:\n",                                                        
+      1151 +    "\n",                                                    
+      1152 +    "| | Verificación | Por qué importa |\n",                
+      1153 +    "|---|---|---|\n",                                       
+      1154 +    "| 6.1 | Arquitectura: 407,050 parámetros, sin softmax en
+           + la salida y dropout en la posición correcta | Misma red de l
+           +a Tarea 5; pendiente 1 (dropout) |\n",                       
+      1155 +    "| 6.2 | Con la misma semilla, la red con dropout y la re
+           +d sin dropout tienen los mismos pesos iniciales | Factor únic
+           +o: el dropout no cambia la inicialización |\n",              
+      1156 +    "| 6.3 | La pérdida es entropía cruzada sobre logits | \"
+           +¿La pérdida es la correcta?\" |\n",                          
+      1157 +    "| 6.4 | La evaluación corre en `eval()` y sin gradientes
+           +; el entrenamiento, en `train()` | \"¿`model.eval()` y `no_gr
+           +ad` en evaluación?\" |\n",                                   
+      1158 +    "| 6.5 | `norma_gradiente` y `norma_parametros` coinciden
+           + con cálculos independientes | Instrumentación correcta |\n",
+      1159 +    "| 6.6 | El ECE da el valor conocido en casos sintéticos 
+           +y coincide con la implementación de la Tarea 5 | Métrica del 
+           +inciso (d) |\n",                                             
+      1160 +    "| 6.7 | La matriz de confusión coincide con `sklearn` y 
+           +su diagonal reproduce la accuracy | Métrica de la especificac
+           +ión |\n",                                                    
+      1161 +    "| 6.8 | El ejecutor es reproducible; medir train limpio 
+           +y validación no altera el entrenamiento; las configuraciones 
+           +derivadas difieren en un solo campo | Semilla fija y factor ú
+           +nico |\n",                                                   
+      1162 +    "| 6.9 | Prueba de humo de 3 épocas y revisión visual de 
+           +las gráficas | Que todo funcione junto antes de los experimen
+           +tos |"                                                       
+      1163 +   ]                                                         
+      1164 +  },                                                         
+      1165 +  {                                                          
+      1166 +   "cell_type": "code",                                      
+      1167 +   "execution_count": null,                                  
+      1168 +   "id": "8775ab46",                                         
+      1169 +   "metadata": {},                                           
+      1170 +   "outputs": [],                                            
+      1171 +   "source": [                                               
+     … +305 lines (ctrl+o to expand)
+
+⏺ Antes de ejecutar agrego los imports que faltan en la bitácora (inspect, time,
+  defaultdict, replace, numpy).
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated verificacion/verificacion.ipynb +7
+      1172      "# ------------------------------------------------------
+            ----------------------\n",
+      1173      "# 6.0 Cargar las celdas del proyecto hasta la Fase 3\n",
+      1174      "# ------------------------------------------------------
+            ----------------------\n",
+      1175 +    "import inspect\n",                                      
+      1176 +    "import time\n",                                         
+      1177 +    "from collections import defaultdict\n",                 
+      1178 +    "from dataclasses import replace\n",                     
+      1179 +    "\n",                                                    
+      1180 +    "import numpy as np\n",                                  
+      1181 +    "\n",                                                    
+      1182      "MARCADORES_FASE_3 = MARCADORES_FASE_2 + [\"# 4.1 MLP\",
+            \"# 5.1 Configuración\", \"# 5.2 Mediciones\",\n",
+      1183      "                                         \"# 5.3 Entrena
+            miento\", \"# 5.4 Calibración\", \"# 5.5 Ejecutor\",\n",
+      1184      "                                         \"# 5.6 Gráfica
+            s\"]\n",
+  ⎿  (timeout 10m)
+
+⏺ Mi prueba estaba mal, no el proyecto: pasé 0.0 posicionalmente a MLP, cuyo
+  primer parámetro es dimension_entrada. Lo corrijo usando argumentos nombrados.
+  · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf, re…)
+  ⎿  Updated verificacion/verificacion.ipynb +5 -5
+      1220      "# 6.2 Misma inicialización con y sin dropout\n",
+      1221      "# ------------------------------------------------------
+            ----------------------\n",
+      1222      "proyecto.fijar_semilla(SEMILLA)\n",
+      1223 -    "parametros_sin_dropout = [parametro.detach().clone() for
+           - parametro in proyecto.MLP(0.0).parameters()]\n",            
+      1223 +    "parametros_sin_dropout = [parametro.detach().clone() for
+           + parametro in proyecto.MLP(probabilidad_dropout=0.0).paramete
+           +rs()]\n",                                                    
+      1224      "proyecto.fijar_semilla(SEMILLA)\n",
+      1225 -    "parametros_con_dropout = [parametro.detach().clone() for
+           - parametro in proyecto.MLP(0.5).parameters()]\n",            
+      1225 +    "parametros_con_dropout = [parametro.detach().clone() for
+           + parametro in proyecto.MLP(probabilidad_dropout=0.5).paramete
+           +rs()]\n",                                                    
+      1226      "print(\"mismos pesos iniciales (p=0 vs p=0.5):\",\n",
+      1227      "      all(torch.equal(sin_dropout, con_dropout)\n",
+      1228      "          for sin_dropout, con_dropout in zip(parametros
+            _sin_dropout, parametros_con_dropout)))\n"
+     ...
+      1276      "    return registro, manejador\n",
+      1277      "\n",
+      1278      "\n",
+      1279 -    "modelo_prueba = proyecto.MLP(0.5).to(proyecto.dispositiv
+           -o)\n",                                                       
+      1279 +    "modelo_prueba = proyecto.MLP(probabilidad_dropout=0.5).t
+           +o(proyecto.dispositivo)\n",                                  
+      1280      "dataset_500 = proyecto.construir_conjunto_entrenamiento(
+            \"FashionMNIST\", proyecto.subconjuntos_pocos_datos[500])\n",
+      1281      "cargador_500 = proyecto.construir_cargador_entrenamiento
+            (dataset_500, 64)\n",
+      1282      "\n",
+     ...
+      1380      "                                                      ta
+            sa_aprendizaje=1e-2, epocas=3, tamano_lote=64,\n",
+      1381      "                                                      ta
+            mano_entrenamiento=2000)\n",
+      1382      "resultado_ece = proyecto.ejecutar_experimento(configurac
+            ion_ece, frecuencia_reporte=0)\n",
+      1383 -    "modelo_ece = proyecto.MLP(0.0).to(proyecto.dispositivo)\
+           -n",                                                          
+      1383 +    "modelo_ece = proyecto.MLP(probabilidad_dropout=0.0).to(p
+           +royecto.dispositivo)\n",                                     
+      1384      "modelo_ece.load_state_dict(resultado_ece[\"estado_modelo
+            \"])\n",
+      1385      "cargador_validacion_fashion = proyecto.construir_cargado
+            r_evaluacion(proyecto.conjuntos_tensores[\"FashionMNIST\"][\"
+            validacion\"])\n",
+      1386      "\n",
+     ...
+      1437      "configuracion_sin_mediciones = replace(configuracion_ale
+            atoria, con_aumento=False, probabilidad_dropout=0.0)\n",
+      1438      "resultado_con_mediciones = proyecto.ejecutar_experimento
+            (configuracion_sin_mediciones, frecuencia_reporte=0)\n",
+      1439      "proyecto.fijar_semilla(configuracion_sin_mediciones.semi
+            lla)\n",
+      1440 -    "modelo_bucle_minimo = proyecto.MLP(0.0).to(proyecto.disp
+           -ositivo)\n",                                                 
+      1440 +    "modelo_bucle_minimo = proyecto.MLP(probabilidad_dropout=
+           +0.0).to(proyecto.dispositivo)\n",                            
+      1441      "cargadores_bucle_minimo = proyecto.preparar_cargadores(c
+            onfiguracion_sin_mediciones)\n",
+      1442      "optimizador_bucle_minimo = proyecto.construir_optimizado
+            r(configuracion_sin_mediciones, modelo_bucle_minimo.parameter
+            s())\n",
+      1443      "for _ in range(configuracion_sin_mediciones.epocas):\n",
+  ⎿  (timeout 10m)
+
+⏺ Otro error de mi prueba: inspect.getsource no funciona con funciones creadas
+  mediante exec, porque no existe un archivo fuente. En su lugar reviso el texto
+  de la celda del notebook del proyecto.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)  ⎿  1 file changed (binary, mode only or too large to show)
+     verificacion/verificacion.ipynb
+  ⎿  (timeout 10m)
+
+⏺ La salida filtrada muestra un False en "diagonal / total = val_acc". Antes de
+  seguir reviso las salidas completas de la sección 6.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Todo pasa salvo la comparación de la diagonal, que creo que falla por un error
+  de redondeo de float32 (~1e-8) frente a mi tolerancia de 1e-9. Voy a
+  comprobarlo antes de cambiar nada. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Confirmé que es un redondeo de float32 (cerca de 1e-8), no un fallo de lógica.
+  Aun así cambio el cálculo de accuracy a conteo de aciertos dividido en
+  precisión de Python y vuelvo a ejecutar los dos notebooks. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +70 -66
+      45     "id": "1dda191a",
+      46     "metadata": {
+      47      "execution": {
+      48 -     "iopub.execute_input": "2026-12-04T02:00:55.287853Z",     
+      49 -     "iopub.status.busy": "2026-12-04T02:00:55.287715Z",       
+      50 -     "iopub.status.idle": "2026-12-04T02:00:57.334478Z",       
+      51 -     "shell.execute_reply": "2026-12-04T02:00:57.333941Z"      
+      48 +     "iopub.execute_input": "2026-12-04T02:03:43.307092Z",     
+      49 +     "iopub.status.busy": "2026-12-04T02:03:43.306629Z",       
+      50 +     "iopub.status.idle": "2026-12-04T02:03:45.013734Z",       
+      51 +     "shell.execute_reply": "2026-12-04T02:03:45.013066Z"      
+      52      }
+      53     },
+      54     "outputs": [
+     ...
+      146     "id": "c7204c39",
+      147     "metadata": {
+      148      "execution": {
+      149 -     "iopub.execute_input": "2026-12-04T02:00:57.336032Z",    
+      150 -     "iopub.status.busy": "2026-12-04T02:00:57.335866Z",      
+      151 -     "iopub.status.idle": "2026-12-04T02:00:57.394465Z",      
+      152 -     "shell.execute_reply": "2026-12-04T02:00:57.394023Z"     
+      149 +     "iopub.execute_input": "2026-12-04T02:03:45.015399Z",    
+      150 +     "iopub.status.busy": "2026-12-04T02:03:45.015239Z",      
+      151 +     "iopub.status.idle": "2026-12-04T02:03:45.050189Z",      
+      152 +     "shell.execute_reply": "2026-12-04T02:03:45.049725Z"     
+      153      }
+      154     },
+      155     "outputs": [
+     ...
+      283     "id": "e58b9de2",
+      284     "metadata": {
+      285      "execution": {
+      286 -     "iopub.execute_input": "2026-12-04T02:00:57.396163Z",    
+      287 -     "iopub.status.busy": "2026-12-04T02:00:57.396057Z",      
+      288 -     "iopub.status.idle": "2026-12-04T02:00:57.552877Z",      
+      289 -     "shell.execute_reply": "2026-12-04T02:00:57.552435Z"     
+      286 +     "iopub.execute_input": "2026-12-04T02:03:45.051716Z",    
+      287 +     "iopub.status.busy": "2026-12-04T02:03:45.051597Z",      
+      288 +     "iopub.status.idle": "2026-12-04T02:03:45.204595Z",      
+      289 +     "shell.execute_reply": "2026-12-04T02:03:45.204118Z"     
+      290      }
+     … +199 lines (ctrl+o to expand)
+  ⎿  … +1 file changed
+     verificacion/verificacion.ipynb
+  ⎿  (timeout 10m)
+
+  Read 3 files (ctrl+o to expand)
+
+⏺ Las tres figuras ya salen bien; corrijo las curvas para que las épocas sean
+  enteras y los ejes logarítmicos usen números simples. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +71 -64
+      45     "id": "1dda191a",
+      46     "metadata": {
+      47      "execution": {
+      48 -     "iopub.execute_input": "2026-12-04T02:03:43.307092Z",     
+      49 -     "iopub.status.busy": "2026-12-04T02:03:43.306629Z",       
+      50 -     "iopub.status.idle": "2026-12-04T02:03:45.013734Z",       
+      51 -     "shell.execute_reply": "2026-12-04T02:03:45.013066Z"      
+      48 +     "iopub.execute_input": "2026-12-04T02:04:27.982034Z",     
+      49 +     "iopub.status.busy": "2026-12-04T02:04:27.981868Z",       
+      50 +     "iopub.status.idle": "2026-12-04T02:04:29.707702Z",       
+      51 +     "shell.execute_reply": "2026-12-04T02:04:29.707146Z"      
+      52      }
+      53     },
+      54     "outputs": [
+     ...
+      146     "id": "c7204c39",
+      147     "metadata": {
+      148      "execution": {
+      149 -     "iopub.execute_input": "2026-12-04T02:03:45.015399Z",    
+      150 -     "iopub.status.busy": "2026-12-04T02:03:45.015239Z",      
+      151 -     "iopub.status.idle": "2026-12-04T02:03:45.050189Z",      
+      152 -     "shell.execute_reply": "2026-12-04T02:03:45.049725Z"     
+      149 +     "iopub.execute_input": "2026-12-04T02:04:29.709399Z",    
+      150 +     "iopub.status.busy": "2026-12-04T02:04:29.709236Z",      
+      151 +     "iopub.status.idle": "2026-12-04T02:04:29.746267Z",      
+      152 +     "shell.execute_reply": "2026-12-04T02:04:29.745724Z"     
+      153      }
+      154     },
+      155     "outputs": [
+     ...
+      283     "id": "e58b9de2",
+      284     "metadata": {
+      285      "execution": {
+      286 -     "iopub.execute_input": "2026-12-04T02:03:45.051716Z",    
+      287 -     "iopub.status.busy": "2026-12-04T02:03:45.051597Z",      
+      288 -     "iopub.status.idle": "2026-12-04T02:03:45.204595Z",      
+      289 -     "shell.execute_reply": "2026-12-04T02:03:45.204118Z"     
+      286 +     "iopub.execute_input": "2026-12-04T02:04:29.747846Z",    
+      287 +     "iopub.status.busy": "2026-12-04T02:04:29.747735Z",      
+      288 +     "iopub.status.idle": "2026-12-04T02:04:29.902907Z",      
+      289 +     "shell.execute_reply": "2026-12-04T02:04:29.902302Z"     
+      290      }
+     … +203 lines (ctrl+o to expand)
+  ⎿  … +1 file changed
+     verificacion/verificacion.ipynb
+  ⎿  (timeout 10m)
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Las curvas ya se leen bien. Ahora escribo el resumen de la sección 6 con los
+  números reales de las salidas, actualizo el plan y cierro los pendientes que
+  quedaron resueltos.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated docs/plan_de_trabajo.md +1 -1
+      42  |---|---|---|---|---|
+      43  | [x] | 1 | Dispositivo, reproducibilidad y descarga de datos |
+           – | – |
+      44  | [x] | 2 | Split, normalización, subconjuntos de N y data load
+          ers | – | – |
+      45 -| [ ] | 3 | Modelo y utilidades (entrenamiento, evaluación, ECE
+         -, diagrama de confiabilidad, matriz de confusión) | – | – |    
+      45 +| [x] | 3 | Modelo y utilidades (entrenamiento, evaluación, ECE
+         +, diagrama de confiabilidad, matriz de confusión) | – | – |    
+      46  | [ ] | 4 | Calibración: grid optimizador × WD en MNIST | base
+          | 9 |
+      47  | [ ] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora p
+          or val_acc | (a) | 9 |
+      48  | [ ] | 6 | Pocos datos: N ∈ {500, 2000, 10000} × {sin, con aum
+          ento} | (b) | 6 |
+  ⎿  Updated verificacion/verificacion.ipynb +26
+      1891      "                                   proyecto.datos_crudos
+            [\"FashionMNIST\"][\"entrenamiento\"].classes,\n",
+      1892      "                                   \"Prueba de humo: mat
+            riz de confusión (validación)\")\n"
+      1893     ]
+      1894 +  },                                                         
+      1895 +  {                                                          
+      1896 +   "cell_type": "markdown",                                  
+      1897 +   "id": "3ccc9c03",                                         
+      1898 +   "metadata": {},                                           
+      1899 +   "source": [                                               
+      1900 +    "**Resultado observado.**\n",                            
+      1901 +    "\n",                                                    
+      1902 +    "- **6.1** La red tiene 407,050 parámetros (igual que la 
+           +Tarea 5) y no tiene softmax: la salida son logits. Con p=0.5 
+           +el orden es `Flatten → Linear → ReLU → Dropout → Linear`: el 
+           +dropout queda justo antes de la capa de salida. En `train()` 
+           +dos pasadas difieren y en `eval()` son idénticas. Con p=0 no 
+           +hay capa de dropout. **Pendiente 1 resuelto** en el modelo de
+           +l proyecto.\n",                                              
+      1903 +    "- **6.2** Con la misma semilla, la red con p=0 y la red 
+           +con p=0.5 arrancan con **pesos idénticos**.\n",              
+      1904 +    "- **6.3** La pérdida del proyecto coincide con −log soft
+           +max calculada a mano (4.931520 en ambos). El modelo devuelve 
+           +logits, y el entrenamiento aplica `CrossEntropyLoss` a esos l
+           +ogits.\n",                                                   
+      1905 +    "- **6.4** En todos los forwards del entrenamiento: `trai
+           +ning=True` con gradientes. En todos los de evaluación: `train
+           +ing=False` y **sin gradientes**.\n",                         
+      1906 +    "- **6.5** La norma del gradiente (2.202951) y la de los 
+           +parámetros (13.194854) coinciden con las referencias independ
+           +ientes (`clip_grad_norm_` y concatenación de parámetros).\n",
+      1907 +    "- **6.6** ECE en casos sintéticos: sobreconfianza pura d
+           +a **0.1900** (esperado 0.19); calibración perfecta da 0.0031 
+           +(≈ 0, ruido de muestreo con 15 bins). Sobre un modelo real, e
+           +l ECE del proyecto coincide con la **implementación de la Tar
+           +ea 5** (0.020711 en ambos, diferencia 9e-10).\n",            
+      1908 +    "- **6.7** La matriz de confusión es igual a la de `sklea
+           +rn`, suma 6,000 y su diagonal reproduce exactamente la val_ac
+           +c.\n",                                                       
+      1909 +    "- **6.8** Una corrida con aumento y dropout, repetida, d
+           +a historiales y pesos finales **idénticos**. Medir el train l
+           +impio y la validación en cada época **no altera** el entrenam
+           +iento: los pesos finales son iguales a los de un bucle mínimo
+           + sin mediciones. Las configuraciones derivadas con `replace()
+           +` difieren solo en el campo cambiado.\n",                    
+      1910 +    "- **6.9** La prueba de humo de 3 épocas corre de princip
+           +io a fin (~3.5 s por corrida completa en MPS). Las tres gráfi
+           +cas se revisaron visualmente. **No es un resultado experiment
+           +al.**\n",                                                    
+      1911 +    "\n",                                                    
+      1912 +    "**Problemas encontrados y corregidos durante esta verifi
+           +cación:**\n",                                                
+      1913 +    "\n",                                                    
+      1914 +    "1. *(Proyecto)* La accuracy se calculaba como promedio e
+           +n float32, con un error de redondeo de ~1e-8. Por eso la diag
+           +onal de la matriz de confusión no coincidía con la val_acc ba
+           +jo una tolerancia de 1e-9. Ahora se calcula como aciertos/tot
+           +al con enteros, de forma exacta.\n",                         
+      1915 +    "2. *(Proyecto)* En las curvas, el eje de épocas mostraba
+           + valores fraccionarios y los ejes log usaban notación científ
+           +ica. Se corrigió el formato.\n",                             
+      1916 +    "3. *(Pruebas de la bitácora, no del proyecto)* Llamé `ML
+           +P(0.0)` de forma posicional (el primer parámetro es `dimensio
+           +n_entrada`, no la probabilidad de dropout) y usé `inspect.get
+           +source` sobre funciones creadas con `exec`. Ambas se corrigie
+           +ron con argumentos nombrados y leyendo el texto de la celda d
+           +el proyecto.\n",                                             
+      1917 +    "\n",                                                    
+      1918 +    "---"                                                    
+      1919 +   ]                                                         
+      1920    }
+      1921   ],
+      1922   "metadata": {
+
+  Wrote 2 memories (ctrl+o to expand)
+
+⏺ La Fase 3 está terminada y verificada, y la marqué en el plan. Me detengo aquí
+  para que la revises; todavía no ha corrido ningún experimento.
+
+  En el notebook del proyecto: secciones 4 y 5
+
+  - 4.1 MLP: 784→512→10 sin BatchNorm, con 407,050 parámetros. El dropout es
+    opcional y va después de la ReLU, antes de la capa de salida.
+  - 5.1 ConfiguracionExperimento: describe cada corrida con todos sus campos.
+    Los experimentos se derivan con replace(base, weight_decay=1e-4), y
+    diferencias_entre_configuraciones() muestra que solo cambió un factor. El lr
+    está fijo por optimizador.
+  - 5.2 Normas: de los parámetros y del gradiente de la pérdida de datos. El
+    gradiente se mide antes de step(), así que no incluye el weight decay.
+  - 5.3 Entrenamiento y evaluación: entrenar_una_epoca, predecir (en eval() y
+    sin gradientes) y metricas_desde_logits.
+  - 5.4 Calibración: estadisticas_calibracion, error_calibracion_esperado (ECE
+    de 15 bins, mismo criterio que la Tarea 5) y matriz_confusion.
+  - 5.5 ejecutar_experimento: fija la semilla, construye el modelo, los
+    cargadores y el optimizador, y entrena. Cada época registra 8 series y al
+    final calcula el ECE y la matriz de confusión sobre validación.
+    tabla_resumen() arma la tabla con val_acc, ‖θ‖₂, norma del gradiente y ECE.
+  - 5.6 Gráficas: curvas en 4 paneles, diagramas de confiabilidad con la
+    distribución de confianza en un panel aparte y matriz de confusión
+    normalizada por clase.
+
+  Una decisión para que la revises: la brecha entre train y validación usa el
+  train "limpio", medido en modo eval() y sin aumento. Las curvas muestran ese
+  mismo train limpio. El train medido durante la época, con dropout y aumento
+  activos, también queda guardado. Así las brechas son comparables entre
+  corridas con y sin regularización. La Tarea 5 lo hacía así solo en el
+  ejercicio de pocos datos.
+
+  En la bitácora: sección 6
+
+  Todo pasa:
+  - La pérdida es entropía cruzada aplicada a logits.
+  - La evaluación corre siempre en eval() y sin gradientes.
+  - La red con dropout y la red sin dropout arrancan con los mismos pesos.
+  - Las normas coinciden con cálculos independientes.
+  - El ECE da 0.19 en el caso sintético que debe dar 0.19, y coincide con el de
+    la Tarea 5 sobre un modelo real (diferencia de 9e-10).
+  - La matriz de confusión es igual a la de sklearn.
+  - Las corridas son reproducibles incluso con aumento y dropout, y medir cada
+    época no altera el entrenamiento.
+
+  Con esto quedan resueltos los pendientes 1 (dropout) y 9 (norma del
+  gradiente).
+
+  Problemas encontrados y corregidos, todos documentados en la bitácora:
+  1. Del proyecto: la accuracy en float32 tenía un error de redondeo de
+     alrededor de 1e-8. Ahora se calcula exacta, como aciertos entre total.
+  2. Del proyecto: el formato de los ejes de las curvas mostraba épocas
+     fraccionarias y notación científica.
+  3. De mis pruebas: llamé MLP(0.0) de forma posicional, cuando el primer
+     argumento es dimension_entrada, y usé inspect.getsource con código
+     ejecutado mediante exec.
+
+  La prueba de humo tarda unos 3.5 s por cada 3 épocas con 54k ejemplos. Con ese
+  ritmo, el grid de MNIST (Fase 4, 9 corridas de 30 épocas) debería tomar unos
+  5–6 minutos. Cuando quieras, arrancamos con la calibración.
+
+❯ Ya revise los notebooks y me parece bien en general lo que hiciste, pero
+  tengo una duda y un comentario que quiero que atiendas.
+
+  1. Respecto al problema de la accuracy, porqué sucedió el errro con float 32?
+  sería mejor usar float64?
+  2. Siento que hay algunas funciones que has creado, que están bien pero toman
+  mucho espacio en el notebook. Te pedi que tomarás en cuenta la
+  modularización, pero se ve sucio.  En la carpeta src puedes crear .py y
+  guardar funciones ahí por categoria. Hecho esto, puedes mandarlas a llamar en
+  el notebook principal cargandolas desde src.
+  3. Revisa el notebook con esta lógica y presentame una tabla de cuales
+  funciones crees que vale la pena pasar a src y cuales si sería importante
+  mantener en el nobteok.
+
+⏺ 1. Por qué falló la accuracy en float32 y si conviene float64
+
+  Por qué pasó. float32 tiene 24 bits de mantisa, unos 7 dígitos decimales. Un
+  número como 5279/6000 = 0.879833… no se puede representar exacto en binario,
+  así que se redondea al float32 más cercano: 0.8798333406. Cerca de 0.88, la
+  distancia entre dos float32 consecutivos es de unos 6e-8, por lo que el error
+  puede llegar a ~3e-8.
+
+  El problema estaba en el paso .float().mean(). Contar los aciertos es exacto,
+  porque float32 representa sin error los enteros hasta 2²⁴. Lo que se redondea
+  es la división final. Después .item() convierte a un float de Python
+  (float64), pero conserva el error que ya traía. La matriz de confusión, en
+  cambio, dividía enteros en float64. Por eso los dos números diferían en el
+  octavo decimal.
+
+  ¿Sería mejor float64? Para este cálculo, float64 también funcionaría: el error
+  bajaría a ~1e-16 y las dos cifras coincidirían. Pero no hace falta convertir
+  tensores. Contar aciertos con enteros y dividir en Python,
+  aciertos.sum().item() / len(etiquetas), da el mismo resultado que float64 (una
+  división de enteros correctamente redondeada) sin crear un tensor intermedio.
+  Es también lo que hacía la Tarea 5 (correct / n).
+
+  Dos aclaraciones:
+  - El modelo sí debe seguir en float32. MPS, la GPU de tu Mac, no soporta
+    float64, y para entrenar redes float32 es el estándar. El cambio aplica solo
+    al cálculo de métricas.
+  - El impacto práctico era nulo. Las tablas reportan 4 decimales y el error
+    estaba en el octavo. El cambio sirve para que las verificaciones cuadren
+    exactamente.
+
+  2 y 3. Qué pasar a src/ y qué dejar en el notebook
+
+  Criterio que propongo:
+  - En el notebook se queda lo que define el experimento: decisiones,
+    hiperparámetros, el estado de los datos con sus tablas de control, el modelo
+    y el orden del protocolo.
+  - A src/ va la mecánica: cómo se entrena, se mide y se grafica.
+
+  Las funciones de src/ recibirían el dispositivo y los datos como parámetros,
+  en lugar de leer variables globales del notebook.
+
+  Función o elemento: fijar_semilla, seleccionar_dispositivo
+  Sección actual: 1
+  Propuesta: src
+  Módulo: reproducibilidad.py
+  Razón: Genéricas. En el notebook queda la llamada fijar_semilla(SEMILLA)
+  ────────────────────────────────────────
+  Función o elemento: descargar_dataset
+  Sección actual: 2
+  Propuesta: src
+  Módulo: datos.py
+  Razón: Mecánica. En el notebook queda la llamada y la tabla resumen
+  ────────────────────────────────────────
+  Función o elemento: graficar_un_ejemplo_por_clase
+  Sección actual: 2
+  Propuesta: src
+  Módulo: graficas.py
+  Razón: Solo dibuja
+  ────────────────────────────────────────
+  Función o elemento: dividir_entrenamiento_validacion
+  Sección actual: 3.1
+  Propuesta: src
+  Módulo: datos.py
+  Razón: En el notebook quedan la llamada, los assert y los tamaños
+  ────────────────────────────────────────
+  Función o elemento: calcular_constantes_normalizacion
+  Sección actual: 3.2
+  Propuesta: src
+  Módulo: datos.py
+  Razón: La llamada con indices_entrenamiento (la decisión de usar solo train)
+    queda visible en el notebook
+  ────────────────────────────────────────
+  Función o elemento: normalizar_imagenes, preparar_conjunto_tensores
+  Sección actual: 3.3
+  Propuesta: src
+  Módulo: datos.py
+  Razón: Mecánica; las tablas de control quedan
+  ────────────────────────────────────────
+  Función o elemento: construir_subconjuntos_balanceados
+  Sección actual: 3.4
+  Propuesta: src
+  Módulo: datos.py
+  Razón: Algoritmo largo; la tabla de conteos por clase queda
+  ────────────────────────────────────────
+  Función o elemento: TRANSFORMACION_AUMENTO
+  Sección actual: 3.5
+  Propuesta: notebook
+  Módulo: –
+  Razón: Son hiperparámetros de tu especificación (±10°, ±2 px, escala)
+  ────────────────────────────────────────
+  Función o elemento: DatasetConAumento
+  Sección actual: 3.5
+  Propuesta: src
+  Módulo: datos.py
+  Razón: Mecánica del camino por PIL
+  ────────────────────────────────────────
+  Función o elemento: construir_cargador_entrenamiento,
+    construir_cargador_evaluacion
+  Sección actual: 3.6
+  Propuesta: src
+  Módulo: datos.py
+  Razón: Genéricas
+  ────────────────────────────────────────
+  Función o elemento: construir_conjunto_entrenamiento
+  Sección actual: 3.6
+  Propuesta: notebook
+  Módulo: –
+  Razón: Es corta y conecta el estado de datos del notebook (crudos,
+    constantes, subconjuntos)
+  ────────────────────────────────────────
+  Función o elemento: MLP
+  Sección actual: 4.1
+  Propuesta: notebook
+  Módulo: –
+  Razón: Es el objeto de estudio. La posición del dropout es un punto de
+    verificación documentado y son unas 15 líneas
+  ────────────────────────────────────────
+  Función o elemento: contar_parametros
+  Sección actual: 4.1
+  Propuesta: src
+  Módulo: metricas.py
+  Razón: Genérica
+  ────────────────────────────────────────
+  Función o elemento: ConfiguracionExperimento, TASAS_APRENDIZAJE, MOMENTUM
+  Sección actual: 5.1
+  Propuesta: notebook
+  Módulo: –
+  Razón: Es el diseño experimental: qué se puede variar y con qué valores
+    fijos
+  ────────────────────────────────────────
+  Función o elemento: construir_optimizador
+  Sección actual: 5.1
+  Propuesta: src
+  Módulo: entrenamiento.py
+  Razón: Mecánica (la nota sobre el weight decay acoplado va en su docstring)
+  ────────────────────────────────────────
+  Función o elemento: diferencias_entre_configuraciones
+  Sección actual: 5.1
+  Propuesta: src
+  Módulo: reportes.py
+  Razón: Herramienta de comparación
+  ────────────────────────────────────────
+  Función o elemento: norma_parametros, norma_gradiente
+  Sección actual: 5.2
+  Propuesta: src
+  Módulo: metricas.py
+  Razón: Mediciones
+  ────────────────────────────────────────
+  Función o elemento: entrenar_una_epoca, predecir
+  Sección actual: 5.3
+  Propuesta: src
+  Módulo: entrenamiento.py
+  Razón: Mecánica (ver la nota debajo de la tabla)
+  ────────────────────────────────────────
+  Función o elemento: metricas_desde_logits
+  Sección actual: 5.3
+  Propuesta: src
+  Módulo: metricas.py
+  Razón: Mediciones
+  ────────────────────────────────────────
+  Función o elemento: estadisticas_calibracion, error_calibracion_esperado,
+    matriz_confusion
+  Sección actual: 5.4
+  Propuesta: src
+  Módulo: metricas.py
+  Razón: Mediciones. La fórmula del ECE queda en el markdown del notebook
+  ────────────────────────────────────────
+  Función o elemento: Bucle de épocas con su historial (hoy dentro de
+    ejecutar_experimento)
+  Sección actual: 5.5
+  Propuesta: src
+  Módulo: entrenamiento.py
+  Razón: Es la parte más larga (~50 líneas) y es pura mecánica
+  ────────────────────────────────────────
+  Función o elemento: preparar_cargadores + un ejecutar_experimento delgado
+  Sección actual: 5.5
+  Propuesta: notebook
+  Módulo: –
+  Razón: Unas 10 líneas que dejan a la vista el orden del protocolo: semilla →
+    modelo → cargadores → bucle de src
+  ────────────────────────────────────────
+  Función o elemento: tabla_resumen
+  Sección actual: 5.5
+  Propuesta: src
+  Módulo: reportes.py
+  Razón: Arma la tabla
+  ────────────────────────────────────────
+  Función o elemento: Estilo y paleta, graficar_curvas,
+    graficar_diagramas_confiabilidad, graficar_matriz_confusion
+  Sección actual: 5.6
+  Propuesta: src
+  Módulo: graficas.py
+  Razón: El bloque más largo, y solo dibuja
+  ────────────────────────────────────────
+  Función o elemento: Textos explicativos (decisiones, tabla de
+    instrumentación, fórmula del ECE)
+  Sección actual: 3, 4, 5
+  Propuesta: notebook
+  Módulo: –
+  Razón: Es documentación para quien revisa
+
+  Sobre los puntos que pide la rúbrica. model.train()/eval(), no_grad y la
+  pérdida sobre logits quedarían en src/entrenamiento.py. Propongo que el texto
+  de la sección 5 diga explícitamente en qué archivo y función está cada punto,
+  para que la profesora (y tú) los encuentren directo.
+
+  Cómo quedaría:
+  - Seis módulos en src/: reproducibilidad, datos, metricas, entrenamiento,
+    graficas y reportes.
+  - Importación desde los notebooks: notebooks/ y verificacion/ agregarían la
+    raíz del repositorio al sys.path e importarían con from src.datos import
+    ....
+  - Recarga automática: activaría %autoreload para que un cambio en src/ se vea
+    sin reiniciar el kernel.
+  - Tamaño del notebook: la sección 5 bajaría de unas 350 líneas a unas 60.
+
+  Efecto en la bitácora. Tendría que actualizarla. Las pruebas importarían las
+  funciones directamente desde src/, y las que revisan el texto del código
+  usarían inspect.getsource, que con módulos sí funciona. Después volvería a
+  ejecutar todo para confirmar que los resultados de las secciones 5 y 6 siguen
+  idénticos. Esa equivalencia, antes contra después de la refactorización,
+  quedaría como una verificación más.
+
+  Decisiones que te pido:
+  1. ¿Estás de acuerdo con dejar MLP y ConfiguracionExperimento en el notebook?
+     La alternativa es mover también MLP a src/modelos.py y en el notebook solo
+     imprimir su arquitectura.
+  2. ¿Te parecen bien los seis módulos así, o prefieres agruparlos de otra
+     forma?
+
+  Con tu visto bueno hago la reorganización, vuelvo a correr ambos notebooks y
+  te muestro la comparación.
+
+❯ Me parece bien dejar MLP y ConfiguracionExperimento en el notebook.
+  Los modulos (subcarpetas dentro de src) también me parecen acertados.
+
+⏺ Antes de mover nada tomo dos referencias para demostrar después que la
+  reorganización no cambia ningún resultado:
+  1. Guardo las salidas actuales de las secciones 5 y 6 de la bitácora.
+  2. Copio el notebook actual del proyecto a verificacion/referencias/ como
+     "antes".
+
+⏺ Bash(git status --short; git log --oneline | head -3; mkdir -p
+      verificacion/referencias && cp notebooks/proyecto_final.ipynb
+      verificacion/referencias/proyecto_final_…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     verificacion/referencias/proyecto_final_antes_de_src.ipynb
+
+⏺ Ahora escribo los seis módulos en src/.
+
+⏺ Write(src/__init__.py)
+  ⎿  Wrote 13 lines to src/__init__.py
+      1 """Funciones del proyecto final de Aprendizaje Profundo (regulari
+        zación y generalización en Fashion-MNIST).
+      2
+      3 Módulos:
+      4     reproducibilidad: semillas y selección del dispositivo.
+      5     datos: descarga, split, normalización, subconjuntos de pocos
+        datos, aumento y cargadores.
+      6     metricas: normas, pérdida y accuracy, calibración (ECE) y mat
+        riz de confusión.
+      7     entrenamiento: optimizadores, una época de entrenamiento, pre
+     … +7 lines (ctrl+o to expand)
+
+⏺ Write(src/reproducibilidad.py)
+  ⎿  Wrote 33 lines to src/reproducibilidad.py
+      1 """Reproducibilidad: semillas y selección del dispositivo."""
+      2 import random
+      3
+      4 import numpy as np
+      5 import torch
+      6
+      7
+      8 def fijar_semilla(semilla: int) -> None:
+      9     """Fija las semillas de random, numpy y torch (CPU, MPS y CUD
+        A).
+     … +24 lines (ctrl+o to expand)
+
+⏺ Write(src/datos.py)
+  ⎿  Wrote 193 lines to src/datos.py
+       1 """Datos: descarga, split, normalización, subconjuntos de pocos
+         datos, aumento de datos y cargadores.
+       2
+       3 Las decisiones (qué índices son train, con qué constantes se nor
+         maliza, qué
+       4 transformación de aumento se usa) se toman en el notebook; estas
+          funciones
+       5 solo las ejecutan.
+       6 """
+       7 import torch
+     … +186 lines (ctrl+o to expand)
+
+⏺ Write(src/metricas.py)
+  ⎿  Wrote 103 lines to src/metricas.py
+      1 """Métricas: tamaño y normas del modelo, pérdida y accuracy, cali
+        bración (ECE) y matriz de confusión."""
+      2 import numpy as np
+      3 import pandas as pd
+      4 import torch
+      5 import torch.nn as nn
+      6 import torch.nn.functional as F
+      7
+      8 NUMERO_BINS_ECE = 15
+      9
+     … +94 lines (ctrl+o to expand)
+
+⏺ Write(src/entrenamiento.py)
+  ⎿  Wrote 169 lines to src/entrenamiento.py
+       1 """Entrenamiento: optimizadores, una época de entrenamiento, pre
+         dicción y bucle completo con mediciones.
+       2
+       3 Puntos críticos que pide revisar la rúbrica de verificación:
+       4     - Pérdida: nn.CrossEntropyLoss sobre logits → entrenar_y_med
+         ir() y entrenar_una_epoca().
+       5     - model.train() al entrenar → entrenar_una_epoca().
+       6     - model.eval() y torch.no_grad() al evaluar → predecir().
+       7     - Weight decay acoplado (sumado al gradiente) → construir_op
+         timizador().
+     … +162 lines (ctrl+o to expand)
+
+⏺ Write(src/reportes.py)
+  ⎿  Wrote 54 lines to src/reportes.py
+       1 """Reportes: tabla resumen de corridas y comparación de configur
+         aciones."""
+       2 from dataclasses import fields
+       3
+       4 import pandas as pd
+       5
+       6 from src.metricas import NUMERO_BINS_ECE
+       7
+       8
+       9 def diferencias_entre_configuraciones(configuracion_a, configura
+     … +46 lines (~2 KB) (ctrl+o to expand)
+
+⏺ Write(src/graficas.py)
+  ⎿  Wrote 151 lines to src/graficas.py
+       1 """Gráficas: estilo, ejemplos por clase, curvas, diagramas de co
+         nfiabilidad y matriz de confusión.
+       2
+       3 Paleta categórica en orden fijo (validada para daltonismo): el c
+         olor sigue a la
+       4 configuración, nunca a su posición en un ranking. Tintas y cuadr
+         ícula recesivas;
+       5 nunca dos ejes y en la misma gráfica.
+       6 """
+       7 from typing import Optional
+     … +144 lines (ctrl+o to expand)
+
+⏺ Reescribo el notebook del proyecto: las celdas pasan a llamar a src/, mientras
+  MLP, la configuración del experimento y el aumento siguen en el notebook.
+  Mantengo los encabezados de celda para que la bitácora siga encontrándolas.
+  · summary
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/ref…)
+  ⎿  8 files changed (binary, mode only or too large to show)
+     notebooks/proyecto_final.ipynb
+     src/__pycache__/__init__.cpython-313.pyc
+     src/__pycache__/datos.cpython-313.pyc
+     +5 more
+  ⎿  (timeout 10m)
+
+⏺ El notebook corre sin errores y redujo el código de 894 a 299 líneas. Ahora
+  adapto la bitácora para que las funciones de src/ reciban dispositivo y
+  semilla como parámetros. · summary
+
+⏺ Bash(cp /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-final-a
+      prendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpad/b
+      itacora_salid…)
+  ⎿  Created verificacion/referencias/salidas_bitacora_secciones_5_6_antes_
+     de_src.txt +105
+        1 +=== # 5.0 Ejecutar las celdas del proyecto en un espacio de no
+          +mbres separado                                                
+        2 +Celdas del proyecto ejecutadas: 8 de 8 marcadores             
+        3 +=== # 5.1 Split                                               
+        4 +tamaños train / validación        : 54000 / 6000              
+        5 +train ∩ validación vacío           : True                     
+        6 +train ∪ validación = 60k           : True                     
+        7 +idéntico al split de la Tarea 5    : True                     
+        8 +Fashion-MNIST, ejemplos por clase en train     : [5429, 5398, 
+          +5348, 5434, 5362, 5412, 5400, 5407, 5392, 5418]               
+        9 +Fashion-MNIST, ejemplos por clase en validación: [571, 602, 65
+          +2, 566, 638, 588, 600, 593, 608, 582]                         
+       10 +=== # 5.2 Normalización solo con train                        
+       11 +MNIST                                                         
+       12 +  media del proyecto=0.130722 | solo train=0.130722 | 60k=0.13
+          +0660                                                          
+       13 +  coincide con solo train (tol. 1e-5): True | coincide con 60k
+          +: False                                                       
+       14 +  train normalizado: media=+0.00000 desviación=1.00000        
+       15 +  validación normalizada: media=-0.00200 desviación=0.99781   
+       16 +FashionMNIST                                                  
+       17 +  media del proyecto=0.285671 | solo train=0.285671 | 60k=0.28
+          +6041                                                          
+       18 +  coincide con solo train (tol. 1e-5): True | coincide con 60k
+          +: False                                                       
+       19 +  train normalizado: media=+0.00000 desviación=1.00000        
+       20 +  validación normalizada: media=+0.01048 desviación=1.00405   
+       21 +=== # 5.3 Subconjuntos de pocos datos                         
+       22 +N=  500 | tamaño correcto: True | sin duplicados: True | balan
+          +ceado (50 por clase): True | dentro de train: True | sin valid
+          +ación: True                                                   
+       23 +N= 2000 | tamaño correcto: True | sin duplicados: True | balan
+          +ceado (200 por clase): True | dentro de train: True | sin vali
+          +dación: True                                                  
+       24 +N=10000 | tamaño correcto: True | sin duplicados: True | balan
+          +ceado (1000 por clase): True | dentro de train: True | sin val
+          +idación: True                                                 
+       25 +anidados 500 ⊂ 2000  : True                                   
+       26 +anidados 2000 ⊂ 10000: True                                   
+       27 +deterministas (reconstruir da lo mismo): True                 
+       28 +=== # 5.4 Ruta PIL (la del aumento) vs. ruta vectorizada, amba
+          +s SIN aumento                                                 
+       29 +diferencia absoluta máxima entre rutas: 0.00e+00              
+       30 +etiquetas idénticas: True                                     
+       31 +=== # 5.5 Aumento solo en train; preserva la etiqueta; reprodu
+          +cible; validación fija                                        
+       32 +train con aumento: dos lecturas del mismo ejemplo difieren: Tr
+          +ue                                                            
+       33 +train con aumento: la etiqueta no cambia                   : T
+          +rue                                                           
+       34 +train con aumento: misma semilla → misma transformación    : T
+          +rue                                                           
+       35 +validación es un TensorDataset fijo (sin transformaciones)  : 
+          +True                                                          
+       36 +validación: dos pasadas completas idénticas                 : 
+          +True                                                          
+       37 +=== # 5.6 Cargadores: orden reproducible en train, sin mezclar
+          + en validación                                                
+       38 +train: dos cargadores con la misma semilla dan el mismo orden:
+          + True                                                         
+       39 +train: el orden cambia entre épocas (sí mezcla)              :
+          + True                                                         
+       40 +validación: conserva el orden original (no mezcla)           :
+          + True                                                         
+     … +65 lines (ctrl+o to expand)
+  ⎿  Updated verificacion/verificacion.ipynb +24 -27
+      824      "RUTA_NOTEBOOK_PROYECTO = \"../notebooks/proyecto_final.ip
+           ynb\"\n",
+      825      "\n",
+      826      "\n",
+      827 -    "def cargar_proyecto(marcadores_celdas, ruta_notebook=RUTA
+          -_NOTEBOOK_PROYECTO):\n",                                      
+      827 +    "def cargar_proyecto(marcadores_celdas, ruta_notebook=RUTA
+          +_NOTEBOOK_PROYECTO, directorio_ejecucion=None):\n",           
+      828      "    \"\"\"Ejecuta, en orden, las celdas de código del pro
+           yecto que contienen alguno de los marcadores.\n",
+      829      "\n",
+      830      "    - Se ejecutan desde la carpeta del notebook del proye
+           cto, para que sus rutas\n",
+     ...
+      836      "    Parámetros:\n",
+      837      "        marcadores_celdas: lista de textos que identifica
+           n las celdas a ejecutar.\n",
+      838      "        ruta_notebook: ruta al notebook del proyecto.\n",
+      839 +    "        directorio_ejecucion: carpeta desde la que se eje
+          +cuta (por defecto, la del notebook).\n",                      
+      840      "\n",
+      841      "    Devuelve:\n",
+      842      "        SimpleNamespace con todo lo definido por esas cel
+           das (p. ej. proyecto.indices_entrenamiento).\n",
+     ...
+      845      "        celdas = json.load(archivo)[\"cells\"]\n",
+      846      "    espacio_nombres = {\"__name__\": \"proyecto\"}\n",
+      847      "    directorio_original = os.getcwd()\n",
+      847 -    "    os.chdir(os.path.dirname(os.path.abspath(ruta_noteboo
+          -k)))\n",                                                      
+      848 +    "    os.chdir(directorio_ejecucion or os.path.dirname(os.p
+          +ath.abspath(ruta_notebook)))\n",                              
+      849      "    try:\n",
+      850      "        celdas_ejecutadas = 0\n",
+      851      "        for celda in celdas:\n",
+     ...
+      1047      "dataset_fashion = proyecto.datos_crudos[\"FashionMNIST\"
+            ][\"entrenamiento\"]\n",
+      1048      "indices_2000 = subconjuntos[2000]\n",
+      1049      "\n",
+      1049 -    "ruta_vectorizada = proyecto.preparar_conjunto_tensores(d
+           -ataset_fashion, indices_2000, media_fashion, desviacion_fashi
+           -on)\n",                                                      
+      1050 +    "ruta_vectorizada = proyecto.preparar_conjunto_tensores(d
+           +ataset_fashion, indices_2000, media_fashion, desviacion_fashi
+           +on,\n",                                                      
+      1051 +    "                                                       p
+           +royecto.dispositivo)\n",                                     
+      1052      "ruta_pil = proyecto.DatasetConAumento(dataset_fashion, i
+            ndices_2000, media_fashion, desviacion_fashion,\n",
+      1053      "                                      transformacion_aum
+            ento=None)\n",
+      1054      "\n",
+     ...
+      1153      "\n",
+      1154      "\n",
+      1155      "dataset_grid = proyecto.construir_conjunto_entrenamiento
+            (\"FashionMNIST\")\n",
+      1154 -    "cargador_a = proyecto.construir_cargador_entrenamiento(d
+           -ataset_grid, 128)\n",                                        
+      1155 -    "cargador_b = proyecto.construir_cargador_entrenamiento(d
+           -ataset_grid, 128)\n",                                        
+      1156 +    "cargador_a = proyecto.construir_cargador_entrenamiento(d
+           +ataset_grid, 128, SEMILLA)\n",                               
+      1157 +    "cargador_b = proyecto.construir_cargador_entrenamiento(d
+           +ataset_grid, 128, SEMILLA)\n",                               
+      1158      "huella_epoca_1 = etiquetas_primeros_lotes(cargador_a)\n"
+            ,
+     … +81 lines (ctrl+o to expand)
+
+⏺ Ahora agrego la sección 7: la prueba de equivalencia entre la versión anterior
+  y la nueva.
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/scripts/sec…)
+  ⎿  Updated verificacion/verificacion.ipynb +152
+      25      "| 4 | 2026-12-03 | Fase 1: integridad y contenido de MNIST
+           y Fashion-MNIST | OK: MD5 correctos, formas y rangos esperados
+          ; Fashion-MNIST balanceado, MNIST no |\n",
+      26      "| 5 | 2026-12-03 | Fase 2: split, normalización, subconjun
+          tos de N, aumento y loaders | OK: ver resumen de la sección |\n
+          ",
+      27      "| 6 | 2026-12-03 | Fase 3: modelo, pérdida, eval/no_grad,
+          normas, ECE, matriz de confusión, reproducibilidad | OK: ver re
+          sumen de la sección |\n",
+      28 +    "| 7 | 2026-12-03 | Reorganización del código en `src/`: eq
+         +uivalencia antes/después | ver resumen de la sección |\n",     
+      29      "\n",
+      30      "---"
+      31     ]
+     ...
+      1915      "\n",
+      1916      "---"
+      1917     ]
+      1918 +  },                                                         
+      1919 +  {                                                          
+      1920 +   "cell_type": "markdown",                                  
+      1921 +   "id": "b498c85a",                                         
+      1922 +   "metadata": {},                                           
+      1923 +   "source": [                                               
+      1924 +    "## 7. Reorganización del código en `src/`: equivalencia 
+           +antes/después\n",                                            
+      1925 +    "\n",                                                    
+      1926 +    "**Qué se verifica.** Que mover la mecánica del notebook 
+           +a `src/` (reproducibilidad, datos, métricas, entrenamiento, r
+           +eportes y gráficas) **no cambió ningún resultado**. Un cambio
+           + de organización no debe cambiar ni un bit de los datos ni de
+           +l entrenamiento.\n",                                         
+      1927 +    "\n",                                                    
+      1928 +    "**Cómo.**\n",                                           
+      1929 +    "- **Referencias guardadas antes del cambio** (en `verifi
+           +cacion/referencias/`):\n",                                   
+      1930 +    "  - `proyecto_final_antes_de_src.ipynb`: copia del noteb
+           +ook del proyecto con todo el código adentro.\n",             
+      1931 +    "  - `salidas_bitacora_secciones_5_6_antes_de_src.txt`: l
+           +as salidas de las secciones 5 y 6 de esta bitácora.\n",      
+      1932 +    "- **7.1** Se cargan las dos versiones del proyecto en es
+           +pacios de nombres separados.\n",                             
+      1933 +    "- **7.2** El estado de los datos debe ser idéntico: spli
+           +t, constantes, subconjuntos y tensores normalizados.\n",     
+      1934 +    "- **7.3** Tres corridas cortas, que cubren los tres cami
+           +nos (grid completo, MNIST con Adam y pocos datos con aumento 
+           +y dropout), deben dar historiales, pesos finales, ECE, matric
+           +es de confusión y tablas idénticos.\n",                      
+      1935 +    "- **7.4** Las salidas de las secciones 5 y 6 de la bitác
+           +ora, ya adaptadas a `src/`, deben ser iguales a las de antes,
+           + salvo las líneas de tiempo de ejecución."                   
+      1936 +   ]                                                         
+      1937 +  },                                                         
+      1938 +  {                                                          
+      1939 +   "cell_type": "code",                                      
+      1940 +   "execution_count": null,                                  
+      1941 +   "id": "f1fbca2d",                                         
+      1942 +   "metadata": {},                                           
+      1943 +   "outputs": [],                                            
+      1944 +   "source": [                                               
+      1945 +    "# ------------------------------------------------------
+           +----------------------\n",                                   
+      1946 +    "# 7.1 Cargar la versión anterior (todo en el notebook) y
+           + la actual (con src/)\n",                                    
+      1947 +    "# ------------------------------------------------------
+           +----------------------\n",                                   
+     … +124 lines (ctrl+o to expand)
+
+⏺ Encontré que la celda 7.4 leería salidas viejas del archivo guardado, así que
+  la documenté para que las secciones 5 y 6 se ejecuten y guarden primero.
+  Ejecutaré la bitácora dos veces para que la segunda compare contra la
+  referencia. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf…)
+  ⎿  Updated verificacion/verificacion.ipynb +4 -2
+      1932      "- **7.1** Se cargan las dos versiones del proyecto en es
+            pacios de nombres separados.\n",
+      1933      "- **7.2** El estado de los datos debe ser idéntico: spli
+            t, constantes, subconjuntos y tensores normalizados.\n",
+      1934      "- **7.3** Tres corridas cortas, que cubren los tres cami
+            nos (grid completo, MNIST con Adam y pocos datos con aumento
+            y dropout), deben dar historiales, pesos finales, ECE, matric
+            es de confusión y tablas idénticos.\n",
+      1935 -    "- **7.4** Las salidas de las secciones 5 y 6 de la bitác
+           -ora, ya adaptadas a `src/`, deben ser iguales a las de antes,
+           - salvo las líneas de tiempo de ejecución."                   
+      1935 +    "- **7.4** Las salidas de las secciones 5 y 6 de la bitác
+           +ora, ya adaptadas a `src/`, deben ser iguales a las de antes,
+           + salvo las líneas de tiempo de ejecución. Esta comparación le
+           +e la versión **guardada** de la bitácora: las secciones 5 y 6
+           + deben estar ejecutadas y guardadas con el código actual."   
+      1936     ]
+      1937    },
+      1938    {
+     ...
+      2057      "    return [linea for linea in lineas if \"listo en\" no
+            t in linea]\n",
+      2058      "\n",
+      2059      "\n",
+      2060 -    "with open(\"verificacion.ipynb\", encoding=\"utf-8\") as
+           - archivo:      # versión guardada de esta bitácora\n",       
+      2060 +    "# OJO: se lee la versión GUARDADA de esta bitácora. Las 
+           +secciones 5 y 6 deben haberse\n",                            
+      2061 +    "# ejecutado y guardado con el código actual antes de cor
+           +rer esta celda.\n",                                          
+      2062 +    "with open(\"verificacion.ipynb\", encoding=\"utf-8\") as
+           + archivo:\n",                                                
+      2063      "    salidas_ahora = sin_tiempos(salidas_de_secciones(jso
+            n.load(archivo), \"# 5.0 Ejecutar\", \"# 6.9 Prueba\"))\n",
+      2064      "with open(RUTA_SALIDAS_ANTES, encoding=\"utf-8\") as arc
+            hivo:\n",
+      2065      "    salidas_antes = sin_tiempos(archivo.read().splitline
+            s())\n",
+  ⎿  (timeout 10m)
+
+⏺ El notebook ya no importa proyecto.metricas_desde_logits, así que la ejecución
+  falló; voy a hacer que las pruebas de la sección 6 llamen directamente a los
+  módulos de src/. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf, re…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     verificacion/verificacion.ipynb
+  ⎿  (timeout 10m)
+
+⏺ Las dos diferencias en las salidas son las esperadas: la bitácora ahora carga
+  11 celdas en vez de 15, y el print nombra entrenar_y_medir. Escribo el resumen
+  de la sección 7 con estos números y reviso la figura de la sección 2 con el
+  nuevo estilo. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat as nbf, base64…)
+  ⎿  Updated verificacion/verificacion.ipynb +25
+      2282      "print(f\"líneas comparadas: {len(salidas_antes)} antes /
+             {len(salidas_ahora)} ahora\")\n",
+      2283      "print(\"\\n\".join(diferencias) if diferencias else \"si
+            n diferencias\")\n"
+      2284     ]
+      2285 +  },                                                         
+      2286 +  {                                                          
+      2287 +   "cell_type": "markdown",                                  
+      2288 +   "id": "27e753c0",                                         
+      2289 +   "metadata": {},                                           
+      2290 +   "source": [                                               
+      2291 +    "**Resultado observado.**\n",                            
+      2292 +    "\n",                                                    
+      2293 +    "- **7.1** La versión anterior define `entrenar_una_epoca
+           +` dentro del notebook. La actual la importa de `src.entrenami
+           +ento`.\n",                                                   
+      2294 +    "- **7.2** El split, las constantes de normalización, los
+           + subconjuntos de N y los tensores normalizados de MNIST y Fas
+           +hion-MNIST son **idénticos** en ambas versiones.\n",         
+      2295 +    "- **7.3** Las tres corridas (grid de Fashion-MNIST con S
+           +GD+momentum y wd=1e-4; MNIST con Adam y wd=1e-3; N=500 con au
+           +mento y dropout) dan historiales, pesos finales, ECE y matric
+           +es de confusión **idénticos bit a bit**. La tabla resumen tam
+           +bién es idéntica.\n",                                        
+      2296 +    "- **7.4** De 103 líneas de salida de las secciones 5 y 6
+           +, solo cambian dos, y ambas se esperaban:\n",                
+      2297 +    "  1. \"Celdas del proyecto ejecutadas: 15 → 11\": ahora 
+           +hay menos celdas que cargar, porque la mecánica vive en `src/
+           +`.\n",                                                       
+      2298 +    "  2. La etiqueta \"ejecutar_experimento usa nn.CrossEntr
+           +opyLoss\" pasó a \"entrenar_y_medir usa nn.CrossEntropyLoss\"
+           +, porque la pérdida ahora se crea en `src/entrenamiento.py`.\
+           +n",                                                          
+      2299 +    "\n",                                                    
+      2300 +    "  Todos los valores numéricos son iguales.\n",          
+      2301 +    "\n",                                                    
+      2302 +    "**Conclusión.** La reorganización en `src/` no cambió ni
+           +ngún resultado.\n",                                          
+      2303 +    "\n",                                                    
+      2304 +    "**Ajustes hechos a la bitácora durante esta verificación
+           +:**\n",                                                      
+      2305 +    "- Las pruebas llaman a `src.metricas` y `src.entrenamien
+           +to` directamente para las funciones que el notebook no import
+           +a. La primera ejecución falló con `AttributeError` por `metri
+           +cas_desde_logits`.\n",                                       
+      2306 +    "- La celda 7.4 lee la versión guardada de la bitácora, a
+           +sí que tuvo que ejecutarse dos veces.\n",                    
+      2307 +    "\n",                                                    
+      2308 +    "---"                                                    
+      2309 +   ]                                                         
+      2310    }
+      2311   ],
+      2312   "metadata": {
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ La figura se ve bien. Actualizo la memoria con la nueva organización del
+  código.
+
+  Wrote 2 memories (ctrl+o to expand)
+
+⏺ Moví la mecánica a src/ y comprobé que ningún resultado cambió. Ambos
+  notebooks corren de principio a fin sin errores.
+
+  Una aclaración: dijiste "subcarpetas dentro de src", pero lo que creé son
+  archivos .py directamente en src/, que era lo de la tabla. Es la forma
+  estándar de organizar módulos en Python. Si prefieres subcarpetas (por ejemplo
+  src/datos/), las armo, aunque para seis archivos agregan anidación sin
+  aportar mucho.
+
+  Estructura
+
+  src/
+  ├── __init__.py          descripción de cada módulo
+  ├── reproducibilidad.py  fijar_semilla, seleccionar_dispositivo
+  ├── datos.py             descarga, split, normalización, subconjuntos,
+  DatasetConAumento, cargadores
+  ├── metricas.py          normas, pérdida/accuracy, ECE, matriz de confusión
+  ├── entrenamiento.py     construir_optimizador, entrenar_una_epoca, predecir,
+  entrenar_y_medir
+  ├── reportes.py          tabla_resumen, diferencias_entre_configuraciones
+  └── graficas.py          estilo, curvas, diagramas de confiabilidad, matriz de
+  confusión
+  - Las funciones de src/ reciben dispositivo y semilla como parámetros
+    explícitos; ya no dependen de variables globales del notebook.
+  - El notebook importa desde src/ y tiene recarga automática: si editas un .py,
+    el cambio se ve sin reiniciar el kernel.
+
+  El notebook del proyecto
+
+  - El código bajó de 894 a 299 líneas (de 23 a 19 celdas).
+  - Se quedan las llamadas con sus tablas de control, TRANSFORMACION_AUMENTO,
+    MLP, ConfiguracionExperimento y un ejecutar_experimento de 6 líneas que deja
+    a la vista el orden del protocolo: semilla → modelo → cargadores →
+    optimizador → entrenar y medir.
+  - La sección 5 ahora tiene una tabla "Dónde está cada punto crítico" que
+    indica en qué archivo y función están la pérdida, train()/eval()/no_grad, el
+    weight decay y el ECE, para auditarlos directo.
+
+  Verificación de equivalencia (sección 7 de la bitácora)
+
+  Antes de tocar nada guardé dos referencias en verificacion/referencias/: una
+  copia del notebook anterior y las salidas de las secciones 5 y 6 de la
+  bitácora. Comparando contra ellas:
+  - Estado de los datos: split, constantes, subconjuntos y tensores normalizados
+    son idénticos.
+  - Tres corridas cortas (grid de Fashion-MNIST, MNIST con Adam, y N=500 con
+    aumento y dropout): historiales, pesos finales, ECE, matrices y tabla
+    resumen son idénticos bit a bit.
+  - Salidas de las secciones 5 y 6: de 103 líneas solo cambian 2, ambas
+    esperadas: el número de celdas cargadas (15 → 11) y el nombre de la función
+    que crea la pérdida. Ningún número cambió.
+
+  Ajustes durante el proceso, documentados en la bitácora:
+  1. La primera ejecución falló porque la bitácora pedía
+     proyecto.metricas_desde_logits, y el notebook ya no importa esa función.
+     Ahora las pruebas la toman directo de src.metricas.
+  2. Mi celda de comparación 7.4 lee la bitácora guardada, así que hay que
+     ejecutar y guardar las secciones 5 y 6 antes de correrla. Lo dejé advertido
+     en la celda.
+
+  Para tu commit
+
+  Hay archivos nuevos o modificados: src/*.py, verificacion/referencias/ (las
+  dos referencias del "antes"), los dos notebooks y docs/plan_de_trabajo.md.
+  src/.gitkeep ya no hace falta; lo dejé para que decidas tú.
+
+  Si estás de acuerdo con la reorganización, seguimos con la Fase 4: calibración
+  en MNIST (el grid de 9 corridas, unos 5–6 minutos).
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/src/entrenamiento.py in the IDE. This may
+  or may not be related to the current task.</ide_opened_file>
+
+❯ Excelente. Ya volvi a correr y revisar los dos notebooks con detenimiento y
+  también revise los .py. Me parece bien hacer un checkpoint. Tengo una duda
+  sobre la exportación de la conversación que pide la profesora, me recomiendas
+  ir haciendo cortes y guardarlos en una carpeta o hacerlo hasta el final?
+
+  Listed 1 directory · 1 failed (ctrl+o to expand)
+
+⏺ Te recomiendo ir haciendo cortes en cada checkpoint y no dejarlo para el
+  final. La transcripción completa es requisito de descalificación automática, y
+  esperar tiene tres riesgos concretos:
+
+  1. Compactación de la conversación. Cuando una sesión se alarga mucho, Claude
+     Code resume la parte antigua para liberar espacio. El historial completo
+     sigue guardado en disco, pero no tengo certeza de que /export incluya la
+     parte anterior a un resumen. Exportar en cada checkpoint elimina esa duda.
+  2. Limpieza automática. Claude Code borra las transcripciones locales después
+     de cierto número de días. Por defecto son 30, y no tienes otro valor
+     configurado. Si el proyecto se extiende o haces sesiones nuevas, la primera
+     podría desaparecer antes de la entrega.
+  3. Varias sesiones. Cada conversación nueva es un archivo distinto, y la
+     profesora pide todas. Es fácil perder una de vista si no las vas guardando.
+
+  Cómo hacerlo
+
+  En cada checkpoint, como el de ahora, guarda dos cosas en una carpeta del
+  repositorio, por ejemplo transcripcion/:
+
+  - El archivo original de la sesión (respaldo íntegro). Esta sesión está en
+    ~/.claude/projects/-Users-main-Documents-ciencia-de-datos-final-aprendizaje-
+    profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8.jsonl (3.8 MB por ahora).
+    Contiene todo: tus mensajes, mis respuestas, cada comando que ejecuté y sus
+    salidas. Es la prueba más fuerte de que la transcripción corresponde a los
+    resultados. Como el archivo crece con la conversación, basta con volver a
+    copiarlo encima en cada checkpoint.
+  - Una exportación legible con /export. Escribe /export en el chat; puedes
+    guardarla con un nombre como 2026-12-03_fases-1-3.txt. Cada exportación
+    contiene toda la conversación hasta ese momento, no solo lo nuevo. Las de
+    checkpoints anteriores son un seguro; la última de cada sesión es la versión
+    completa.
+
+  Al final entregas la última exportación de cada sesión y los archivos .jsonl
+  como respaldo.
+
+  Dos cuidados
+
+  - No la edites, ni siquiera para recortar: la profesora la pide "sin editar".
+    Antes de entregarla, revisa que no haya algo que no quieras compartir. El
+    archivo original incluye rutas de tu computadora y metadatos de la sesión.
+    Si encuentras algo sensible, consúltalo con la profesora en vez de borrarlo.
+  - Versiónala en git junto con el resto del checkpoint, para tener un historial
+    fechado.
+
+  Si quieres, creo la carpeta transcripcion/ y copio ahora el archivo de esta
+  sesión como primer corte. El /export tienes que hacerlo tú desde el chat,
+  porque es un comando de la interfaz y yo no puedo ejecutarlo.
+
+❯ Si, hazlo
+
+⏺ Bash(mkdir -p transcripcion && cp -p
+      ~/.claude/projects/-Users-main-Documents-ciencia-de-datos-final-aprendizaj
+      e-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8.j…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     transcripcion/sesion_1_cce227c1-5f18-450b-849d-3a1928ec5ca8.jsonl
+
+⏺ Write(transcripcion/README.md)
+  ⎿  Wrote 14 lines to transcripcion/README.md
+      1 # Transcripción de la conversación con el agente (entregable 2)
+      2
+      3 Transcripción completa y **sin editar** de las sesiones con el ag
+        ente (Claude Code), como pide el entregable 2.
+      4
+      5 | Archivo | Qué es |
+      6 |---|---|
+      7 | `sesion_N_<id>.jsonl` | Archivo original de cada sesión de Clau
+        de Code, copiado de `~/.claude/projects/<proyecto>/<id>.jsonl`. C
+        ontiene todos los mensajes, cada comando que ejecutó el agente y
+     … +8 lines (ctrl+o to expand)
+
+  Wrote 1 memory (ctrl+o to expand)
+
+⏺ Ya está el primer corte de la transcripción.
+
+  - transcripcion/ tiene la copia del archivo original de esta sesión:
+    sesion_1_cce227c1-….jsonl, de 3.9 MB. Comprobé que sus 708 registros se leen
+    correctamente; incluyen tus mensajes, mis respuestas y cada comando con su
+    salida.
+  - transcripcion/README.md explica qué contiene cada archivo y lleva una tabla
+    con la fecha y el alcance de cada corte. El primero cubre las fases 1–3 y la
+    reorganización en src/.
+  - Guardé en memoria que en cada checkpoint debo volver a copiar el .jsonl y
+    agregar una fila a esa tabla.
+
+  La copia llega hasta justo antes de este mensaje. Lo que sigue quedará en el
+  siguiente corte; nada se pierde, porque el archivo original sigue creciendo.
+
+  Te falta hacer dos cosas:
+  1. Escribe /export en el chat y guarda el archivo en transcripcion/, por
+     ejemplo como 2026-12-03_fases-1-3.txt.
+  2. Haz tu commit del checkpoint.
+
+  Cuando quieras, seguimos con la Fase 4: la calibración en MNIST.

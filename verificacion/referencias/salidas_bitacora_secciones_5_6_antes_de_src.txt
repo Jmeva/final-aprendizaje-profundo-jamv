@@ -1,0 +1,105 @@
+=== # 5.0 Ejecutar las celdas del proyecto en un espacio de nombres separado
+Celdas del proyecto ejecutadas: 8 de 8 marcadores
+=== # 5.1 Split
+tamaños train / validación        : 54000 / 6000
+train ∩ validación vacío           : True
+train ∪ validación = 60k           : True
+idéntico al split de la Tarea 5    : True
+Fashion-MNIST, ejemplos por clase en train     : [5429, 5398, 5348, 5434, 5362, 5412, 5400, 5407, 5392, 5418]
+Fashion-MNIST, ejemplos por clase en validación: [571, 602, 652, 566, 638, 588, 600, 593, 608, 582]
+=== # 5.2 Normalización solo con train
+MNIST
+  media del proyecto=0.130722 | solo train=0.130722 | 60k=0.130660
+  coincide con solo train (tol. 1e-5): True | coincide con 60k: False
+  train normalizado: media=+0.00000 desviación=1.00000
+  validación normalizada: media=-0.00200 desviación=0.99781
+FashionMNIST
+  media del proyecto=0.285671 | solo train=0.285671 | 60k=0.286041
+  coincide con solo train (tol. 1e-5): True | coincide con 60k: False
+  train normalizado: media=+0.00000 desviación=1.00000
+  validación normalizada: media=+0.01048 desviación=1.00405
+=== # 5.3 Subconjuntos de pocos datos
+N=  500 | tamaño correcto: True | sin duplicados: True | balanceado (50 por clase): True | dentro de train: True | sin validación: True
+N= 2000 | tamaño correcto: True | sin duplicados: True | balanceado (200 por clase): True | dentro de train: True | sin validación: True
+N=10000 | tamaño correcto: True | sin duplicados: True | balanceado (1000 por clase): True | dentro de train: True | sin validación: True
+anidados 500 ⊂ 2000  : True
+anidados 2000 ⊂ 10000: True
+deterministas (reconstruir da lo mismo): True
+=== # 5.4 Ruta PIL (la del aumento) vs. ruta vectorizada, ambas SIN aumento
+diferencia absoluta máxima entre rutas: 0.00e+00
+etiquetas idénticas: True
+=== # 5.5 Aumento solo en train; preserva la etiqueta; reproducible; validación fija
+train con aumento: dos lecturas del mismo ejemplo difieren: True
+train con aumento: la etiqueta no cambia                   : True
+train con aumento: misma semilla → misma transformación    : True
+validación es un TensorDataset fijo (sin transformaciones)  : True
+validación: dos pasadas completas idénticas                 : True
+=== # 5.6 Cargadores: orden reproducible en train, sin mezclar en validación
+train: dos cargadores con la misma semilla dan el mismo orden: True
+train: el orden cambia entre épocas (sí mezcla)              : True
+validación: conserva el orden original (no mezcla)           : True
+=== # 6.0 Cargar las celdas del proyecto hasta la Fase 3
+Celdas del proyecto ejecutadas: 15 de 15 marcadores
+=== # 6.1 Arquitectura
+parámetros (Tarea 5: 407,050)          : 407,050
+sin softmax dentro del modelo           : True
+orden de capas con dropout              : ['Flatten', 'Linear', 'ReLU', 'Dropout', 'Linear']
+dropout justo antes de la capa de salida: True
+
+MLP del proyecto, p=0.0
+  capas nn.Dropout                      : 0
+  train(): dos pasadas idénticas?       : True
+  eval() : dos pasadas idénticas?       : True
+
+MLP del proyecto, p=0.5
+  capas nn.Dropout                      : 1
+  train(): dos pasadas idénticas?       : False
+  eval() : dos pasadas idénticas?       : True
+=== # 6.2 Misma inicialización con y sin dropout
+mismos pesos iniciales (p=0 vs p=0.5): True
+=== # 6.3 Pérdida: entropía cruzada sobre logits
+pérdida del proyecto=4.931520 | manual -log softmax=4.931520 | iguales: True
+la red devuelve logits (hay negativos y las filas no suman 1): True
+entrenar_una_epoca aplica el criterio a logits del modelo     : True
+ejecutar_experimento usa nn.CrossEntropyLoss                   : True
+=== # 6.4 Modo eval() y sin gradientes al evaluar; train() al entrenar
+entrenamiento: (training, grad) en todos los forwards: {(True, True)}
+evaluación   : (training, grad) en todos los forwards: {(False, False)}
+=== # 6.5 Norma del gradiente y norma de los parámetros vs. cálculos independientes
+norma del gradiente : proyecto=2.202951 | referencia=2.202951 | iguales: True
+norma de parámetros : proyecto=13.194854 | referencia=13.194854 | iguales: True
+=== # 6.6 ECE: casos sintéticos con respuesta conocida
+(a) sobreconfianza (conf 0.99, acc 0.80): ECE=0.1900 | esperado 0.1900
+(b) calibración perfecta (n=200,000)    : ECE=0.0031 | esperado ≈ 0 (solo ruido de muestreo)
+=== # 6.6 (cont.) ECE del proyecto vs. implementación de la Tarea 5, sobre un modelo real
+ECE proyecto=0.020711 | ECE Tarea 5=0.020711 | diferencia=9.2e-10
+=== # 6.7 Matriz de confusión vs. sklearn
+igual a sklearn (filas = real, columnas = predicha): True
+suma = 6000                                         : True
+diagonal / total = val_acc de la última época       : True
+=== # 6.8 Reproducibilidad, no interferencia de las mediciones y factor único
+(a) aumento + dropout: historiales idénticos: True
+    aumento + dropout: pesos finales idénticos: True
+(b) medir train limpio y validación no altera el entrenamiento (pesos finales iguales): True
+(c) diferencias base vs. weight_decay=1e-4: {'weight_decay': (0.0, 0.0001)}
+    diferencias base vs. dropout=0.5       : {'probabilidad_dropout': (0.0, 0.5)}
+=== # 6.9 Prueba de humo: 3 épocas en Fashion-MNIST completo y revisión de las gráficas
+   [humo SGD+momentum wd=0] época   1/3 | train limpio 0.3934/0.8611 | val 0.4031/0.8558 | ||θ||=  13.93 | ||∇||=1.4273
+   [humo SGD+momentum wd=0] época   2/3 | train limpio 0.3510/0.8715 | val 0.3751/0.8635 | ||θ||=  14.32 | ||∇||=1.2688
+   [humo SGD+momentum wd=0] época   3/3 | train limpio 0.3106/0.8898 | val 0.3358/0.8798 | ||θ||=  14.67 | ||∇||=1.1929
+   [humo SGD+momentum wd=0] listo en 3.2s | ECE=0.0216
+   [humo Adam wd=0] época   1/3 | train limpio 0.3581/0.8702 | val 0.3760/0.8647 | ||θ||=  17.09 | ||∇||=1.7532
+   [humo Adam wd=0] época   2/3 | train limpio 0.3045/0.8884 | val 0.3370/0.8778 | ||θ||=  20.09 | ||∇||=1.3054
+   [humo Adam wd=0] época   3/3 | train limpio 0.2736/0.9012 | val 0.3105/0.8875 | ||θ||=  22.74 | ||∇||=1.1760
+   [humo Adam wd=0] listo en 3.5s | ECE=0.0179
+                   nombre       dataset   optimizador     lr  weight_decay  \
+0  humo SGD+momentum wd=0  FashionMNIST  SGD+momentum  0.010           0.0   
+1          humo Adam wd=0  FashionMNIST          Adam  0.001           0.0   
+
+       N  aumento  dropout  train_acc  val_acc  brecha  val_loss  \
+0  54000    False      0.0     0.8898   0.8798  0.0100    0.3358   
+1  54000    False      0.0     0.9012   0.8875  0.0137    0.3105   
+
+   norma_parametros  norma_gradiente  ECE(15 bins)  
+0             14.67           1.1929        0.0216  
+1             22.74           1.1760        0.0179  
