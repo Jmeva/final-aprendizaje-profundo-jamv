@@ -1,4 +1,5 @@
 .DS_Store
 .claude
 
-
+# Datos descargados (cada dataset en su subcarpeta: notebooks/data/<Dataset>/)
+notebooks/data/
