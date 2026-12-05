@@ -7,3 +7,6 @@ notebooks/data/
 # Bytecode de Python (se regenera al importar src/)
 __pycache__/
 *.pyc
+
+# Archivos temporales de Word mientras un documento está abierto
+~$*

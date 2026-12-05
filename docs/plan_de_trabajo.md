@@ -50,7 +50,7 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 | [x] | 7 | Dropout p=0.5 sobre la ganadora de N=2000, más la extensión de Adam con WD=0 y dropout | (c) | 1 + 1 |
 | [x] | 8 | ECE y diagramas de confiabilidad (dos mejores del grid y receta de N=2000) | (d) | – |
 | [x] | 9 | Evaluación única en test de la ganadora del grid y de la receta final de N=2000 (corrección), con matrices de confusión y diagramas de confiabilidad | – | – |
-| [ ] | 10 | Tabla consolidada e insumos para la recomendación con 2,000 ejemplos | – | – |
+| [x] | 10 | Tabla consolidada e insumos para la recomendación con 2,000 ejemplos; entregables 3, 4 y 5 | – | – |
 
 ### Fase 1: Dispositivo, reproducibilidad y datos
 - Celda de configuración reescrita con la regla de estilo: semilla, función para fijarla y selección del dispositivo.

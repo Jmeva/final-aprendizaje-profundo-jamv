@@ -1,11 +1,14 @@
 # Transcripción de la conversación con el agente (entregable 2)
 
-Transcripción completa y **sin editar** de las sesiones con el agente (Claude Code), como pide el entregable 2.
+Registro de las sesiones con el agente (Claude Code) y el script que genera la transcripción completa y **sin editar** que pide el entregable 2: [entregables/2_transcripcion_completa.md](../entregables/2_transcripcion_completa.md).
 
 | Archivo | Qué es |
 |---|---|
-| `sesion_N_<id>.jsonl` | Archivo original de cada sesión de Claude Code, copiado de `~/.claude/projects/<proyecto>/<id>.jsonl`. Contiene todos los mensajes, cada comando que ejecutó el agente y sus salidas. Se vuelve a copiar en cada checkpoint, porque crece con la conversación. |
-| `<n>_corte_transcripcion.txt` | Exportación legible con `/export` en cada corte (`primer_corte_…`, `segundo_corte_…`, etc.). Cada una contiene la conversación completa hasta ese momento; la última es la versión más completa. |
+| `sesion_N_<id>.jsonl` | Registro estructurado de cada sesión, en el formato de Claude Code: todos los mensajes, cada comando que ejecutó el agente y sus salidas. Se escribe con `convertir_transcripcion.py --copia-jsonl`. |
+| [convertir_transcripcion.py](convertir_transcripcion.py) | Script que genera [2_transcripcion_completa.md](../entregables/2_transcripcion_completa.md) a partir del `.jsonl`. Cualquiera puede volver a correrlo para comprobar que el `.md` sale del registro: `python transcripcion/convertir_transcripcion.py transcripcion/sesion_1_<id>.jsonl` (por defecto escribe en `entregables/`) |
+| `<n>_corte_transcripcion.txt` | Exportaciones con `/export` en algunos cortes (`primer_corte_…`, `segundo_corte_…`, etc.). Son complementarias: `/export` solo incluye lo que el agente tiene en su contexto, así que después de cada compactación no llegan al principio de la conversación y se traslapan entre sí. La versión completa es [2_transcripcion_completa.md](../entregables/2_transcripcion_completa.md). |
+
+**Contenido de la transcripción completa:** en orden y con fecha y hora, los mensajes del usuario y las respuestas del agente completos y sin editar, y cada comando o edición del agente con su salida completa. Marca dónde se compactó la conversación y el resumen que recibió el agente. Omite la metadata interna de Claude Code y el razonamiento interno del agente.
 
 Historial de cortes:
 

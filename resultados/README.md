@@ -18,7 +18,7 @@ Tablas y curvas de cada experimento en CSV, escritas por el notebook ([proyecto_
 | [fase9_test_estadisticas_por_bin.csv](fase9_test_estadisticas_por_bin.csv) | 11.5 | Bins de los diagramas de confiabilidad en test |
 | [fase10_corridas_clave.csv](fase10_corridas_clave.csv) | 12.4 | Las 7 corridas clave con su configuración completa, métricas de validación y, si existe, de test |
 | [fase10_n_2000.csv](fase10_n_2000.csv) | 12.4 | Las 7 corridas con N=2000 (insumos de la recomendación) |
-| [fase10_prediccion_contra_resultado.csv](fase10_prediccion_contra_resultado.csv) | 12.4 | Las 13 predicciones de la especificación (citadas textuales) junto a los números observados |
+| [fase10_prediccion_contra_resultado.csv](fase10_prediccion_contra_resultado.csv) | 12.4 | Las 13 predicciones de la especificación (citadas textuales) junto a los números observados y su `veredicto` (Se cumple, Parcial o No se cumple) |
 | [exploracion_adam_wd1e-4_resumen.csv](exploracion_adam_wd1e-4_resumen.csv), [exploracion_adam_wd1e-4_historial.csv](exploracion_adam_wd1e-4_historial.csv) | Bitácora, sección 18 | Exploración fuera del protocolo: las fases 6 y 7 con Adam wd=1e-4 como base. La generó la bitácora, no el notebook |
 
 ## Formato

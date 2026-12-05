@@ -31,7 +31,7 @@ Las correcciones a la especificación están marcadas en el notebook y en el [pl
 **Roles:**
 - El agente (Claude Code) escribió el código.
 - El autor escribió la especificación, verificó el trabajo del agente y escribió las interpretaciones.
-- Toda la conversación está en [transcripcion/](transcripcion/).
+- Toda la conversación está en la [transcripción completa](entregables/2_transcripcion_completa.md).
 
 ## Esquema del repositorio
 
@@ -41,10 +41,9 @@ final-aprendizaje-profundo-jamv/
 |-- pyproject.toml                  dependencias del proyecto (uv)
 |-- uv.lock                         versiones exactas del entorno
 |-- docs/                           instrucciones, especificación congelada y plan de trabajo
-|   |-- ProyectoColaboracionIA.md   instrucciones del proyecto (también en .pdf)
-|   |-- Entrega 1 - Tema y especificación_VF.pdf   especificación congelada (también en .docx)
-|   |-- plan_de_trabajo.md          plan por fases, decisiones de diseño y correcciones marcadas
-|   `-- plantilla_docs.docx         plantilla de formato de los reportes
+|   |-- ProyectoColaboracionIA.pdf  instrucciones del proyecto
+|   |-- Entrega 1 - Tema y especificación_VF.pdf   especificación congelada
+|   `-- plan_de_trabajo.md          plan por fases, decisiones de diseño y correcciones marcadas
 |-- notebooks/
 |   |-- proyecto_final.ipynb        notebook de trabajo: todos los experimentos (secciones 1-12)
 |   |-- clase/                      notebooks del curso, usados como referencia para auditar
@@ -52,25 +51,25 @@ final-aprendizaje-profundo-jamv/
 |-- src/                            mecánica: datos, entrenamiento, métricas, reportes y gráficas
 |-- resultados/                     CSV de cada experimento (resúmenes e historiales por época)
 |-- verificacion/
-|   |-- verificacion.ipynb          bitácora de verificación (secciones 1-22)
+|   |-- verificacion.ipynb          bitácora de verificación (secciones 1-23)
 |   |-- ejecutar_seccion.py         ejecuta una sola sección de la bitácora
 |   `-- referencias/                copias "antes del cambio" para comparar
-|-- entregables/                    entregables 1, 3, 4 y 5 (plantillas e insumos)
+|-- entregables/                    los cinco entregables en su versión final e insumos
 |-- tareas/
 |   `-- Tarea5_Solucion.ipynb       Tarea 5: punto de partida y referencia de la calibración
-`-- transcripcion/                  entregable 2: conversación completa con el agente
+`-- transcripcion/                  registro de la sesión con el agente y script que genera el entregable 2
 ```
 
 | Carpeta o archivo | Qué contiene |
 |---|---|
-| [docs/](docs/) | [Instrucciones](docs/ProyectoColaboracionIA.md), [especificación congelada](docs/Entrega%201%20-%20Tema%20y%20especificación_VF.pdf), [plan de trabajo](docs/plan_de_trabajo.md) y [plantilla](docs/plantilla_docs.docx) |
+| [docs/](docs/) | [Instrucciones](docs/ProyectoColaboracionIA.pdf), [especificación congelada](docs/Entrega%201%20-%20Tema%20y%20especificación_VF.pdf) y [plan de trabajo](docs/plan_de_trabajo.md) |
 | [notebooks/](notebooks/) | [proyecto_final.ipynb](notebooks/proyecto_final.ipynb) y los notebooks de [clase/](notebooks/clase/). Ver su [README](notebooks/README.md) |
 | [src/](src/) | Módulos de Python que usa el notebook. Ver su [README](src/README.md) |
 | [resultados/](resultados/) | Tablas y curvas en CSV. Ver su [README](resultados/README.md) |
 | [verificacion/](verificacion/) | [Bitácora](verificacion/verificacion.ipynb), [ejecutor por secciones](verificacion/ejecutar_seccion.py) y [referencias/](verificacion/referencias/). Ver su [README](verificacion/README.md) |
-| [entregables/](entregables/) | Especificación, plantillas de los reportes e insumos. Ver su [README](entregables/README.md) |
+| [entregables/](entregables/) | Especificación (original y corregida), [transcripción completa](entregables/2_transcripcion_completa.md), [reporte de verificación](entregables/3_reporte_de_verificacion.pdf), [interpretación de resultados](entregables/4_interpretacion_de_resultados.pdf), [reflexión](entregables/5_reflexion.pdf) e insumos. Ver su [README](entregables/README.md) |
 | [tareas/](tareas/) | [Tarea5_Solucion.ipynb](tareas/Tarea5_Solucion.ipynb) |
-| [transcripcion/](transcripcion/) | Sesiones del agente (`.jsonl`) y exportaciones legibles (`.txt`). Ver su [README](transcripcion/README.md) |
+| [transcripcion/](transcripcion/) | Registro de la sesión del agente (`.jsonl`), el script que genera la [transcripción completa](entregables/2_transcripcion_completa.md) (`convertir_transcripcion.py`) y exportaciones parciales (`.txt`). Ver su [README](transcripcion/README.md) |
 
 ## Instrucciones
 
@@ -103,14 +102,14 @@ final-aprendizaje-profundo-jamv/
    - La ejecución completa tarda más de media hora porque varias secciones reentrenan modelos.
    - Para correr una sola sección:
      ```bash
-     .venv/bin/python verificacion/ejecutar_seccion.py "## 22."
+     .venv/bin/python verificacion/ejecutar_seccion.py "## 23."
      ```
 
 **Sobre el test.** El notebook evalúa el test en una sola celda (11.2), con modelos que se fijaron antes con validación. Volver a ejecutar el notebook repite el mismo cálculo determinista; no es una evaluación nueva. La bitácora (20.5) comprobó que da resultados idénticos.
 
 ## Resultados principales
 
-Los mismos números están en [resultados/fase10_corridas_clave.csv](resultados/fase10_corridas_clave.csv). La interpretación y la recomendación están en el notebook (secciones 6–12) y en los entregables.
+Los mismos números están en [resultados/fase10_corridas_clave.csv](resultados/fase10_corridas_clave.csv). La interpretación y la recomendación están en el notebook (secciones 6–12) y en la [interpretación de resultados](entregables/4_interpretacion_de_resultados.pdf) (entregable 4).
 
 | Modelo | Datos | val_acc | test_acc | ECE (validación / test) |
 |---|---|---|---|---|

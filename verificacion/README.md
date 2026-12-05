@@ -4,7 +4,7 @@ Todo el código de **prueba y verificación** del proyecto, separado del noteboo
 
 | Archivo o carpeta | Qué es |
 |---|---|
-| [verificacion.ipynb](verificacion.ipynb) | **Bitácora de verificación.** Índice al inicio y 22 secciones, cada una con qué se verifica y por qué, cómo, el código ejecutado y el "Resultado observado" (escrito después de ejecutar) |
+| [verificacion.ipynb](verificacion.ipynb) | **Bitácora de verificación.** Índice al inicio y 23 secciones, cada una con qué se verifica y por qué, cómo, el código ejecutado y el "Resultado observado" (escrito después de ejecutar) |
 | [ejecutar_seccion.py](ejecutar_seccion.py) | Ejecuta una sola sección de la bitácora y guarda sus salidas en ella, sin correr las demás |
 | [referencias/](referencias/) | Copias guardadas **antes** de un cambio, para comprobar que el cambio no alteró nada |
 
@@ -12,7 +12,7 @@ Todo el código de **prueba y verificación** del proyecto, separado del noteboo
 
 - No copia el código del proyecto: **ejecuta las celdas del notebook** ([proyecto_final.ipynb](../notebooks/proyecto_final.ipynb)) en un espacio de nombres separado (sección 5.0, `cargar_proyecto`) y prueba esos mismos objetos. Las referencias se recalculan de forma independiente, a partir de los datos crudos.
 - Algunas secciones reentrenan corridas para comprobar reproducibilidad; otras leen las salidas guardadas del notebook y los CSV de [resultados/](../resultados/). Por eso conviene ejecutar el notebook del proyecto **antes** que la bitácora.
-- El test **no se vuelve a evaluar** en la bitácora: sus secciones (20–22) revisan código y salidas guardadas.
+- El test **no se vuelve a evaluar** en la bitácora: sus secciones (20–23) revisan código y salidas guardadas.
 
 ## Ejecutar
 
@@ -49,6 +49,7 @@ Todo el código de **prueba y verificación** del proyecto, separado del noteboo
 | 20 | Fase 9: evaluación única en test | Test solo en 11.2; modelos declarados; reejecuciones idénticas |
 | 21 | Fase 10: tablas de cierre | Sin errores de copia; 13 de 13 citas textuales de la especificación |
 | 22 | Auditoría final sobre el código final | Todo OK; 33 de 33 comparaciones con factor único |
+| 23 | Formato final del notebook y nueva ejecución completa | Ninguna cifra cambió; 19 de 20 CSV idénticos; el otro solo agrega `veredicto` |
 
 ## referencias/
 
@@ -57,4 +58,5 @@ Todo el código de **prueba y verificación** del proyecto, separado del noteboo
 | `proyecto_final_antes_de_src.ipynb`, `salidas_bitacora_secciones_5_6_antes_de_src.txt` | Sección 7: el notebook y las salidas de la bitácora antes de mover el código a `src/` |
 | `fase*_antes_del_signo.csv` | Sección 12: los CSV de la fase 4 antes de agregar la columna del signo |
 | `fase*_antes_de_variantes.csv` | Sección 16: los CSV de las fases 4–6 antes de agregar las variantes de aumento |
+| `proyecto_final_antes_de_formato.ipynb` | Sección 23: el notebook antes del formato final (backticks, encabezados, índice, veredictos) |
 | `fase9_*_primera_ejecucion.csv` | Sección 20.5: los resultados de la primera evaluación en test, para comprobar que las reejecuciones son idénticas |

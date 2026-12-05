@@ -2,7 +2,7 @@
 
 Material de apoyo para redactar los entregables 3, 4 y 5. **No es un entregable**: reúne lo que ya está documentado en la bitácora (`verificacion/verificacion.ipynb`), en el notebook del proyecto y en la transcripción, con la ubicación de la evidencia. El texto final lo escribe el autor.
 
-Lo que pide el entregable 3 (`docs/ProyectoColaboracionIA.md`):
+Lo que pide el entregable 3 (`docs/ProyectoColaboracionIA.pdf`):
 - (a) verificar que el protocolo pedido se cumplió (semillas, splits, factor único);
 - (b) revisar el código en los puntos críticos (pérdida, `model.eval()` y `no_grad`, normalización solo con train);
 - (c) contrastar al menos un resultado contra la predicción teórica;
@@ -43,7 +43,7 @@ Las secciones son de la bitácora salvo que se indique otra cosa. Todas tienen c
 ### (c) Contraste de resultados contra la predicción teórica
 
 - La tabla `resultados/fase10_prediccion_contra_resultado.csv` (notebook, 12.3) pone cada predicción de la especificación, **citada textual**, junto a los números observados. La bitácora (21.3) comprueba que las 13 citas aparecen literalmente en el PDF congelado y que los 78 números citados salen de los CSV o de los historiales.
-- El veredicto (se cumplió / no se cumplió / en parte) lo escribe el autor.
+- El veredicto del autor está en la columna `veredicto` (12.3): 6 se cumplen, 6 en parte y 1 no se cumple (fila 9: aumento con N=2000).
 
 ---
 
@@ -108,4 +108,4 @@ Hechos de la transcripción. La valoración la escribe el autor.
 - Notebook: `notebooks/proyecto_final.ipynb` (observaciones e interpretaciones por sección; cierre en la 12).
 - Resultados: `resultados/*.csv` (fases 4–10).
 - Plan y decisiones: `docs/plan_de_trabajo.md`.
-- Transcripción: `transcripcion/` (jsonl completo y exportaciones por corte).
+- Transcripción: `entregables/2_transcripcion_completa.md` (generada a partir del registro en `transcripcion/`).

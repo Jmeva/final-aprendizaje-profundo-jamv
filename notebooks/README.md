@@ -23,7 +23,7 @@ El notebook define **qué** se hace: hiperparámetros, modelo, configuraciones y
 | 9 | Inciso (c): dropout p = 0.5, más la extensión con Adam wd=0 | 7 | `fase7_*` |
 | 10 | Inciso (d): ECE, signo de la calibración, diagramas de confiabilidad y tabla consolidada | 8 | `fase8_*` |
 | 11 | Evaluación única en test (11.2), matrices de confusión y diagramas en test | 9 | `fase9_*` |
-| 12 | Cierre: corridas clave, todas las corridas con N=2000 y predicción contra resultado | 10 | `fase10_*` |
+| 12 | Cierre: corridas clave, todas las corridas con N=2000, predicción contra resultado (con veredicto) y recomendación con 2,000 ejemplos | 10 | `fase10_*` |
 
 Cada experimento sigue el mismo formato:
 1. la predicción, tomada de la especificación;
