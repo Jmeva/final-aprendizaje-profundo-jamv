@@ -1,0 +1,2196 @@
+
+⏺ Los diagramas de confiabilidad en test ya están en la celda 11.4. La bitácora
+  (20.5) confirma tres cosas:
+  - Los bins suman los 10,000 ejemplos y reproducen el ECE y el signo de test.
+  - Al volver a ejecutar el notebook, los resultados de test salieron idénticos
+    a los de la primera vez. La segunda ejecución fue el mismo cálculo, no una
+    evaluación nueva.
+  - El notebook no tuvo errores.
+
+  Lo que muestran los diagramas de test:
+  - Se ven igual que en validación. El último bin tiene casi la misma fracción
+    de ejemplos (69.3% contra 69.9%, y 68.0% contra 68.7%) y una accuracy apenas
+    menor (0.9827 contra 0.9854, y 0.9459 contra 0.9522).
+  - La ganadora del grid está casi pegada a la diagonal en el último bin: aporta
+    solo 0.005 de su ECE de 0.020.
+  - La receta de N=2000 queda claramente sobreconfiada: los 11 bins intermedios
+    están por debajo de la diagonal, y el último bin aporta 0.031 de su ECE de
+    0.073.
+  - La barra alta a la izquierda del diagrama de la ganadora (accuracy 0.667 con
+    confianza ~0.23) son 3 ejemplos: es ruido, no un patrón. Lo anoté en las
+    observaciones para que no confunda al leer la figura.
+
+  Las observaciones de la sección 11 ya incluyen estos datos. Para cerrar la
+  Fase 9 falta tu interpretación.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Ya escribí la intepretación, revisa las cifras
+  ⎿  Read verificacion/ejecutar_seccion.py (75 lines)
+  ⎿  Read ../../../.claude/projects/-Users-main-Documents-ciencia-de-datos-final
+     -aprendizaje-profundo-jamv/memory/proyecto-final-dl.md (25 lines)
+  ⎿  Read src/metricas.py (115 lines)
+  ⎿  Referenced file ../../../../../private/tmp/claude-501/-Users-main-Documents
+     -ciencia-de-datos-final-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3
+     a1928ec5ca8/tasks/b6joxjvut.output
+  ⎿  Read ../../../../../private/tmp/claude-501/-Users-main-Documents-ciencia-de
+     -datos-final-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8
+     /tasks/bp7d7vehw.output (184 lines)
+  ⎿  Referenced file ../../../.claude/projects/-Users-main-Documents-ciencia-de-
+     datos-final-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/
+     tool-results/b6a10c0mk.txt
+  ⎿  Skills restored (dataviz)
+
+⏺ Compacted using a summary written while you were away · turn off with
+  "idleCompaction": false in settings.json
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Revisé la interpretación contra los CSV de test. Las cifras que citas son
+  correctas. Hay una afirmación que no es cierta ("todas sus confusiones") y
+  tres puntos de redacción o alcance.
+
+  Cifras correctas
+  - 0.8910 (−0.57 pp) y 0.8310 (−1.47 pp).
+  - La diferencia entre modelos pasa de 5.1 a 6.0 pp (0.0510 → 0.0600).
+  - test_loss 0.5624; ECE 0.0730 frente a 0.0198.
+  - Shirt 0.784 / 0.520 (26.4 pp), con 169, 139 y 83 casos.
+  - Signos de calibración +0.0195 y +0.0730.
+  - Confianza del último bin: 0.9905 y 0.9910, así que "0.991" está bien (sin
+    redondear: 0.99047 y 0.99097).
+  - 69.3% y 68.0% justifican "cerca del 70%".
+
+  1. "concentran todas sus confusiones" es falso (párrafo 2). Lo que dicen las
+  observaciones es que las 5 más frecuentes son entre esas cuatro prendas. Los
+  datos completos:
+  - Ganadora del grid: de 1,090 errores, 676 (62.0%) son entre T-shirt/top,
+    Shirt, Pullover y Coat. La primera confusión fuera de ese grupo es la 7.ª:
+    Coat → Dress, con 52.
+  - N=2000: de 1,690 errores, 935 (55.3%) son entre esas cuatro. La primera
+    fuera es la 9.ª: T-shirt/top → Dress, con 68. Sandal → Sneaker tiene 57.
+
+  Sugerencia: "Las confusiones más frecuentes de ambos modelos (las 5 primeras,
+  y más de la mitad de los errores: 62% y 55%) son entre prendas de la parte
+  superior…"
+
+  2. "aunque dropout permite alcanzar un buen desempeño global con pocos datos"
+  (párrafo 2) le atribuye demasiado al dropout.
+  - En validación, el dropout aportó +0.80 pp. El resto del 0.83 viene de la
+    receta base (sin aumento, 40 épocas, lote 64).
+  - En test no evaluamos N=2000 sin dropout. Por eso no puedes saber si el
+    dropout ayuda o empeora con Shirt.
+  - La comparación con la ganadora del grid tampoco cambia solo N: también
+    cambian épocas, lote y dropout. Que "distinguir clases similares depende de
+    más ejemplos" es una lectura razonable, pero el diseño no la aísla. Valdría
+    la pena matizarla con un "sugiere" o mencionar que hay otras diferencias.
+
+  3. Redacción del párrafo 1
+  - "el modelo de reducido": falta una palabra. Sería "el modelo reducido" o "el
+    modelo de pocos datos".
+  - "Esta mayor caída… incrementa su pérdida (0.5624) y su error de calibración
+    (ECE=0.0730 frente a 0.0198…)" mezcla dos comparaciones. La pérdida se
+    compara contra su validación (0.5067 → 0.5624), pero el ECE se compara
+    contra el otro modelo. Además, la caída de accuracy no "causa" el aumento de
+    pérdida; los dos empeoran a la vez. Sugerencia: "…y además su pérdida y su
+    ECE suben más de validación a test (0.5067 → 0.5624; 0.0620 → 0.0730)."
+
+  4. Párrafo 3: falta lo que distingue a los dos modelos. Tal como está, parece
+  que los dos son igual de sobreconfiados, porque tienen la misma fracción y la
+  misma confianza en el último bin. La diferencia está en la accuracy de ese
+  bin:
+  - Ganadora del grid: 0.9827. Brecha de 0.8 pp, que aporta 0.0054 de su ECE.
+  - N=2000: 0.9459. Brecha de 4.5 pp, que aporta 0.0307 de su ECE de 0.0730.
+
+  Concentrar el 70% en el último bin no implica, por sí solo, sobreconfianza. Lo
+  que la produce es acertar menos de lo que se confía.
+
+  Un dato para el párrafo 1 (la conclusión es tuya). "No hubo sobreajuste severo
+  a validación" se sostiene para la ganadora del grid, pero la receta de N=2000
+  está menos clara. Con un cálculo aproximado (error estándar binomial con
+  6,000 ejemplos de validación y 10,000 de test, que son independientes):
+  - Ganadora del grid: el error estándar de la diferencia test − val es ≈ 0.50
+    pp. La caída de −0.57 pp equivale a ≈1.1 errores estándar, compatible con
+    ruido.
+  - N=2000: el error estándar es ≈ 0.60 pp. La caída de −1.47 pp equivale a ≈2.4
+    errores estándar, difícil de explicar solo por ruido.
+
+  Una lectura posible: esa receta se eligió con varias decisiones sobre la misma
+  validación (aumento, épocas, lote, dropout). Eso puede hacer que su val_acc
+  sea algo optimista. Decide tú si la incluyes.
+
+  Cuando ajustes el texto lo vuelvo a leer. Después cierro la Fase 9: la marco
+  [x] en el plan, copio el jsonl y agrego la fila en el README.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Explicame un poco más a detalle el punto 4 sobre la sobreconfianza
+
+⏺ La idea central: que la mayoría de los ejemplos caigan en el último bin no
+  hace sobreconfiado a un modelo. Lo hace sobreconfiado acertar menos de lo que
+  dice su confianza.
+
+  Qué significa la confianza
+
+  Una confianza media de 0.99 en un bin es una promesa: "de cada 100
+  predicciones aquí, acierto 99". El diagrama de confiabilidad compara esa
+  promesa con la accuracy real del bin.
+
+  Los dos modelos en el último bin (confianza > 0.933)
+
+  ┌───────────┬───────────┬────────────┬──────────┬─────────────┬──────────┐
+  │           │ Ejemplos  │ Confianza  │ Accuracy │ Errores que │ Errores  │
+  │           │           │   media    │          │  "promete"  │  reales  │
+  ├───────────┼───────────┼────────────┼──────────┼─────────────┼──────────┤
+  │ Ganadora  │ 6,933     │ 0.9905     │ 0.9827   │ ≈ 66        │ 120      │
+  │ del grid  │ (69.3%)   │            │          │             │          │
+  ├───────────┼───────────┼────────────┼──────────┼─────────────┼──────────┤
+  │ N=2000    │ 6,804     │ 0.9910     │ 0.9459   │ ≈ 61        │ 368      │
+  │           │ (68.0%)   │            │          │             │          │
+  └───────────┴───────────┴────────────┴──────────┴─────────────┴──────────┘
+
+  (Errores prometidos = ejemplos × (1 − confianza); errores reales = ejemplos ×
+  (1 − accuracy).)
+
+  - Son igual de decididos: cada uno pone casi el 70% de los ejemplos en ese bin
+    y les asigna casi la misma confianza (0.990 y 0.991).
+  - Solo uno cumple la promesa: la ganadora del grid se equivoca 120 veces donde
+    prometía unas 66, una brecha de 0.8 pp. La receta de N=2000 se equivoca 368
+    veces donde prometía unas 61, una brecha de 4.5 pp.
+
+  Es la misma seguridad con más errores, y eso es la sobreconfianza.
+
+  Cómo se traduce en ECE
+
+  Cada bin aporta fracción × |confianza − accuracy| al ECE:
+  - Ganadora del grid: 0.6933 × 0.0078 ≈ 0.0054, que es el 27% de su ECE
+    (0.0198).
+  - N=2000: 0.6804 × 0.0451 ≈ 0.0307, que es el 42% de su ECE (0.0730).
+
+  El 58% restante del ECE de N=2000 (≈ 0.042) viene de los bins intermedios. Los
+  11 quedan por debajo de la diagonal, así que la sobreconfianza aparece en
+  todo el rango de confianza, no solo en el último bin.
+
+  Por qué la concentración sola no indica nada
+
+  Un modelo podría poner el 70% de sus ejemplos en el último bin y estar
+  perfectamente calibrado, si ahí acertara el 99%. Uno con predicciones poco
+  seguras también puede ser sobreconfiado, si con confianza 0.6 acierta el 50%.
+
+  La concentración mide qué tan seguro es el modelo. La calibración mide si esa
+  seguridad está justificada. Por eso tu frase "ambos son sobreconfiados,
+  concentrando cerca del 70%…" describe bien lo que tienen en común, pero no lo
+  que los diferencia.
+
+  Sugerencia de redacción (ajústala a tu estilo)
+
+  ▎ Ambos modelos concentran cerca del 70% de los ejemplos en el último bin
+  ▎ (confianza > 0.933) con una confianza media de 0.991, pero no aciertan igual
+  ▎ ahí: la ganadora del grid tiene una accuracy de 0.983 en ese bin (brecha de
+  ▎ 0.8 pp), mientras que la receta de N=2000 tiene 0.946 (brecha de 4.5 pp).
+  ▎ Esa brecha explica 0.031 de su ECE de 0.073, y el resto viene de los bins
+  ▎ intermedios, todos por debajo de la diagonal.
+
+  Si quieres agregar una posible explicación de por qué el modelo de N=2000
+  aprende a estar tan seguro con menos datos, la conclusión es tuya. Un dato que
+  la apoya: en las fases anteriores ese modelo llega a una train_acc cercana a
+  1.0, así que con 2,000 ejemplos le es fácil volverse muy seguro sobre el
+  conjunto de entrenamiento.
+
+❯ <ide_opened_file>The user opened the file /Users/main/Documents/ciencia_de_da
+  tos/final-aprendizaje-profundo-jamv/notebooks/proyecto_final.ipynb in the
+  IDE. This may or may not be related to the current task.</ide_opened_file>
+
+❯ Perfecto, ya me quedí más claro. Avancemos con la ultima fase
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Bash(set -e
+      .venv/bin/python - <<'EOF'…)
+  ⎿  Updated docs/plan_de_trabajo.md +1 -1
+      49  | [x] | 6 | Pocos datos: N ∈ {500, 2000, 10000} × {sin, con aum
+          ento} (+ extensión diagnóstica) | (b) | 6 + 4 |
+      50  | [x] | 7 | Dropout p=0.5 sobre la ganadora de N=2000, más la e
+          xtensión de Adam con WD=0 y dropout | (c) | 1 + 1 |
+      51  | [x] | 8 | ECE y diagramas de confiabilidad (dos mejores del g
+          rid y receta de N=2000) | (d) | – |
+      52 -| [ ] | 9 | Evaluación única en test de la ganadora del grid y 
+         -su matriz de confusión | – | – |                               
+      52 +| [x] | 9 | Evaluación única en test de la ganadora del grid y 
+         +de la receta final de N=2000 (corrección), con matrices de conf
+         +usión y diagramas de confiabilidad | – | – |                   
+      53  | [ ] | 10 | Tabla consolidada e insumos para la recomendación
+          con 2,000 ejemplos | – | – |
+      54 
+      55  ### Fase 1: Dispositivo, reproducibilidad y datos
+  ⎿  Updated transcripcion/README.md +1
+      17  | 2026-12-04 | 1 (`cce227c1`) | Fase 6 (pocos datos) completa:
+          6 corridas, receta de N=2000 = sin aumento; extensión diagnósti
+          ca (80 épocas, rotación ±5°/0°) fuera de la especificación; int
+          erpretación del autor |
+      18  | 2026-12-04 | 1 (`cce227c1`) | Fase 7 (dropout) completa: inci
+          so (c) y extensión Adam wd=0 con dropout; exploración con Adam
+          wd=1e-4 como base (se mantiene la regla corregida); ejecución p
+          or sección de la bitácora; interpretación del autor |
+      19  | 2026-12-04 | 1 (`cce227c1`) | Fase 8 (calibración) completa:
+          diagramas de confiabilidad (3 del grid y 2 de N=2000), tabla co
+          nsolidada de 21 configuraciones; interpretación del autor |
+      20 +| 2026-12-04 | 1 (`cce227c1`) | Fase 9 (test) completa: correcc
+         +ión marcada (se evalúa también la receta final de N=2000), eval
+         +uación única en una celda, matrices de confusión, accuracy por 
+         +clase y diagramas de confiabilidad en test; verificación estáti
+         +ca del aislamiento del test; interpretación del autor |        
+  ⎿  … +1 file changed
+     transcripcion/sesion_1_cce227c1-5f18-450b-849d-3a1928ec5ca8.jsonl
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Cerré la Fase 9:
+  - En plan_de_trabajo.md (docs/plan_de_trabajo.md) la marqué [x] y actualicé su
+    descripción para incluir la corrección de test.
+  - Volví a copiar el jsonl de la sesión y agregué la fila en
+    transcripcion/README.md.
+  - Te falta hacer el /export del corte.
+
+  Tu interpretación de la sección 11 sigue igual que cuando la revisé. Siguen
+  pendientes los cuatro puntos:
+  - "todas sus confusiones"
+  - lo que se le atribuye al dropout
+  - "modelo de reducido"
+  - el último bin
+
+  Si decides dejarlos así, está bien. Solo quería que no se te pasaran.
+
+  Propuesta para la Fase 10
+
+  La tabla que pide la profesora (val_acc, ‖θ‖₂ y ECE por configuración) ya
+  existe: es la 10.3, con 21 corridas. Lo que falta son los insumos para la
+  recomendación con 2,000 ejemplos. Propongo una sección 12 en el notebook que
+  no entrena nada ni toca test, y que solo arma lo que ya está en resultados/:
+
+  1. 12.1 Todas las corridas con N=2000 en una tabla:
+     - Las 8 corridas: base sin y con aumento, las 4 de la extensión y la de
+       dropout.
+     - Para cada una: val_acc, train_acc, brecha, val_loss, ‖θ‖₂, ECE, confianza
+       − accuracy y número de actualizaciones.
+     - Una fila extra con el test de la receta final.
+     - Aparte, como referencia, las corridas de la exploración con Adam wd=1e-4
+       en N=2000.
+  2. 12.2 Predicción contra resultado: cada predicción de la especificación,
+     copiada textual, junto a los números observados. Sin columna de veredicto:
+     eso lo decides tú. Sirve para el entregable 4 y para el inciso (c) del
+     reporte de verificación.
+  3. 12.3 Guardar los CSV, escribir las observaciones (solo hechos) y dejar la
+     celda "Recomendación" para ti.
+  4. Bitácora, sección 21: comprobar que cada valor de las tablas nuevas sale
+     del CSV de origen, sin redondeos intermedios, y que la sección 12 no usa el
+     cargador de test.
+
+  Para los entregables 3, 4 y 5: los escribes tú. Yo puedo preparar un documento
+  de insumos para el reporte de verificación. Tendría el inventario de
+  revisiones (sección de la bitácora, qué se revisó, cómo y qué resultado dio) y
+  la lista de errores del agente que ya documentamos, cada uno con su
+  evidencia. Hay al menos 10, por ejemplo el umbral de 0.91 pp, las cifras
+  equivocadas de la fase 5 y el 92–98% del último bin.
+
+  Antes de empezar necesito que me confirmes dos cosas:
+  - ¿Te parece bien la sección 12 como la describo, o quieres quitar o agregar
+    algo?
+  - ¿Te preparo el documento de insumos para el reporte de verificación?
+    ¿plantilla_docs.docx (docs/plantilla_docs.docx) es el formato en el que vas
+    a entregar los reportes?
+
+❯ Me parece adecuado el plan que propones. Sobre la sección 12, solo asegurate
+  de incluir toda la información requerida de las corridas clave del
+  experimento.
+  Respecto al documento de insumos, me parece bien armarlo, me ayudará a
+  redactar la versión final de los documentos. En efecto plantilla_docs.docs es
+  el formato que usaré para los reportes. De una vez crea los documentos
+  plantilla para cada reporte en formato docs y guardalos en una carpeta nueva
+  llamada entregables.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Empiezo con la sección 12: agrego la función en src/reportes.py, la pruebo con
+  objetos falsos y después lanzo el notebook completo en segundo plano.
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Ahora agrego la función al módulo de reportes.
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      ruta='src/reportes.py'…)
+  ⎿  Updated src/reportes.py +55
+      1  """Reportes: tabla resumen de corridas y comparación de configur
+         aciones."""
+      2 +import math                                                     
+      3  from dataclasses import fields
+      4 +from typing import Optional                                     
+      5 
+      6  import pandas as pd
+      7 
+     ...
+      129      nombre_ganadora = empatadas.loc[empatadas["val_loss"].idxm
+           in(), "nombre"]
+      130      nombre_ganadora_por_ece = empatadas.loc[empatadas["ECE"].i
+           dxmin(), "nombre"]
+      131      return tabla_seleccion, nombre_ganadora, nombre_ganadora_p
+           or_ece
+      132 +                                                              
+      133 +                                                              
+      134 +def actualizaciones_de_entrenamiento(configuracion, numero_eje
+          +mplos_completo: int) -> int:                                  
+      135 +    """Pasos del optimizador de una corrida: ⌈N / tamaño de lo
+          +te⌉ por época × épocas.                                       
+      136 +                                                              
+      137 +    El cargador de entrenamiento no descarta el último lote in
+          +completo, por eso se redondea hacia arriba.                   
+      138 +    """                                                       
+      139 +    tamano = configuracion.tamano_entrenamiento or numero_ejem
+          +plos_completo                                                 
+      140 +    return math.ceil(tamano / configuracion.tamano_lote) * con
+          +figuracion.epocas                                             
+      141 +                                                              
+      142 +                                                              
+      143 +def tabla_resumen_extendida(resultados: list, numero_ejemplos_
+          +completo: int,                                                
+      144 +                            evaluaciones_test: Optional[dict] 
+          += None) -> pd.DataFrame:                                      
+      145 +    """tabla_resumen() más lo necesario para comparar corridas
+          + de distinto régimen de entrenamiento.                        
+      146 +                                                              
+      147 +    Agrega a cada fila:                                       
+      148 +        - variante de aumento, épocas, tamaño de lote y número
+          + de actualizaciones del optimizador;                          
+      149 +        - train_loss (train limpio, en eval(), última época) y
+          + brecha_perdida = val_loss − train_loss;                      
+      150 +        - test_acc, test_loss, ECE de test y su signo, solo pa
+          +ra las corridas evaluadas en test                             
+      151 +          (NaN en las demás). No evalúa nada: copia las métric
+          +as de evaluaciones_test.                                      
+      152 +                                                              
+      153 +    Parámetros:                                               
+      154 +        resultados: lista de salidas de ejecutar_experimento. 
+      155 +        numero_ejemplos_completo: tamaño del train completo (c
+          +olumna N y actualizaciones).                                  
+      156 +        evaluaciones_test: {nombre de la corrida: salida de ev
+          +aluar_en_conjunto sobre test}.                                
+      157 +    """                                                       
+      158 +    evaluaciones_test = evaluaciones_test or {}               
+      159 +    tabla = tabla_resumen(resultados, numero_ejemplos_completo
+          +)                                                             
+      160 +    configuraciones = [resultado["configuracion"] for resultad
+          +o in resultados]                                              
+      161 +    posicion = tabla.columns.get_loc("dropout") + 1           
+     … +23 lines (ctrl+o to expand)
+
+⏺ Ahora escribo las celdas de la sección 12 y las pruebo con objetos falsos
+  reconstruidos desde los CSV, antes de la corrida completa.
+
+  Made 1 scratchpad edit +198 (ctrl+o to expand)
+
+⏺ Ahora el prototipo con objetos falsos armados desde los CSV:
+
+⏺ Bash(grep -n "columna_promedio =" -r notebooks/proyecto_final.ipynb | head -2;
+      cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     src/__pycache__/reportes.cpython-313.pyc
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Es un problema del prototipo, no de las celdas: el CSV de dropout incluye las
+  referencias sin historial. Lo filtro:
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ El prototipo ya corre con los datos reales; ahora solo ajusto el signo en la
+  fila de calibración y después inserto las celdas en el notebook. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import sys, nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +242 -1
+      101      "from src.metricas import contar_parametros, NUMERO_BINS_E
+           CE\n",
+      102      "from src.entrenamiento import construir_optimizador, entr
+           enar_y_medir, evaluar_en_conjunto\n",
+      103      "from src.reportes import (tabla_resumen, diferencias_entr
+           e_configuraciones, historial_en_formato_largo,\n",
+      104 -    "                          seleccionar_con_regla_de_empate
+          -)\n",                                                         
+      104 +    "                          seleccionar_con_regla_de_empate
+          +, tabla_resumen_extendida)\n",                                
+      105      "from src.graficas import (aplicar_estilo, COLORES_SERIES,
+            graficar_un_ejemplo_por_clase, graficar_curvas,\n",
+      106      "                          graficar_ejemplos_aumentados, g
+           raficar_accuracy_contra_tamano,\n",
+      107      "                          graficar_diagramas_confiabilida
+           d, graficar_matriz_confusion)\n",
+     ...
+      7057      "\n"
+      7058     ]
+      7059    },
+      7060 +  {                                                          
+      7061 +   "cell_type": "markdown",                                  
+      7062 +   "id": "db0afafd",                                         
+      7063 +   "metadata": {},                                           
+      7064 +   "source": [                                               
+      7065 +    "## 12. Cierre: corridas clave e insumos para la recomend
+           +ación con 2,000 ejemplos\n",                                 
+      7066 +    "\n",                                                    
+      7067 +    "Esta sección **no entrena ni evalúa nada**: reúne en tab
+           +las lo que ya se midió en las secciones 6 a 11.\n",          
+      7068 +    "\n",                                                    
+      7069 +    "- **12.1 Corridas clave:** la configuración completa y t
+           +odas las métricas de las corridas que sostienen las conclusio
+           +nes (ganadoras del grid, referencias de las extensiones y rec
+           +etas de N=2000). Las métricas de test son las de la evaluació
+           +n única de 11.2 (`resultados_test`); las corridas sin test qu
+           +edan en blanco.\n",                                          
+      7070 +    "- **12.2 Todas las corridas con N=2000:** los insumos de
+           + la recomendación, más la exploración con Adam wd=1e-4 como r
+           +eferencia (fuera del protocolo).\n",                         
+      7071 +    "- **12.3 Predicción contra resultado:** cada predicción 
+           +de la especificación, citada textual, junto a los números obs
+           +ervados. No lleva veredicto: lo escribe el autor.\n",        
+      7072 +    "\n",                                                    
+      7073 +    "Las tablas completas que pide el proyecto están en 6.3 (
+           +MNIST) y 10.3 (las 21 corridas de Fashion-MNIST, con val_acc,
+           + $\\|\\theta\\|_2$ y ECE); las curvas train/val de cada corri
+           +da, en la sección que indica la columna `curvas`."           
+      7074 +   ]                                                         
+      7075 +  },                                                         
+      7076 +  {                                                          
+      7077 +   "cell_type": "code",                                      
+      7078 +   "execution_count": null,                                  
+      7079 +   "id": "fcd9d57b",                                         
+      7080 +   "metadata": {},                                           
+      7081 +   "outputs": [],                                            
+      7082 +   "source": [                                               
+      7083 +    "# ======================================================
+           +======================\n",                                   
+      7084 +    "# 12.1 Corridas clave: configuración completa, métricas 
+           +de validación y, si se evaluaron, de test\n",                
+      7085 +    "# ======================================================
+           +======================\n",                                   
+      7086 +    "# No se entrena ni se evalúa nada: las métricas de test 
+           +se copian de la evaluación única de 11.2.\n",                
+      7087 +    "evaluaciones_test_por_nombre = {modelos_para_test[etique
+           +ta][\"configuracion\"].nombre: evaluacion\n",                
+      7088 +    "                                for etiqueta, evaluacion
+           + in resultados_test.items()}\n",                             
+     … +215 lines (ctrl+o to expand)
+
+⏺ Ahora lanzo la ejecución completa del notebook en segundo plano:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Mientras corre (tarda varios minutos), preparo la sección 21 de la bitácora.
+  Reviso primero cómo está armada la sección 20 y el índice:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Insertaré la sección 21 en la bitácora y la someteré a tres revisiones: que la
+  sección 12 no use datos de prueba, que los valores de las tablas coincidan
+  con sus fuentes y que cada predicción esté citada del PDF y sus cifras salgan
+  de los CSV. · summary
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/insertar_se…)
+  ⎿  Updated verificacion/verificacion.ipynb +176
+       9865      "- **20.4:** cada matriz de confusión suma 10,000, cada
+             fila suma 1,000, y la diagonal entre 10,000 da exactamente l
+             a test_acc reportada (0.8910 y 0.8310).\n",
+       9866      "- **20.5:** los bins de los diagramas de test suman 10,
+             000 en los dos modelos y reproducen el ECE y el signo de tes
+             t. Volver a ejecutar el notebook para agregar los diagramas
+             dio resultados de test (tabla y matrices de confusión) **idé
+             nticos** a los de la primera ejecución.\n"
+       9867     ]
+       9868 +  },                                                        
+       9869 +  {                                                         
+       9870 +   "cell_type": "markdown",                                 
+       9871 +   "id": "c121691a",                                        
+       9872 +   "metadata": {},                                          
+       9873 +   "source": [                                              
+       9874 +    "## 21. Fase 10: tablas de cierre (sección 12 del proyec
+            +to)\n",                                                     
+       9875 +    "\n",                                                   
+       9876 +    "*Sección ejecutada por separado* (`verificacion/ejecuta
+            +r_seccion.py \"## 21.\"`). La sección 12 del proyecto solo r
+            +eúne resultados ya medidos; aquí se comprueba que lo haga si
+            +n errores de copia y sin tocar el test.\n",                 
+       9877 +    "\n",                                                   
+       9878 +    "| | Verificación | Por qué importa |\n",               
+       9879 +    "|---|---|---|\n",                                      
+       9880 +    "| 21.1 | Las celdas de la sección 12 no entrenan, no ev
+            +alúan y no mencionan el conjunto de prueba; las métricas de 
+            +test se copian de `resultados_test` (11.2) | El test se sigu
+            +e usando una sola vez; el cierre no agrega corridas |\n",   
+       9881 +    "| 21.2 | Cada valor de `fase10_corridas_clave.csv` y `f
+            +ase10_n_2000.csv` coincide con su fuente: la tabla consolida
+            +da de 10.3, los historiales por época (fuente independiente 
+            +para train_loss, val_loss y brecha_perdida), el resumen de t
+            +est y el número de actualizaciones recalculado | Las tablas 
+            +que sostienen la recomendación no tienen errores de copia |\
+            +n",                                                         
+       9882 +    "| 21.3 | Cada predicción de `fase10_prediccion_contra_r
+            +esultado.csv` aparece **textual** en la especificación conge
+            +lada (PDF), y cada número del resultado observado sale de lo
+            +s CSV; lugares, mínimos y conteos se recalculan aquí por sep
+            +arado | La predicción no se reescribió después de ver los re
+            +sultados y los números citados son correctos |"             
+       9883 +   ]                                                        
+       9884 +  },                                                        
+       9885 +  {                                                         
+       9886 +   "cell_type": "code",                                     
+       9887 +   "execution_count": null,                                 
+       9888 +   "id": "76573051",                                        
+       9889 +   "metadata": {},                                          
+       9890 +   "outputs": [],                                           
+       9891 +   "source": [                                              
+       9892 +    "# -----------------------------------------------------
+            +-----------------------\n",                                 
+       9893 +    "# 21.1 La sección 12 no entrena, no evalúa y no toca el
+            + conjunto de prueba\n",                                     
+       9894 +    "# -----------------------------------------------------
+            +-----------------------\n",                                 
+       9895 +    "import json\n",                                        
+       9896 +    "import math\n",                                        
+       9897 +    "import re\n",                                          
+       9898 +    "import subprocess\n",                                  
+       9899 +    "\n",                                                   
+       9900 +    "import pandas as pd\n",                                
+       9901 +    "\n",                                                   
+       9902 +    "celdas_proyecto = json.load(open(RUTA_NOTEBOOK_PROYECTO
+            +, encoding=\"utf-8\"))[\"cells\"]\n",                       
+       9903 +    "inicio_12 = next(indice for indice, celda in enumerate(
+            +celdas_proyecto)\n",                                        
+       9904 +    "                 if celda[\"cell_type\"] == \"markdown\
+            +" and \"\".join(celda[\"source\"]).startswith(\"## 12.\"))\n
+            +",                                                          
+     … +142 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La sección 21 está lista y se ejecutará cuando termine el notebook. Ahora paso
+  a los documentos en Word. Cargo la guía de docx:
+
+⏺ Skill(anthropic-skills:docx)
+  ⎿  Loaded skill
+
+⏺ Uso plantilla_docs.docx (docs/plantilla_docs.docx) como base. Reviso su
+  contenido y estructura:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ La plantilla está lista y tiene título, subtítulos y párrafos con márgenes y
+  pie propios. Generaré los tres documentos sobre esa base y antes revisaré la
+  bitácora buscando los errores del agente en las fases 1–3. · summary
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Tengo todo lo necesario para los insumos. Escribo el documento:
+
+⏺ Write(entregables/insumos_reporte_verificacion.md)
+  ⎿  Wrote 110 lines to entregables/insumos_reporte_verificacion.md
+      1 # Insumos para el reporte de verificación (entregable 3)
+      2
+      3 Material de apoyo para redactar los entregables 3, 4 y 5. **No es
+         un entregable**: reúne lo que ya está documentado en la bitácora
+         (`verificacion/verificacion.ipynb`), en el notebook del proyecto
+         y en la transcripción, con la ubicación de la evidencia. El text
+        o final lo escribe el autor.
+      4
+      5 Lo que pide el entregable 3 (`docs/ProyectoColaboracionIA.md`):
+      6 - (a) verificar que el protocolo pedido se cumplió (semillas, spl
+     … +105 lines (~11 KB) (ctrl+o to expand)
+
+⏺ Compruebo dos referencias de las que no estoy seguro: qué revisa la 5.4 y
+  dónde se verifica que el aumento no llegue a validación.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Update(entregables/insumos_reporte_verificacion.md)
+  ⎿  Added 1 line, removed 1 line
+      34  | `model.eval()` y `no_grad` en evaluación | Ganchos en todos l
+          os forwards de entrenamiento y evaluación | Entrenamiento: `tra
+          ining=True` con gradientes; evaluación: `training=False`, sin g
+          radientes | 6.4, 17.3 |
+      35  | Normalización solo con train | Calcular constantes en 60k, 54
+          k y 6k | Las de la Tarea 5 incluyen validación (60k); el proyec
+          to usa las de los 54k | 2, 5.2 |
+      36  | Dropout antes de la última capa y apagado en evaluación | Car
+          gar `DeepMLP` del notebook de clase; inspeccionar la red del pr
+          oyecto | `DeepMLP([512], 0.5)` **no agrega ningún dropout**; la
+           red del proyecto lo tiene después de la ReLU y antes de `Linea
+          r(512, 10)`, y en `eval()` es la identidad | 3, 6.1, 17.2 |
+      37 -| Aumento solo en train | Revisar los cargadores de validación 
+         -y train limpio | El aumento no llega a validación | 5.4, 15 |  
+      37 +| Aumento solo en train | Leer dos veces el mismo ejemplo con y
+         + sin aumento; revisar los cargadores de validación y train limp
+         +io | Con aumento, las lecturas difieren y la etiqueta no cambia
+         +; validación es fija y el aumento no llega a ella | 5.5, 15 |  
+      38  | ECE | Casos sintéticos, implementación independiente y la de
+          la Tarea 5 | Coincide (~1e-9) | 6.6, 9.5, 10 |
+      39  | Diagramas de confiabilidad | Bins que suman el total y reprod
+          ucen el ECE y su signo | OK en validación y en test | 19, 20.5
+          |
+      40  | Mover código a `src/` | Comparar antes/después bit a bit | Da
+          tos, historiales y pesos idénticos | 7 |
+
+⏺ Update(entregables/insumos_reporte_verificacion.md)
+  ⎿  Added 1 line, removed 1 line
+      21  | Reproducibilidad con semilla fija | Dos entrenamientos con se
+          milla 1234, en MPS y en CPU | Idénticos dentro de cada disposit
+          ivo; MPS ≠ CPU → todo corre en MPS | 1 |
+      22  | Reproducibilidad entre kernels | Repetir una corrida del proy
+          ecto en el kernel de la bitácora | Historial idéntico al guarda
+          do (fases 4, 5, 6 y 7) | 8.4, 13, 15, 17.5 |
+      23  | Split 54k/6k | Disjunto, cubre los 60k, idéntico al de la Tar
+          ea 5 | OK | 5.1, 9.4 |
+      24 -| Mismo split, pesos iniciales y orden de lotes entre configura
+         -ciones | Comparar índices, pesos iniciales y etiquetas de los l
+         -otes | Idénticos | 6.2, 9.4–9.5 |                              
+      24 +| Mismo split, pesos iniciales y orden de lotes entre configura
+         +ciones | Comparar índices, pesos iniciales y orden de los minib
+         +atches | Idénticos | 5.6, 6.2, 9.4–9.5 |                       
+      25  | Factor único en cada experimento | `diferencias_entre_configu
+          raciones` campo por campo | Solo cambia el factor declarado (gr
+          id: wd; MNIST→Fashion: dataset; N; aumento; dropout) | 8.2, 13,
+           15, 16, 17.1 |
+      26  | Subconjuntos de N | Tamaño, N/10 por clase, anidados, solo de
+           train, deterministas | OK | 5.3 |
+      27  | Test usado una sola vez | Revisión estática: solo la celda 11
+          .2 usa el test, después de todo el entrenamiento; la reejecució
+          n dio resultados idénticos | OK | 20.1, 20.5, 21.1 |
+
+⏺ Genero las tres plantillas de Word con los mismos estilos, encabezado y pie, y
+  con las guías de cada sección en cursiva gris. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ El validador necesita lxml, que no está en el Python del sistema. Lo corro en
+  un entorno temporal de uv para no tocar el .venv del proyecto:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Los tres pasan la validación. Los convierto a PDF para revisar cómo se ven:
+
+  Read 1 file, ran 3 shell commands · 1 failed (ctrl+o to expand)
+
+⏺ La vista previa se ve bien, con el encabezado del Tec, el pie de página y los
+  estilos intactos; ahora copio los archivos a entregables/. · summary
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-final-a
+      prendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpad
+      && cp 3_report…)
+  ⎿  3 files changed (binary, mode only or too large to show)
+     entregables/3_reporte_de_verificacion.docx
+     entregables/4_interpretacion_de_resultados.docx
+     entregables/5_reflexion.docx
+
+⏺ Los documentos están en entregables/. El notebook sigue corriendo; en cuanto
+  termine reviso la sección 12 y ejecuto las secciones 20 y 21 de la bitácora.
+
+⏺ Background command "Execute the full project notebook" completed (exit code 0)
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ El notebook corrió completo y sin errores en 12.7 min. El test volvió a dar
+  exactamente lo mismo. Ahora ejecuto las secciones 20 y 21 de la bitácora:
+
+⏺ Bash(cd /Users/main/Documents/ciencia_de_datos/final-aprendizaje-profundo-jamv
+      && .venv/bin/python verificacion/ejecutar_seccion.py "## 20." 2>&1 | tail
+      -2 && .venv/…)
+  ⎿  Updated verificacion/verificacion.ipynb +45 -3
+      9887     "execution_count": null,
+      9888     "id": "76573051",
+      9889     "metadata": {},
+      9890 -   "outputs": [],                                            
+      9890 +   "outputs": [                                              
+      9891 +    {                                                        
+      9892 +     "name": "stdout",                                       
+      9893 +     "output_type": "stream",                                
+      9894 +     "text": [                                               
+      9895 +      "21.1 celdas de código de la sección 12: 4\n",         
+      9896 +      "     celda 73 (12.1 Corridas clave: configuración comp
+           +leta, métricas de val): llamadas prohibidas = []\n",         
+      9897 +      "     celda 74 (12.2 Todas las corridas con N=2000: ins
+           +umos para la recomend): llamadas prohibidas = []\n",         
+      9898 +      "     celda 75 (12.3 Predicción de la especificación co
+           +ntra resultado observ): llamadas prohibidas = []\n",         
+      9899 +      "     celda 76 (12.4 Guardar las tablas de cierre (CSV)
+           +): llamadas prohibidas = []\n",                              
+      9900 +      "     las métricas de test vienen de resultados_test (1
+           +1.2): True\n",                                               
+      9901 +      "     la sección 12 se ejecutó sin errores: True\n"    
+      9902 +     ]                                                       
+      9903 +    }                                                        
+      9904 +   ],                                                        
+      9905     "source": [
+      9906      "# ------------------------------------------------------
+            ----------------------\n",
+      9907      "# 21.1 La sección 12 no entrena, no evalúa y no toca el
+            conjunto de prueba\n",
+     ...
+      9935     "execution_count": null,
+      9936     "id": "949c7c56",
+      9937     "metadata": {},
+      9924 -   "outputs": [],                                            
+      9938 +   "outputs": [                                              
+      9939 +    {                                                        
+      9940 +     "ename": "ValueError",                                  
+      9941 +     "evalue": "Can only compare identically-labeled Series o
+           +bjects",                                                     
+      9942 +     "output_type": "error",                                 
+      9943 +     "traceback": [                                          
+      9944 +      "\u001b[31m--------------------------------------------
+           +-------------------------------\u001b[39m",                  
+      9945 +      "\u001b[31mValueError\u001b[39m                        
+           +        Traceback (most recent call last)",                  
+      9946 +      "\u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[32
+           +mIn[7]\u001b[39m\u001b[32m, line 43\u001b[39m\n\u001b[32m    
+           + 39\u001b[39m           f\"actualizaciones = ⌈N/lote⌉·épocas:
+           + {actualizaciones} | lote 128 (54k) / 64 (N): {lotes} | \"\n\
+           +u001b[32m     40\u001b[39m           f\"con test: {con_test.i
+           +ndex.tolist()} | test = 11.2: {test}\")\n\u001b[32m     41\u0
+           +01b[39m \n\u001b[32m     42\u001b[39m \n\u001b[32m---> \u001b
+           +[39m\u001b[32m43\u001b[39m comprobar(corridas_clave, \u001b[3
+           +3m\"corridas clave\"\u001b[39m)\n\u001b[32m     44\u001b[39m 
+           +comprobar(tabla_n_2000, \u001b[33m\"N=2000       \"\u001b[39m
+           +)\n\u001b[32m     45\u001b[39m nombres_n_2000_en_10_3 = set(c
+           +onsolidada.index[consolidada[\u001b[33m\"N\"\u001b[39m] == \u
+           +001b[32m2000\u001b[39m])\n\u001b[32m     46\u001b[39m print(\
+           +"     12.2 contiene todas las corridas con N=2000 de la tabla
+           + 10.3 y ninguna más:\",\n",                                  
+      9947 +      "\u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[32
+           +mIn[7]\u001b[39m\u001b[32m, line 25\u001b[39m, in \u001b[36mc
+           +omprobar\u001b[39m\u001b[34m(tabla, etiqueta)\u001b[39m\n\u00
+           +1b[32m     21\u001b[39m \u001b[38;5;28;01mdef\u001b[39;00m co
+           +mprobar(tabla: pd.DataFrame, etiqueta: str) -> \u001b[38;5;28
+           +;01mNone\u001b[39;00m:\n\u001b[32m     22\u001b[39m     filas
+           + = tabla.set_index(\u001b[33m\"nombre\"\u001b[39m)\n\u001b[32
+           +m     23\u001b[39m     desde_10_3 = (filas[COLUMNAS_DE_10_3] 
+           +== consolidada.loc[filas.index, COLUMNAS_DE_10_3]).all().all(
+           +)\n\u001b[32m     24\u001b[39m     historial = ultima_epoca.l
+           +oc[filas.index]\n\u001b[32m---> \u001b[39m\u001b[32m25\u001b[
+           +39m     train_loss = (filas[\u001b[33m\"train_loss\"\u001b[39
+           +m] == historial[\u001b[33m\"perdida_entrenamiento_limpio\"\u0
+           +01b[39m].round(\u001b[32m4\u001b[39m)).all()\n\u001b[32m     
+           +26\u001b[39m     val_loss = (filas[\u001b[33m\"val_loss\"\u00
+           +1b[39m] == historial[\u001b[33m\"perdida_validacion\"\u001b[3
+           +9m].round(\u001b[32m4\u001b[39m)).all()\n\u001b[32m     27\u0
+           +01b[39m     val_acc = (filas[\u001b[33m\"val_acc\"\u001b[39m]
+           + == historial[\u001b[33m\"accuracy_validacion\"\u001b[39m].ro
+           +und(\u001b[32m4\u001b[39m)).all()\n\u001b[32m     28\u001b[39
+           +m     brecha_perdida = (filas[\"brecha_perdida\"] == (histori
+           +al[\"perdida_validacion\"]\n",                               
+      9948 +      "\u001b[36mFile \u001b[39m\u001b[32m~/Documents/ciencia
+           +_de_datos/final-aprendizaje-profundo-jamv/.venv/lib/python3.1
+           +3/site-packages/pandas/core/ops/common.py:85\u001b[39m, in \u
+           +001b[36m_unpack_zerodim_and_defer.<locals>.new_method\u001b[3
+           +9m\u001b[34m(self, other)\u001b[39m\n\u001b[32m     82\u001b[
+           +39m     other = sanitize_array(other, \u001b[38;5;28;01mNone\
+           +u001b[39;00m)\n\u001b[32m     83\u001b[39m     other = ensure
+           +_wrapped_if_datetimelike(other)\n\u001b[32m---> \u001b[39m\u0
+           +01b[32m85\u001b[39m \u001b[38;5;28;01mreturn\u001b[39;00m \u0
+           +01b[30;43mmethod\u001b[39;49m\u001b[30;43m(\u001b[39;49m\u001
+           +b[30;43mself\u001b[39;49m\u001b[30;43m,\u001b[39;49m\u001b[30
+           +;43m \u001b[39;49m\u001b[30;43mother\u001b[39;49m\u001b[30;43
+           +m)\u001b[39;49m\n",                                          
+      9949 +      "\u001b[36mFile \u001b[39m\u001b[32m~/Documents/ciencia
+           +_de_datos/final-aprendizaje-profundo-jamv/.venv/lib/python3.1
+           +3/site-packages/pandas/core/arraylike.py:42\u001b[39m, in \u0
+           +01b[36mOpsMixin.__eq__\u001b[39m\u001b[34m(self, other)\u001b
+           +[39m\n\u001b[32m     40\u001b[39m \u001b[38;5;129m@unpack_zer
+           +odim_and_defer\u001b[39m(\u001b[33m\"\u001b[39m\u001b[33m__eq
+           +__\u001b[39m\u001b[33m\"\u001b[39m)\n\u001b[32m     41\u001b[
+           +39m \u001b[38;5;28;01mdef\u001b[39;00m\u001b[38;5;250m \u001b
+           +[39m\u001b[34m__eq__\u001b[39m(\u001b[38;5;28mself\u001b[39m,
+           + other):\n\u001b[32m---> \u001b[39m\u001b[32m42\u001b[39m    
+           + \u001b[38;5;28;01mreturn\u001b[39;00m \u001b[30;43mself\u001
+           +b[39;49m\u001b[30;43m.\u001b[39;49m\u001b[30;43m_cmp_method\u
+           +001b[39;49m\u001b[30;43m(\u001b[39;49m\u001b[30;43mother\u001
+           +b[39;49m\u001b[30;43m,\u001b[39;49m\u001b[30;43m \u001b[39;49
+           +m\u001b[30;43moperator\u001b[39;49m\u001b[30;43m.\u001b[39;49
+           +m\u001b[30;43meq\u001b[39;49m\u001b[30;43m)\u001b[39;49m\n", 
+      9950 +      "\u001b[36mFile \u001b[39m\u001b[32m~/Documents/ciencia
+           +_de_datos/final-aprendizaje-profundo-jamv/.venv/lib/python3.1
+           +3/site-packages/pandas/core/series.py:6730\u001b[39m, in \u00
+           +1b[36mSeries._cmp_method\u001b[39m\u001b[34m(self, other, op)
+           +\u001b[39m\n\u001b[32m   6727\u001b[39m res_name = ops.get_op
+           +_result_name(\u001b[38;5;28mself\u001b[39m, other)\n\u001b[32
+           +m   6729\u001b[39m \u001b[38;5;28;01mif\u001b[39;00m \u001b[3
+           +8;5;28misinstance\u001b[39m(other, Series) \u001b[38;5;129;01
+           +mand\u001b[39;00m \u001b[38;5;129;01mnot\u001b[39;00m \u001b[
+           +38;5;28mself\u001b[39m._indexed_same(other):\n\u001b[32m-> \u
+           +001b[39m\u001b[32m6730\u001b[39m     \u001b[38;5;28;01mraise\
+           +u001b[39;00m \u001b[38;5;167;01mValueError\u001b[39;00m(\u001
+           +b[33m\"\u001b[39m\u001b[33mCan only compare identically-label
+           +ed Series objects\u001b[39m\u001b[33m\"\u001b[39m)\n\u001b[32
+           +m   6732\u001b[39m lvalues = \u001b[38;5;28mself\u001b[39m._v
+           +alues\n\u001b[32m   6733\u001b[39m rvalues = extract_array(ot
+           +her, extract_numpy=\u001b[38;5;28;01mTrue\u001b[39;00m, extra
+           +ct_range=\u001b[38;5;28;01mTrue\u001b[39;00m)\n",            
+      9951 +      "\u001b[31mValueError\u001b[39m: Can only compare ident
+           +ically-labeled Series objects"                               
+     … +26 lines (ctrl+o to expand)
+  ⎿  … +2 files changed
+     Entrega 1 - Tema y especificación_VF.pdf
+     entregables/Entrega 1 - Tema y especificación_VF.pdf
+  ⎿  (timeout 10m)
+
+⏺ La sección 20 pasa limpia y la 21.1 también; las celdas 21.2 y 21.3 fallaron
+  por errores míos en el código de la bitácora, y ahora busco la causa de la
+  21.2. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La causa: al concatenar los historiales, el índice se repite y idxmax toma
+  filas equivocadas. Lo corrijo con ignore_index=True y arreglo la ruta en la
+  celda correcta:
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +16 -22
+      9937     "metadata": {},
+      9938     "outputs": [
+      9939      {
+      9940 -     "ename": "ValueError",                                  
+      9941 -     "evalue": "Can only compare identically-labeled Series o
+           -bjects",                                                     
+      9942 -     "output_type": "error",                                 
+      9943 -     "traceback": [                                          
+      9944 -      "\u001b[31m--------------------------------------------
+           --------------------------------\u001b[39m",                  
+      9945 -      "\u001b[31mValueError\u001b[39m                        
+           -        Traceback (most recent call last)",                  
+      9946 -      "\u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[32
+           -mIn[7]\u001b[39m\u001b[32m, line 43\u001b[39m\n\u001b[32m    
+           - 39\u001b[39m           f\"actualizaciones = ⌈N/lote⌉·épocas:
+           - {actualizaciones} | lote 128 (54k) / 64 (N): {lotes} | \"\n\
+           -u001b[32m     40\u001b[39m           f\"con test: {con_test.i
+           -ndex.tolist()} | test = 11.2: {test}\")\n\u001b[32m     41\u0
+           -01b[39m \n\u001b[32m     42\u001b[39m \n\u001b[32m---> \u001b
+           -[39m\u001b[32m43\u001b[39m comprobar(corridas_clave, \u001b[3
+           -3m\"corridas clave\"\u001b[39m)\n\u001b[32m     44\u001b[39m 
+           -comprobar(tabla_n_2000, \u001b[33m\"N=2000       \"\u001b[39m
+           -)\n\u001b[32m     45\u001b[39m nombres_n_2000_en_10_3 = set(c
+           -onsolidada.index[consolidada[\u001b[33m\"N\"\u001b[39m] == \u
+           -001b[32m2000\u001b[39m])\n\u001b[32m     46\u001b[39m print(\
+           -"     12.2 contiene todas las corridas con N=2000 de la tabla
+           - 10.3 y ninguna más:\",\n",                                  
+      9947 -      "\u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[32
+           -mIn[7]\u001b[39m\u001b[32m, line 25\u001b[39m, in \u001b[36mc
+           -omprobar\u001b[39m\u001b[34m(tabla, etiqueta)\u001b[39m\n\u00
+           -1b[32m     21\u001b[39m \u001b[38;5;28;01mdef\u001b[39;00m co
+           -mprobar(tabla: pd.DataFrame, etiqueta: str) -> \u001b[38;5;28
+           -;01mNone\u001b[39;00m:\n\u001b[32m     22\u001b[39m     filas
+           - = tabla.set_index(\u001b[33m\"nombre\"\u001b[39m)\n\u001b[32
+           -m     23\u001b[39m     desde_10_3 = (filas[COLUMNAS_DE_10_3] 
+           -== consolidada.loc[filas.index, COLUMNAS_DE_10_3]).all().all(
+           -)\n\u001b[32m     24\u001b[39m     historial = ultima_epoca.l
+           -oc[filas.index]\n\u001b[32m---> \u001b[39m\u001b[32m25\u001b[
+           -39m     train_loss = (filas[\u001b[33m\"train_loss\"\u001b[39
+           -m] == historial[\u001b[33m\"perdida_entrenamiento_limpio\"\u0
+           -01b[39m].round(\u001b[32m4\u001b[39m)).all()\n\u001b[32m     
+           -26\u001b[39m     val_loss = (filas[\u001b[33m\"val_loss\"\u00
+           -1b[39m] == historial[\u001b[33m\"perdida_validacion\"\u001b[3
+           -9m].round(\u001b[32m4\u001b[39m)).all()\n\u001b[32m     27\u0
+           -01b[39m     val_acc = (filas[\u001b[33m\"val_acc\"\u001b[39m]
+           - == historial[\u001b[33m\"accuracy_validacion\"\u001b[39m].ro
+           -und(\u001b[32m4\u001b[39m)).all()\n\u001b[32m     28\u001b[39
+           -m     brecha_perdida = (filas[\"brecha_perdida\"] == (histori
+           -al[\"perdida_validacion\"]\n",                               
+      9948 -      "\u001b[36mFile \u001b[39m\u001b[32m~/Documents/ciencia
+           -_de_datos/final-aprendizaje-profundo-jamv/.venv/lib/python3.1
+           -3/site-packages/pandas/core/ops/common.py:85\u001b[39m, in \u
+           -001b[36m_unpack_zerodim_and_defer.<locals>.new_method\u001b[3
+           -9m\u001b[34m(self, other)\u001b[39m\n\u001b[32m     82\u001b[
+           -39m     other = sanitize_array(other, \u001b[38;5;28;01mNone\
+           -u001b[39;00m)\n\u001b[32m     83\u001b[39m     other = ensure
+           -_wrapped_if_datetimelike(other)\n\u001b[32m---> \u001b[39m\u0
+           -01b[32m85\u001b[39m \u001b[38;5;28;01mreturn\u001b[39;00m \u0
+           -01b[30;43mmethod\u001b[39;49m\u001b[30;43m(\u001b[39;49m\u001
+           -b[30;43mself\u001b[39;49m\u001b[30;43m,\u001b[39;49m\u001b[30
+           -;43m \u001b[39;49m\u001b[30;43mother\u001b[39;49m\u001b[30;43
+           -m)\u001b[39;49m\n",                                          
+      9949 -      "\u001b[36mFile \u001b[39m\u001b[32m~/Documents/ciencia
+           -_de_datos/final-aprendizaje-profundo-jamv/.venv/lib/python3.1
+           -3/site-packages/pandas/core/arraylike.py:42\u001b[39m, in \u0
+           -01b[36mOpsMixin.__eq__\u001b[39m\u001b[34m(self, other)\u001b
+           -[39m\n\u001b[32m     40\u001b[39m \u001b[38;5;129m@unpack_zer
+           -odim_and_defer\u001b[39m(\u001b[33m\"\u001b[39m\u001b[33m__eq
+           -__\u001b[39m\u001b[33m\"\u001b[39m)\n\u001b[32m     41\u001b[
+           -39m \u001b[38;5;28;01mdef\u001b[39;00m\u001b[38;5;250m \u001b
+           -[39m\u001b[34m__eq__\u001b[39m(\u001b[38;5;28mself\u001b[39m,
+           - other):\n\u001b[32m---> \u001b[39m\u001b[32m42\u001b[39m    
+           - \u001b[38;5;28;01mreturn\u001b[39;00m \u001b[30;43mself\u001
+           -b[39;49m\u001b[30;43m.\u001b[39;49m\u001b[30;43m_cmp_method\u
+           -001b[39;49m\u001b[30;43m(\u001b[39;49m\u001b[30;43mother\u001
+           -b[39;49m\u001b[30;43m,\u001b[39;49m\u001b[30;43m \u001b[39;49
+           -m\u001b[30;43moperator\u001b[39;49m\u001b[30;43m.\u001b[39;49
+           -m\u001b[30;43meq\u001b[39;49m\u001b[30;43m)\u001b[39;49m\n", 
+      9950 -      "\u001b[36mFile \u001b[39m\u001b[32m~/Documents/ciencia
+           -_de_datos/final-aprendizaje-profundo-jamv/.venv/lib/python3.1
+           -3/site-packages/pandas/core/series.py:6730\u001b[39m, in \u00
+           -1b[36mSeries._cmp_method\u001b[39m\u001b[34m(self, other, op)
+           -\u001b[39m\n\u001b[32m   6727\u001b[39m res_name = ops.get_op
+           -_result_name(\u001b[38;5;28mself\u001b[39m, other)\n\u001b[32
+           -m   6729\u001b[39m \u001b[38;5;28;01mif\u001b[39;00m \u001b[3
+           -8;5;28misinstance\u001b[39m(other, Series) \u001b[38;5;129;01
+           -mand\u001b[39;00m \u001b[38;5;129;01mnot\u001b[39;00m \u001b[
+           -38;5;28mself\u001b[39m._indexed_same(other):\n\u001b[32m-> \u
+           -001b[39m\u001b[32m6730\u001b[39m     \u001b[38;5;28;01mraise\
+           -u001b[39;00m \u001b[38;5;167;01mValueError\u001b[39;00m(\u001
+           -b[33m\"\u001b[39m\u001b[33mCan only compare identically-label
+           -ed Series objects\u001b[39m\u001b[33m\"\u001b[39m)\n\u001b[32
+           -m   6732\u001b[39m lvalues = \u001b[38;5;28mself\u001b[39m._v
+           -alues\n\u001b[32m   6733\u001b[39m rvalues = extract_array(ot
+           -her, extract_numpy=\u001b[38;5;28;01mTrue\u001b[39;00m, extra
+           -ct_range=\u001b[38;5;28;01mTrue\u001b[39;00m)\n",            
+      9951 -      "\u001b[31mValueError\u001b[39m: Can only compare ident
+           -ically-labeled Series objects"                               
+      9940 +     "name": "stdout",                                       
+      9941 +     "output_type": "stream",                                
+      9942 +     "text": [                                               
+      9943 +      "21.2 corridas clave: 7 filas | = tabla 10.3: True | tr
+           +ain_loss, val_loss, val_acc y brecha_perdida = historial: Tru
+           +e | épocas = historial: True | actualizaciones = ⌈N/lote⌉·épo
+           +cas: True | lote 128 (54k) / 64 (N): True | con test: ['SGD+m
+           +omentum wd=0.001', 'N=2000 sin aumento + dropout 0.5'] | test
+           + = 11.2: True\n",                                            
+      9944 +      "21.2 N=2000       : 7 filas | = tabla 10.3: True | tra
+           +in_loss, val_loss, val_acc y brecha_perdida = historial: True
+           + | épocas = historial: True | actualizaciones = ⌈N/lote⌉·époc
+           +as: True | lote 128 (54k) / 64 (N): True | con test: ['N=2000
+           + sin aumento + dropout 0.5'] | test = 11.2: True\n",         
+      9945 +      "     12.2 contiene todas las corridas con N=2000 de la
+           + tabla 10.3 y ninguna más: True (7)\n",                      
+      9946 +      "     actualizaciones por régimen: {(2000, 64, 40): 128
+           +0, (54000, 128, 30): 12660, (2000, 64, 80): 2560}\n"         
+      9947       ]
+      9948      }
+      9949     ],
+     ...
+      9959      "consolidada = leer(\"fase8_calibracion_consolidada.csv\"
+            ).set_index(\"nombre\")\n",
+      9960      "resumen_test = leer(\"fase9_test_resumen.csv\").set_inde
+            x(\"nombre\")\n",
+      9961      "historiales = pd.concat([leer(f\"{archivo}_historial.csv
+            \") for archivo in\n",
+      9967 -    "                         [\"fase5_grid_fashion\", \"fase
+           -6_pocos_datos\", \"fase6_extension_diagnostica\", \"fase7_dro
+           -pout\"]])\n",                                                
+      9962 +    "                         [\"fase5_grid_fashion\", \"fase
+           +6_pocos_datos\", \"fase6_extension_diagnostica\", \"fase7_dro
+           +pout\"]],\n",                                                
+      9963 +    "                        ignore_index=True)\n",          
+      9964      "ultima_epoca = historiales.loc[historiales.groupby(\"nom
+            bre\")[\"epoca\"].idxmax()].set_index(\"nombre\")\n",
+      9965      "\n",
+      9966      "COLUMNAS_DE_10_3 = [\"N\", \"aumento\", \"dropout\", \"é
+            pocas\", \"train_acc\", \"val_acc\", \"val_acc_promedio_ultim
+            as_5\", \"brecha\",\n",
+     ...
+      10007     "metadata": {},
+      10008     "outputs": [
+      10009      {
+      10014 -     "ename": "NameError",                                  
+      10015 -     "evalue": "name 'RAIZ_REPOSITORIO' is not defined",    
+      10016 -     "output_type": "error",                                
+     … +22 lines (ctrl+o to expand)
+  ⎿  … +2 files changed
+     entregables/1.1_verificacion_corregida.pdf
+     entregables/Entrega 1 - Tema y especificación_VF.pdf
+  ⎿  (timeout 10m)
+
+⏺ La 21.2 pasa completa. En la 21.3 reviso dos señales: una predicción no
+  aparece textual en el PDF, y seis números no están en los CSV permitidos, así
+  que busco qué cita no coincide. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ La cita sí es textual, pero el pie de página del PDF se coló en el texto
+  extraído; ajusto la revisión para quitarlo y agrego el historial por época
+  como fuente de train_loss, val_loss y brecha_perdida. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +10 -2
+      10010       "name": "stdout",
+      10011       "output_type": "stream",
+      10012       "text": [
+      10013 -      "21.3 predicciones: 13 | citadas textualmente del PDF 
+            -congelado: 12 de 13\n",                                     
+      10014 -      "     números citados en los resultados: 78 | sin fuen
+            -te: {'(b) pocos datos | train_loss (train limpio) y val_loss
+            -, sin aumento': ['0.0423', '0.0738'], '(b) aumento | brecha_
+            -perdida = val_loss − train_loss, sin → con aumento': ['0.698
+            -9', '0.2534', '0.3817', '0.0701']}\n",                      
+      10013 +      "21.3 predicciones: 13 | citadas textualmente del PDF 
+            +congelado: 13 de 13\n",                                     
+      10014 +      "     números citados en los resultados: 78 | sin fuen
+            +te: {}\n",                                                  
+      10015        "     afirmaciones de orden recalculadas: {'3 mayores
+             val_acc': True, 'lugar val_acc Adam wd=0.001': True, 'lugar
+             val_acc SGD+momentum wd=0.001': True, 'menor ECE Fashion': T
+             rue, 'lugar ECE Adam wd=0.001 Fashion': True, 'menor ECE MNI
+             ST': True, 'lugar ECE Adam wd=0.001 MNIST': True, 'conteo de
+              sobreconfiadas': True}\n"
+      10016       ]
+      10017      }
+     ...
+      10023      "RUTA_ESPECIFICACION = os.path.join(\"..\", \"docs\", \"
+             Entrega 1 - Tema y especificación_VF.pdf\")\n",
+      10024      "texto_especificacion = \" \".join(subprocess.run([\"pdf
+             totext\", RUTA_ESPECIFICACION, \"-\"], capture_output=True,\
+             n",
+      10025      "                                               text=Tru
+             e, check=True).stdout.split())\n",
+      10026 +    "# El pie de página (\"Tecnológico de Monterrey - EDGYTP
+            + <página>\") interrumpe las frases que cruzan de página.\n",
+      10027 +    "texto_especificacion = re.sub(r\" ?Tecnológico de Monte
+            +rrey - EDGYTP \\d+ ?\", \" \", texto_especificacion)\n",    
+      10028      "prediccion = leer(\"fase10_prediccion_contra_resultado.
+             csv\")\n",
+      10029      "columna_cita = \"predicción (especificación, textual)\"
+             \n",
+      10030      "citas_textuales = [\" \".join(cita.split()) in texto_es
+             pecificacion for cita in prediccion[columna_cita]]\n",
+     ...
+      10038      "for columna in fuentes.select_dtypes(\"number\").column
+             s:\n",
+      10039      "    for valor in fuentes[columna].dropna():\n",
+      10040      "        permitidos |= {f\"{valor:.4f}\", f\"{valor:+.4f
+             }\", f\"{valor:.2f}\", f\"{valor * 100:.2f}\"}\n",
+      10041 +    "# Corridas que no están en las tablas de la sección 12 
+            +(N=500 y N=10000): train_loss, val_loss y su brecha salen\n"
+            +,                                                           
+      10042 +    "# del historial por época (fuente independiente), con e
+            +l mismo redondeo.\n",                                       
+      10043 +    "for _, fila in ultima_epoca.iterrows():\n",            
+      10044 +    "    perdida_entrenamiento, perdida_validacion = fila[\"
+            +perdida_entrenamiento_limpio\"], fila[\"perdida_validacion\"
+            +]\n",                                                       
+      10045 +    "    permitidos |= {f\"{round(perdida_entrenamiento, 4):
+            +.4f}\", f\"{round(perdida_validacion, 4):.4f}\",\n",        
+      10046 +    "                   f\"{round(perdida_validacion - perdi
+            +da_entrenamiento, 4):.4f}\"}\n",                            
+      10047      "for tabla in [grid_fashion, grid_mnist]:\n",
+      10048      "    for optimizador in [\"SGD\", \"SGD+momentum\", \"Ad
+             am\"]:\n",
+      10049      "        normas = tabla.loc[[f\"{optimizador} wd={weight
+             _decay:g}\" for weight_decay in [0.0, 1e-4, 1e-3]], \"norma_
+             parametros\"]\n",
+  ⎿  (timeout 10m)
+
+⏺ Toda la sección 21 ya está verificada: citas, cifras y afirmaciones de orden
+  coinciden con las fuentes. Ahora leo los valores de las tablas para redactar
+  las observaciones de la sección 12. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Escribo las observaciones de la sección 12 (solo hechos, con los números de
+  arriba):
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated notebooks/proyecto_final.ipynb +37
+      8312      "print(\"Guardados en resultados/: fase10_corridas_clave.
+            csv, fase10_n_2000.csv, fase10_prediccion_contra_resultado.cs
+            v\")\n"
+      8313     ]
+      8314    },
+      8315 +  {                                                          
+      8316 +   "cell_type": "markdown",                                  
+      8317 +   "id": "0a1c3d82",                                         
+      8318 +   "metadata": {},                                           
+      8319 +   "source": [                                               
+      8320 +    "### Observaciones (hechos, sin interpretación)\n",      
+      8321 +    "\n",                                                    
+      8322 +    "**Corridas clave (12.1)**\n",                           
+      8323 +    "- La ganadora del grid y la receta final de N=2000 son l
+           +as únicas evaluadas en test (0.8910 y 0.8310); las demás qued
+           +an en blanco.\n",                                            
+      8324 +    "- **Actualizaciones del optimizador:** las corridas con 
+           +los 54k hacen 12,660 (30 épocas, lote 128) y las de N=2000 ha
+           +cen 1,280 (40 épocas, lote 64), 9.9 veces menos.\n",         
+      8325 +    "- **Entre las corridas clave**, Adam wd=0 + dropout tien
+           +e la mayor val_acc (0.9017), la menor brecha (3.71 pp) y un E
+           +CE de 0.0205. Su referencia sin dropout (Adam wd=0) tiene 0.8
+           +887, 7.93 pp y 0.0626.\n",                                   
+      8326 +    "- **Ganadora del grid contra receta final de N=2000:** v
+           +al_acc 0.8967 contra 0.8457 (5.10 pp), val_loss 0.2939 contra
+           + 0.5067 y ECE 0.0180 contra 0.0620. Las normas son parecidas 
+           +(13.32 y 14.51).\n",                                         
+      8327 +    "\n",                                                    
+      8328 +    "**Corridas con N=2000 (12.2, siete corridas)**\n",      
+      8329 +    "- **val_acc** va de 0.8132 (con aumento, 40 épocas) a 0.
+           +8457 (sin aumento + dropout). Detrás de la mayor:\n",        
+      8330 +    "  - sin aumento, 40 épocas: 0.8377 (−0.80 pp);\n",      
+      8331 +    "  - con aumento, 80 épocas: 0.8373 (−0.84 pp);\n",      
+      8332 +    "  - sin aumento, 80 épocas: 0.8365 (−0.92 pp).\n",      
+      8333 +    "- **Las cuatro corridas con aumento:**\n",              
+      8334 +    "  - brecha de 5.58 a 6.82 pp y ECE de 0.0162 a 0.0268;\n
+           +",                                                           
+      8335 +    "  - las tres menores val_loss de las siete: 0.4827 (sin 
+           +rotación), 0.4860 (±5°) y 0.4884 (80 épocas).\n",            
+      8336 +    "- **Las tres corridas sin aumento:** brecha de 13.58 a 1
+           +6.35 pp y ECE de 0.0620 a 0.0934.\n",                        
+      8337 +    "- Las siete son sobreconfiadas (confianza − accuracy ent
+           +re +0.0111 y +0.0934). Sus normas van de 13.56 a 14.51.\n",  
+      8338 +    "- **Referencia con Adam wd=1e-4 como base** (fuera del p
+           +rotocolo):\n",                                               
+      8339 +    "  - sin aumento: 0.8372;\n",                            
+      8340 +    "  - con aumento: 0.8185;\n",                            
+      8341 +    "  - sin aumento + dropout: 0.8493, con ECE de 0.0726.\n"
+           +,                                                            
+      8342 +    "\n",                                                    
+      8343 +    "**Predicción contra resultado (12.3)**\n",              
+      8344 +    "- La tabla tiene 13 predicciones: 3 del inciso (a), 6 de
+           +l (b), 2 del (c) y 2 del (d).\n",                            
+      8345 +    "- La bitácora (sección 21) comprueba tres cosas:\n",    
+      8346 +    "  - cada cita aparece textual en la especificación conge
+           +lada;\n",                                                    
+      8347 +    "  - los 78 números citados salen de los CSV o de los his
+           +toriales;\n",                                                
+      8348 +    "  - los lugares, mínimos y conteos coinciden con un recá
+           +lculo independiente.\n",                                     
+      8349 +    "- La columna de veredicto queda para el autor."         
+      8350 +   ]                                                         
+      8351 +  },                                                         
+     … +3 lines (ctrl+o to expand)
+
+⏺ Las cifras de las observaciones coinciden con los CSV (9.89, redondeado a
+  9.9), y ahora registro el resultado en la bitácora y en el índice. · summary
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +26 -1
+      39      "| 18 | 2026-12-04 | Exploración: fases 6 y 7 con la ganado
+          ra por el criterio original (Adam wd=1e-4) | Se mantiene la reg
+          la corregida; conclusiones de las fases 6–7 iguales con ambas b
+          ases |\n",
+      40      "| 19 | 2026-12-04 | Fase 8: calibración; selección de diag
+          ramas, coherencia bins–ECE y tabla consolidada | OK: diagramas
+          sobre validación, coherentes con el ECE; tabla sin errores de c
+          opia |\n",
+      41      "| 20 | 2026-12-04 | Fase 9: evaluación única en test; aisl
+          amiento del test, modelos declarados, matrices de confusión | O
+          K: test solo en 11.2, después de entrenar; modelos declarados;
+          matrices coherentes |\n",
+      42 +    "| 21 | 2026-12-04 | Fase 10: tablas de cierre (sección 12)
+         +; sin test ni entrenamiento, valores contra fuentes, citas text
+         +uales de la especificación | OK: 14 filas sin errores de copia;
+         + 13 de 13 citas textuales; 78 números con fuente |\n",         
+      43      "\n",
+      44      "---"
+      45     ]
+     ...
+      9864      "- **20.2:** los modelos evaluados son exactamente los de
+            clarados (SGD+momentum wd=1e-3 y N=2000 sin aumento + dropout
+             0.5). Sus pesos restaurados reproducen la val_acc (0.8967 y
+            0.8457) y el ECE registrados.\n",
+      9865      "- **20.3:** el test son los 10,000 ejemplos del split de
+             prueba de Fashion-MNIST (`train=False`), 1,000 por clase.\n"
+            ,
+      9866      "- **20.4:** cada matriz de confusión suma 10,000, cada f
+            ila suma 1,000, y la diagonal entre 10,000 da exactamente la
+            test_acc reportada (0.8910 y 0.8310).\n",
+      9866 -    "- **20.5:** los bins de los diagramas de test suman 10,0
+           -00 en los dos modelos y reproducen el ECE y el signo de test.
+           - Volver a ejecutar el notebook para agregar los diagramas dio
+           - resultados de test (tabla y matrices de confusión) **idéntic
+           -os** a los de la primera ejecución.\n"                       
+      9867 +    "- **20.5:** los bins de los diagramas de test suman 10,0
+           +00 en los dos modelos y reproducen el ECE y el signo de test.
+           + Volver a ejecutar el notebook para agregar los diagramas dio
+           + resultados de test (tabla y matrices de confusión) **idéntic
+           +os** a los de la primera ejecución. Lo mismo en la tercera ej
+           +ecución, la que agregó la sección 12 (cierre): la sección 20 
+           +se volvió a correr y todo sigue en True.\n"                  
+      9868     ]
+      9869    },
+      9870    {
+     ...
+      10086      "}\n",
+      10087      "print(\"     afirmaciones de orden recalculadas:\", afi
+             rmaciones)\n"
+      10088     ]
+      10089 +  },                                                        
+      10090 +  {                                                         
+      10091 +   "cell_type": "markdown",                                 
+      10092 +   "id": "3b468d9f",                                        
+      10093 +   "metadata": {},                                          
+      10094 +   "source": [                                              
+      10095 +    "**Resultado observado.**\n",                           
+      10096 +    "- **21.1:** las 4 celdas de código de la sección 12 no 
+            +entrenan, no evalúan y no mencionan el conjunto de prueba. L
+            +as métricas de test se copian de `resultados_test` (11.2), y
+            + la sección se ejecutó sin errores.\n",                     
+      10097 +    "- **21.2:** las 7 corridas clave y las 7 de N=2000 coin
+            +ciden con todas sus fuentes:\n",                            
+      10098 +    "  - con la tabla 10.3, en todas las columnas compartida
+            +s;\n",                                                      
+      10099 +    "  - con los historiales por época, en train_loss, val_l
+            +oss, val_acc, brecha_perdida y épocas;\n",                  
+      10100 +    "  - con el resumen de test (solo hay test en la ganador
+            +a del grid y en la receta final);\n",                       
+      10101 +    "  - las actualizaciones recalculadas son 12,660 (54k), 
+            +1,280 (N=2000, 40 épocas) y 2,560 (80 épocas).\n",          
+      10102 +    "  - La 12.2 contiene exactamente las 7 corridas con N=2
+            +000 de la tabla 10.3.\n",                                   
+      10103 +    "- **21.3:**\n",                                        
+      10104 +    "  - Las 13 predicciones aparecen **textuales** en el PD
+            +F de la especificación congelada.\n",                       
+      10105 +    "  - Los 78 números del resultado observado salen de los
+            + CSV o de los historiales.\n",                              
+      10106 +    "  - Las 8 afirmaciones de orden coinciden con el recálc
+            +ulo (las 3 mayores val_acc, lugares, menor ECE en Fashion-MN
+            +IST y en MNIST, y el conteo de sobreconfiadas).\n",         
+      10107 +    "\n",                                                   
+      10108 +    "**Errores del agente en esta sección (corregidos antes 
+            +de dar el resultado):**\n",                                 
+      10109 +    "- La primera versión de 21.2 concatenó los historiales 
+            +sin reiniciar el índice, así que la búsqueda de la última ép
+            +oca falló con un error.\n",                                 
+      10110 +    "- En 21.3, una ruta corregida se aplicó a la celda equi
+            +vocada.\n",                                                 
+     … +5 lines (ctrl+o to expand)
+
+⏺ Agrego también estos tres errores a los insumos, porque son errores reales del
+  agente detectados por la propia verificación:
+
+⏺ Update(entregables/insumos_reporte_verificacion.md)
+  ⎿  Added 1 line
+      60  | E7 | 6 | En las gráficas, la leyenda tapaba una curva y el ej
+          e logarítmico de pérdida casi no tenía etiquetas | El agente, a
+          l revisar las figuras | Corregido en `src/graficas.py` | Transc
+          ripción, quinto corte: "Hay dos problemas de legibilidad" |
+      61  | E8 | 8 | En las observaciones de calibración: conteos equivoc
+          ados (10 y 6 en lugar de 8 y 4) y la fracción de MNIST en el úl
+          timo bin dada como "92–98%" (real 84.5–98.2%; 91.0–98.2% con SG
+          D+momentum y Adam y 84.5–86.0% con SGD) | El agente, al revisar
+           la interpretación del autor | Corregido en las observaciones y
+           avisado al autor | Transcripción: "Corregí mi error: en la bit
+          ácora (sección 10.4)"; bitácora 19 |
+      62  | E9 | 6–9 | Fallas de código menores: faltaba `import numpy as
+           np` en el notebook y `import json` en el ejecutor por seccione
+          s; uso de `eval` para leer salidas guardadas | El agente | Impo
+          rts agregados; `eval` → `ast.literal_eval` | `verificacion/ejec
+          utar_seccion.py`; bitácora 14 y 19 |
+      63 +| E10 | 10 | En la verificación de las tablas de cierre: (1) co
+         +ncatenó historiales sin reiniciar el índice y la búsqueda de la
+         + última época falló; (2) aplicó una corrección de ruta a la cel
+         +da equivocada; (3) la comparación de citas marcó como no textua
+         +l una frase que cruza de página (el pie del PDF queda en medio)
+         +. Las tablas del proyecto estaban bien; fallaba la verificación
+         + | El agente, al ejecutar la bitácora | Índice reiniciado, ruta
+         + en la celda correcta, pie de página quitado antes de comparar 
+         +| Bitácora 21, "Errores del agente en esta sección" |          
+      64 
+      65  **Patrón común (para la reflexión):** E1, E5, E6 y E8 son cifra
+          s escritas de memoria o con valores redondeados. El código casi
+           nunca estaba mal; lo que fallaba era el texto que lo resumía.
+          Por eso las reglas: observaciones solo después de ejecutar, y c
+          omparaciones sin redondear.
+      66 
+
+⏺ Update(entregables/insumos_reporte_verificacion.md)
+  ⎿  Added 1 line, removed 1 line
+      42 
+      43  ### (c) Contraste de resultados contra la predicción teórica
+      44 
+      45 -- La tabla `resultados/fase10_prediccion_contra_resultado.csv` 
+         -(notebook, 12.3) pone cada predicción de la especificación, **c
+         -itada textual**, junto a los números observados. La bitácora (2
+         -1.3) comprueba que las 13 citas aparecen literalmente en el PDF
+         - congelado y que cada número sale de los CSV.                  
+      45 +- La tabla `resultados/fase10_prediccion_contra_resultado.csv` 
+         +(notebook, 12.3) pone cada predicción de la especificación, **c
+         +itada textual**, junto a los números observados. La bitácora (2
+         +1.3) comprueba que las 13 citas aparecen literalmente en el PDF
+         + congelado y que los 78 números citados salen de los CSV o de l
+         +os historiales.                                                
+      46  - El veredicto (se cumplió / no se cumplió / en parte) lo escri
+          be el autor.
+      47 
+      48  ---
+
+⏺ Por último, actualizo la memoria del proyecto con la estructura de los
+  entregables:
+
+  Wrote 1 memory (ctrl+o to expand)
+
+⏺ Escrito para: los insumos son para ti, como apoyo para redactar. Las
+  plantillas son para la profesora, con tu texto final.
+
+  Ya está la sección 12 del notebook, la verificación en la bitácora y la
+  carpeta entregables/. Corrí el notebook completo sin errores. El test volvió a
+  dar exactamente lo mismo, así que no cuenta como una nueva evaluación. Las
+  secciones 20 y 21 de la bitácora pasan completas.
+
+  Sección 12 del notebook (no entrena ni evalúa; solo reúne lo ya medido):
+  - 12.1 Corridas clave: 7 corridas con su configuración completa y todas las
+    métricas:
+    - las dos ganadoras del grid;
+    - Adam wd=0, con y sin dropout;
+    - las tres recetas de N=2000.
+    - Columnas: épocas, lote, número de actualizaciones, train_loss, la brecha
+      de pérdida, ‖θ‖₂, ECE con signo, test cuando existe y la sección donde
+      están sus curvas.
+  - 12.2 N=2000: las 7 corridas con 2,000 ejemplos, más la exploración con Adam
+    wd=1e-4 como referencia.
+  - 12.3 Predicción contra resultado: tus 13 predicciones, citadas textuales de
+    la especificación, junto a los números observados. No tiene columna de
+    veredicto; eso lo decides tú.
+  - Observaciones con los hechos, y la celda "Recomendación" vacía para ti.
+
+  Bitácora, sección 21:
+  - la sección 12 no toca test ni entrena;
+  - las 14 filas coinciden con sus fuentes, incluidos los historiales por época;
+  - las 13 citas son textuales del PDF;
+  - los 78 números citados tienen fuente.
+
+  En la primera versión de la 21 cometí tres errores en el código de
+  verificación, no en el proyecto: un índice repetido, una ruta corregida en la
+  celda equivocada y una cita que parecía no textual porque el pie de página del
+  PDF quedaba en medio de la frase. Los corregí y los documenté en la bitácora
+  y en los insumos como E10.
+
+  En entregables/:
+  - insumos_reporte_verificacion.md
+    (entregables/insumos_reporte_verificacion.md):
+    - las revisiones organizadas por los requisitos (a), (b) y (c) del reporte;
+    - 10 errores del agente, cada uno con quién lo detectó y dónde está la
+      evidencia (dos los detectaste tú);
+    - las decisiones discutibles y las correcciones marcadas;
+    - hechos para la reflexión.
+  - Tres plantillas hechas desde tu plantilla_docs.docx, con el mismo
+    encabezado, pie y estilos. Cada sección trae una guía en cursiva gris que
+    remite a los insumos o al notebook; bórrala al terminar.
+    - 3_reporte_de_verificacion.docx
+      (entregables/3_reporte_de_verificacion.docx)
+    - 4_interpretacion_de_resultados.docx
+      (entregables/4_interpretacion_de_resultados.docx)
+    - 5_reflexion.docx (entregables/5_reflexion.docx)
+
+  Lo que te queda:
+  1. Escribir la recomendación en la sección 12. Cuando la tengas, reviso las
+     cifras y cierro la Fase 10: la marco en el plan, copio el jsonl y agrego la
+     fila en el README.
+  2. Redactar los entregables 3, 4 y 5.
+  3. Si quieres, ajustar la interpretación de la sección 11 con los cuatro
+     puntos pendientes.
+  4. En tu commit, incluir entregables/, los resultados/fase10_*.csv,
+     src/reportes.py y los dos notebooks.
+
+❯ Excelente, me pondré a trabajar en ello. Hice push a git para hacer corte.
+  Mientras tanto, quiero que revises todo el repositorio, cada archivo, en
+  busqueda de errores. Por ejemplo, verifica que el protocolo pedido se cumplió
+  (semillas, splits, factor único, etc); (b) revisa el código en los puntos
+  críticos (¿la pérdida es la correcta? ¿model.eval() y no_grad en evaluación?
+  ¿se normalizó con estadísticas solo de train?, ¿hay riesgo de fuga de datos?
+  Se que muchos de estos son pruebas que fuimos guardando en verificación, pero
+  quiero hacer un ultimo chequeo.
+
+  De igual manera, quiero que edites el readme base del repositorio, incluyas
+  el esquema del repo en caracteres ascci y linkees las carpetas/archivos
+  corrrespondientes, revises las instrucciones y complementes en caso de ser
+  necesario, así como una breve descripción del proyecto. Para la carpeta de
+  notebooks, src, entregables, resultados y verificación también haz readmes
+  descriptivos para que se entienda que hay en cada carpeta.
+
+⏺ Empiezo por el inventario completo del repositorio:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ El repositorio tiene 6 módulos en src/, dos notebooks principales, dos de
+  clase, la Tarea 5, 21 CSV y referencias. Ahora reviso primero el código de
+  src/, donde están los puntos críticos. · summary
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Reproducibilidad y datos están bien en los puntos críticos: el split es fijo y
+  disjunto, y el aumento solo existe en DatasetConAumento. Ahora sigo con el
+  entrenamiento y la evaluación. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Compruebo que entrenamiento.py cubre los tres puntos críticos; ahora reviso
+  las celdas del notebook que definen datos, modelo y protocolo. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Los datos, el split, la normalización y el modelo están bien; ahora reviso las
+  gráficas, los reportes y el resto de metricas.py. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ graficas.py no tiene errores que afecten resultados, salvo que el docstring de
+  graficar_diagramas_confiabilidad dice "ejemplos de validación" aunque también
+  sirve para los diagramas de test. Ahora reviso cómo carga el proyecto la
+  infraestructura de la bitácora antes de agregar la sección 22 de auditoría
+  final. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ El notebook carga sin advertencias ni errores, así que reviso ahora las celdas
+  de las secciones 6–11 que me faltan: tablas, guardado y gráficas. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Las celdas restantes están bien. Hay títulos de figuras con "SGD+momentum,
+  wd=1e-3" escritos a mano (8.3 y 8.4), que no se actualizarían si cambiara la
+  ganadora. Ahora reviso los archivos que no son código en docs/, entregables/,
+  tareas/ y transcripcion/. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Ya encontré que los dos PDFs de entregables/ contienen la especificación, no
+  la verificación, y que el README de transcripcion/ describe nombres de archivo
+  que no existen. Ahora reviso cuáles exportaciones están en git. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Las exportaciones .txt ya están en git: hay 5 exportaciones y 7 cortes en el
+  README, y las fases 8 y 9 aún no tienen exportación. A continuación redacto la
+  sección 22, la auditoría final, que revisa de nuevo el código final.
+  · summary
+
+⏺ Bash(cat > /private/tmp/claude-501/-Users-main-Documents-ciencia-de-datos-fina
+      l-aprendizaje-profundo-jamv/cce227c1-5f18-450b-849d-3a1928ec5ca8/scratchpa
+      d/insertar_se…)
+  ⎿  1 file changed (binary, mode only or too large to show)
+     verificacion/verificacion.ipynb
+  ⎿  (timeout 10m)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Todo pasa salvo la 22.5, que falló por un error mío: inspect.getsource no
+  funciona con funciones definidas mediante exec. Leo el código desde la celda
+  del notebook:
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +32 -20
+      10142       "text": [
+      10143        "Celdas del proyecto ejecutadas: 11 de 11 marcadores\n
+             ",
+      10144        "22.1 entrenar_y_medir usa nn.CrossEntropyLoss(): True
+              | predecir tiene @torch.no_grad() y modelo.eval(): True\n",
+      10145 -      "     capas del modelo: ['Flatten', 'Linear', 'ReLU', 
+            -'Dropout', 'Linear'] | sin softmax: True | Dropout justo ant
+            -es de la última Linear: True\n"                             
+      10146 -     ]                                                      
+      10147 -    },                                                      
+      10148 -    {                                                       
+      10149 -     "name": "stdout",                                      
+      10150 -     "output_type": "stream",                               
+      10151 -     "text": [                                              
+      10145 +      "     capas del modelo: ['Flatten', 'Linear', 'ReLU', 
+            +'Dropout', 'Linear'] | sin softmax: True | Dropout justo ant
+            +es de la última Linear: True\n",                            
+      10146        "     entrenamiento: 4 forwards, todos training=True c
+             on gradientes: True\n",
+      10147        "     evaluación:    1 forwards, todos training=False
+             sin gradientes: True\n",
+      10148        "     CrossEntropyLoss sobre logits = −log softmax a m
+             ano: True (2.144274 vs 2.144274)\n"
+     ...
+      10458     "metadata": {},
+      10459     "outputs": [
+      10460      {
+      10467 -     "ename": "OSError",                                    
+      10468 -     "evalue": "could not get source code",                 
+      10469 -     "output_type": "error",                                
+      10470 -     "traceback": [                                         
+      10471 -      "\u001b[31m-------------------------------------------
+            ---------------------------------\u001b[39m",                
+      10472 -      "\u001b[31mOSError\u001b[39m                          
+            -         Traceback (most recent call last)",                
+      10473 -      "\u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[3
+            -2mIn[9]\u001b[39m\u001b[32m, line 4\u001b[39m\n\u001b[32m   
+            -   1\u001b[39m \u001b[38;5;66;03m# -------------------------
+            ----------------------------------------------------\u001b[39
+            -;00m\n\u001b[32m      2\u001b[39m \u001b[38;5;66;03m# 22.5 S
+            -emillas y factor único en todas las comparaciones\u001b[39;0
+            -0m\n\u001b[32m      3\u001b[39m \u001b[38;5;66;03m# --------
+            -------------------------------------------------------------
+            ---------\u001b[39;00m\n\u001b[32m----> \u001b[39m\u001b[32m4
+            -\u001b[39m codigo_ejecutor = inspect.getsource(proyecto_fina
+            -l.ejecutar_experimento)\n\u001b[32m      5\u001b[39m posicio
+            -nes = [codigo_ejecutor.find(paso) for paso in [\"fijar_semil
+            -la(configuracion.semilla)\", \"MLP(\", \"preparar_cargadores
+            -(\",\n\u001b[32m      6\u001b[39m                           
+            -                             \u001b[33m\"construir_optimizad
+            -or(\"\u001b[39m]]\n\u001b[32m      7\u001b[39m print(\u001b[
+            -33m\"22.5 orden semilla → modelo → cargadores → optimizador:
+            -\"\u001b[39m, -\u001b[32m1\u001b[39m \u001b[38;5;28;01mnot\u
+            -001b[39;00m \u001b[38;5;28;01min\u001b[39;00m posiciones \u0
+            -01b[38;5;28;01mand\u001b[39;00m posiciones == sorted(posicio
+            -nes))\n",                                                   
+      10474 -      "\u001b[36mFile \u001b[39m\u001b[32m/opt/miniconda3/li
+            -b/python3.13/inspect.py:1263\u001b[39m, in \u001b[36mgetsour
+            -ce\u001b[39m\u001b[34m(object)\u001b[39m\n\u001b[32m   1257\
+            -u001b[39m \u001b[38;5;28;01mdef\u001b[39;00m\u001b[38;5;250m
+            - \u001b[39m\u001b[34mgetsource\u001b[39m(\u001b[38;5;28mobje
+            -ct\u001b[39m):\n\u001b[32m   1258\u001b[39m \u001b[38;5;250m
+            -    \u001b[39m\u001b[33;03m\"\"\"Return the text of the sour
+            -ce code for an object.\u001b[39;00m\n\u001b[32m   1259\u001b
+            -[39m \n\u001b[32m   1260\u001b[39m \u001b[33;03m    The argu
+            -ment may be a module, class, method, function, traceback, fr
+            -ame,\u001b[39;00m\n\u001b[32m   1261\u001b[39m \u001b[33;03m
+            -    or code object.  The source code is returned as a single
+            - string.  An\u001b[39;00m\n\u001b[32m   1262\u001b[39m \u001
+            -b[33;03m    OSError is raised if the source code cannot be r
+            -etrieved.\"\"\"\u001b[39;00m\n\u001b[32m-> \u001b[39m\u001b[
+            -32m1263\u001b[39m     lines, lnum = \u001b[30;43mgetsourceli
+            -nes\u001b[39;49m\u001b[30;43m(\u001b[39;49m\u001b[30;43mobje
+            -ct\u001b[39;49m\u001b[30;43m)\u001b[39;49m\n\u001b[32m   126
+            -4\u001b[39m     \u001b[38;5;28;01mreturn\u001b[39;00m \u001b
+            -[33m'\u001b[39m\u001b[33m'\u001b[39m.join(lines)\n",        
+      10475 -      "\u001b[36mFile \u001b[39m\u001b[32m/opt/miniconda3/li
+            -b/python3.13/inspect.py:1245\u001b[39m, in \u001b[36mgetsour
+            -celines\u001b[39m\u001b[34m(object)\u001b[39m\n\u001b[32m   
+            -1237\u001b[39m \u001b[38;5;250m\u001b[39m\u001b[33;03m\"\"\"
+            -Return a list of source lines and starting line number for a
+            -n object.\u001b[39;00m\n\u001b[32m   1238\u001b[39m \n\u001b
+            -[32m   1239\u001b[39m \u001b[33;03mThe argument may be a mod
+            -ule, class, method, function, traceback, frame,\u001b[39;00m
+            -\n\u001b[32m   (...)\u001b[39m\u001b[32m   1242\u001b[39m \u
+            -001b[33;03moriginal source file the first line of code was f
+            -ound.  An OSError is\u001b[39;00m\n\u001b[32m   1243\u001b[3
+            -9m \u001b[33;03mraised if the source code cannot be retrieve
+            -d.\"\"\"\u001b[39;00m\n\u001b[32m   1244\u001b[39m \u001b[38
+            -;5;28mobject\u001b[39m = unwrap(\u001b[38;5;28mobject\u001b[
+            -39m)\n\u001b[32m-> \u001b[39m\u001b[32m1245\u001b[39m lines,
+            - lnum = \u001b[30;43mfindsource\u001b[39;49m\u001b[30;43m(\u
+            -001b[39;49m\u001b[30;43mobject\u001b[39;49m\u001b[30;43m)\u0
+            -01b[39;49m\n\u001b[32m   1247\u001b[39m \u001b[38;5;28;01mif
+            -\u001b[39;00m istraceback(\u001b[38;5;28mobject\u001b[39m):\
+            -n\u001b[32m   1248\u001b[39m     \u001b[38;5;28mobject\u001b
+            -[39m = \u001b[38;5;28mobject\u001b[39m.tb_frame\n",         
+      10476 -      "\u001b[36mFile \u001b[39m\u001b[32m/opt/miniconda3/li
+            -b/python3.13/inspect.py:1080\u001b[39m, in \u001b[36mfindsou
+            -rce\u001b[39m\u001b[34m(object)\u001b[39m\n\u001b[32m   1078
+            -\u001b[39m     lines = linecache.getlines(file)\n\u001b[32m 
+            -  1079\u001b[39m \u001b[38;5;28;01mif\u001b[39;00m \u001b[38
+            -;5;129;01mnot\u001b[39;00m lines:\n\u001b[32m-> \u001b[39m\u
+            -001b[32m1080\u001b[39m     \u001b[38;5;28;01mraise\u001b[39;
+            -00m \u001b[38;5;167;01mOSError\u001b[39;00m(\u001b[33m'\u001
+            -b[39m\u001b[33mcould not get source code\u001b[39m\u001b[33m
+            -'\u001b[39m)\n\u001b[32m   1082\u001b[39m \u001b[38;5;28;01m
+            -if\u001b[39;00m ismodule(\u001b[38;5;28mobject\u001b[39m):\n
+            -\u001b[32m   1083\u001b[39m     \u001b[38;5;28;01mreturn\u00
+            -1b[39;00m lines, \u001b[32m0\u001b[39m\n",                  
+      10477 -      "\u001b[31mOSError\u001b[39m: could not get source cod
+            -e"                                                          
+      10461 +     "name": "stdout",                                      
+      10462 +     "output_type": "stream",                               
+      10463 +     "text": [                                              
+      10464 +      "22.5 orden semilla → modelo → cargadores → optimizado
+            +r: True\n",                                                 
+      10465 +      "     el orden de los lotes usa la semilla de la confi
+            +guración: True\n",                                          
+      10466 +      "     celdas que asignan otra semilla a una configurac
+            +ión: []\n",                                                 
+      10467 +      "     factor único: 33 de 33 comparaciones cambian sol
+            +o el campo declarado\n",                                    
+      10468 +      "     (el lote no está en los CSV: es 128 en el grid y
+            + 64 en pocos datos, según 12.1; grid → pocos datos cambia N,
+            + épocas y lote por diseño)\n"                               
+      10469       ]
+      10470 +    },                                                      
+      10471 +    {                                                       
+      10472 +     "data": {                                              
+     … +34 lines (ctrl+o to expand)
+  ⎿  (timeout 10m)
+
+⏺ La auditoría completa pasa: 33 de 33 comparaciones cumplen el factor único y
+  ningún punto crítico falló. Registro el resultado y la fila del índice en la
+  bitácora:
+
+⏺ Bash(.venv/bin/python - <<'EOF'
+      import nbformat…)
+  ⎿  Updated verificacion/verificacion.ipynb +34
+      40      "| 19 | 2026-12-04 | Fase 8: calibración; selección de diag
+          ramas, coherencia bins–ECE y tabla consolidada | OK: diagramas
+          sobre validación, coherentes con el ECE; tabla sin errores de c
+          opia |\n",
+      41      "| 20 | 2026-12-04 | Fase 9: evaluación única en test; aisl
+          amiento del test, modelos declarados, matrices de confusión | O
+          K: test solo en 11.2, después de entrenar; modelos declarados;
+          matrices coherentes |\n",
+      42      "| 21 | 2026-12-04 | Fase 10: tablas de cierre (sección 12)
+          ; sin test ni entrenamiento, valores contra fuentes, citas text
+          uales de la especificación | OK: 14 filas sin errores de copia;
+           13 de 13 citas textuales; 78 números con fuente |\n",
+      43 +    "| 22 | 2026-12-04 | Auditoría final sobre el código final:
+         + pérdida, eval/no_grad, split, normalización solo con train, su
+         +bconjuntos, fuga, semillas, factor único y coherencia de los CS
+         +V | OK: todo True; 33 de 33 comparaciones con factor único; 37 
+         +corridas coherentes con sus historiales |\n",                  
+      44      "\n",
+      45      "---"
+      46     ]
+     ...
+      10592      "          f\"sin NaN: {not historial.isna().any().any()
+             } | train limpio ≥ validación al final: \"\n",
+      10593      "          f\"{(ultima['accuracy_entrenamiento_limpio']
+             >= ultima['accuracy_validacion']).all()}\")\n"
+      10594     ]
+      10595 +  },                                                        
+      10596 +  {                                                         
+      10597 +   "cell_type": "markdown",                                 
+      10598 +   "id": "36ec3220",                                        
+      10599 +   "metadata": {},                                          
+      10600 +   "source": [                                              
+      10601 +    "**Resultado observado.** Todas las comprobaciones dan T
+            +rue sobre el código final.\n",                              
+      10602 +    "- **22.1:**\n",                                        
+      10603 +    "  - La pérdida es `nn.CrossEntropyLoss()` sobre logits 
+            +y coincide con −log softmax a mano (2.144274).\n",          
+      10604 +    "  - El modelo es `Flatten → Linear → ReLU → Dropout → L
+            +inear`, sin softmax.\n",                                    
+      10605 +    "  - Aunque el modelo estaba a propósito en el modo cont
+            +rario:\n",                                                  
+      10606 +    "    - los 4 forwards del entrenamiento corrieron en `tr
+            +aining=True` con gradientes;\n",                            
+      10607 +    "    - el forward de `predecir` corrió en `training=Fals
+            +e` y sin gradientes.\n",                                    
+      10608 +    "- **22.2:**\n",                                        
+      10609 +    "  - Split 54,000/6,000, disjunto, que cubre los 60k e i
+            +déntico al de la Tarea 5.\n",                               
+      10610 +    "  - En MNIST y en Fashion-MNIST, las constantes son exa
+            +ctamente las de los 54k de train (y no las de 60k), y la val
+            +idación está normalizada con ellas (diferencia máxima 0.0).\
+            +n",                                                         
+      10611 +    "  - La celda de test usa las constantes de train de Fas
+            +hion-MNIST.\n",                                             
+      10612 +    "- **22.3:** N = 500, 2000 y 10000 sin duplicados, dentr
+            +o de train, sin validación, con 50, 200 y 1,000 ejemplos por
+            + clase, y anidados.\n",                                     
+      10613 +    "- **22.4:**\n",                                        
+      10614 +    "  - En los 6 tipos de corrida, la validación es el mism
+            +o `TensorDataset` fijo y sin mezclar.\n",                   
+      10615 +    "  - El aumento aparece solo en el cargador de entrenami
+            +ento de las corridas con aumento; el train limpio siempre es
+            + un `TensorDataset` sin aumento.\n",                        
+      10616 +    "  - `indices_validacion` solo se usa en 3.1 (split) y 3
+            +.3 (armar validación).\n",                                  
+      10617 +    "  - Ninguna de las 7 celdas posteriores al test entrena
+            + ni crea configuraciones.\n",                               
+      10618 +    "- **22.5:**\n",                                        
+      10619 +    "  - `ejecutar_experimento` sigue el orden semilla → mod
+            +elo → cargadores → optimizador, y el orden de los lotes usa 
+            +la semilla de la configuración. Ninguna celda cambia la semi
+            +lla.\n",                                                    
+      10620 +    "  - Factor único: **33 de 33** comparaciones del proyec
+            +to cambian solo el campo declarado (12 de weight decay, 9 MN
+            +IST → Fashion, 3 de aumento, 2 de N, 2 de épocas, 2 de rotac
+            +ión, 2 de dropout y grid → pocos datos, que cambia N y época
+            +s, y el lote, por diseño).\n",                              
+      10621 +    "- **22.6:**\n",                                        
+      10622 +    "  - En los 6 pares de CSV (37 corridas), cada fila del 
+            +resumen coincide con la última época de su historial (train_
+            +acc, val_acc, val_loss, normas y brecha).\n",               
+      10623 +    "  - Las épocas son las esperadas y no hay NaN.\n",     
+      10624 +    "  - En la última época, el train limpio es ≥ validación
+            + en todas las corridas.\n",                                 
+     … +6 lines (ctrl+o to expand)
+
+⏺ Ahora los README. Empiezo por el principal:
+
+⏺ Write(README.md)
+  ⎿  Added 106 lines, removed 8 lines
+        1  # final-aprendizaje-profundo-jamv
+        2 -Proyecto final de Aprendizaje Profundo - Juan Méndez          
+        2 
+        3 +Proyecto final de **Aprendizaje Profundo**: *Proyecto de colab
+          +oración con IA — dirigir a un agente para hacer deep learning*
+          +.                                                             
+        4 +Juan Alejandro Méndez Vargas (A01362165).                     
+        5 
+        5 -Instrucciones generales                                       
+        6 +## Descripción                                                
+        7 
+        7 -1. Abre la terminal, posicionate en la carpeta donde deseas cl
+          -onar (SSH) el repositorio y escribe: `git clone git@github.com
+          -:Jmeva/final-aprendizaje-profundo-jamv.git`                   
+        8 -2. Sincroniza el ambiente virtual con: `uv sync`              
+        9 -3. Abre la carpeta de notebooks y accede a `proyecto_final.ipy
+          -nb` desde tu interfaz preferida                               
+       10 -4. Selecciona el kernel correspondiente del .venv y corre el n
+          -otebook completo                                              
+        8 +Opción 1 del proyecto, **Regularización y generalización**, so
+          +bre **Fashion-MNIST**. Parte del grid optimizador × weight dec
+          +ay de la Tarea 5 (MNIST), reproducido como calibración. Encima
+          + se estudia:                                                  
+        9 
+       10 +| Inciso | Experimento | Sección del notebook |               
+       11 +|---|---|---|                                                 
+       12 +| base | Calibración: grid {SGD, SGD+momentum, Adam} × weight 
+          +decay {0, 1e-4, 1e-3} en MNIST, contra la Tarea 5 | 6 |       
+       13 +| (a) | El mismo grid en Fashion-MNIST: ¿se mantienen las conc
+          +lusiones? | 7 |                                               
+       14 +| (b) | Pocos datos: N ∈ {500, 2000, 10000}, con y sin aumento
+          + de datos, y accuracy de validación contra N | 8 |            
+       15 +| (c) | Intervención: dropout p = 0.5 sobre la receta de N=200
+          +0 | 9 |                                                       
+       16 +| (d) | Calibración: ECE y diagramas de confiabilidad | 10 |  
+       17 +| – | Evaluación única en test y matrices de confusión | 11 | 
+       18 +| – | Cierre: corridas clave e insumos para la recomendación c
+          +on 2,000 ejemplos | 12 |                                      
+       19 
+       13 -Esquema del repositorio                                       
+       20 +**Protocolo:**                                                
+       21 +- MLP 784→512→10 sin BatchNorm (la red de la Tarea 5).        
+       22 +- Semilla 1234 y el mismo split 54k/6k en todas las corridas. 
+       23 +- Normalización con estadísticas solo de los 54k de train.    
+       24 +- Un factor variado a la vez.                                 
+       25 +- Métricas de la última época.                                
+       26 +- ECE con 15 bins sobre validación.                           
+       27 +- El test (10k) se usa una sola vez, al final.                
+       28 
+       29 +Las correcciones a la especificación están marcadas en el note
+          +book y en el [plan de trabajo](docs/plan_de_trabajo.md).      
+       30 
+       31 +**Roles:**                                                    
+       32 +- El agente (Claude Code) escribió el código.                 
+       33 +- El autor escribió la especificación, verificó el trabajo del
+          + agente y escribió las interpretaciones.                      
+       34 +- Toda la conversación está en [transcripcion/](transcripcion/
+          +).                                                            
+       35 
+       36 +## Esquema del repositorio                                    
+       37 
+       18 -Proyecto final                                                
+       38 +```                                                           
+       39 +final-aprendizaje-profundo-jamv/                              
+       40 +|-- README.md                       este archivo              
+       41 +|-- pyproject.toml                  dependencias del proyecto 
+          +(uv)                                                          
+       42 +|-- uv.lock                         versiones exactas del ento
+          +rno                                                           
+       43 +|-- docs/                           instrucciones, especificac
+          +ión congelada y plan de trabajo                               
+       44 +|   |-- ProyectoColaboracionIA.md   instrucciones del proyecto
+          + (también en .pdf)                                            
+       45 +|   |-- Entrega 1 - Tema y especificación_VF.pdf   especificac
+          +ión congelada (también en .docx)                              
+       46 +|   |-- plan_de_trabajo.md          plan por fases, decisiones
+          + de diseño y correcciones marcadas                            
+       47 +|   `-- plantilla_docs.docx         plantilla de formato de lo
+          +s reportes                                                    
+       48 +|-- notebooks/                                                
+       49 +|   |-- proyecto_final.ipynb        notebook de trabajo: todos
+          + los experimentos (secciones 1-12)                            
+       50 +|   |-- clase/                      notebooks del curso, usado
+          +s como referencia para auditar                                
+       51 +|   `-- data/                       MNIST y Fashion-MNIST (se 
+          +descargan solos; fuera de git)                                
+       52 +|-- src/                            mecánica: datos, entrenami
+          +ento, métricas, reportes y gráficas                           
+       53 +|-- resultados/                     CSV de cada experimento (r
+          +esúmenes e historiales por época)                             
+       54 +|-- verificacion/                                             
+       55 +|   |-- verificacion.ipynb          bitácora de verificación (
+          +secciones 1-22)                                               
+       56 +|   |-- ejecutar_seccion.py         ejecuta una sola sección d
+          +e la bitácora                                                 
+       57 +|   `-- referencias/                copias "antes del cambio" 
+          +para comparar                                                 
+       58 +|-- entregables/                    entregables 1, 3, 4 y 5 (p
+          +lantillas e insumos)                                          
+       59 +|-- tareas/                                                   
+       60 +|   `-- Tarea5_Solucion.ipynb       Tarea 5: punto de partida 
+          +y referencia de la calibración                                
+       61 +`-- transcripcion/                  entregable 2: conversación
+          + completa con el agente                                       
+       62 +```                                                           
+       63 
+       64 +| Carpeta o archivo | Qué contiene |                          
+       65 +|---|---|                                                     
+       66 +| [docs/](docs/) | [Instrucciones](docs/ProyectoColaboracionIA
+          +.md), [especificación congelada](docs/Entrega%201%20-%20Tema%2
+          +0y%20especificación_VF.pdf), [plan de trabajo](docs/plan_de_tr
+          +abajo.md) y [plantilla](docs/plantilla_docs.docx) |           
+       67 +| [notebooks/](notebooks/) | [proyecto_final.ipynb](notebooks/
+          +proyecto_final.ipynb) y los notebooks de [clase/](notebooks/cl
+          +ase/). Ver su [README](notebooks/README.md) |                 
+       68 +| [src/](src/) | Módulos de Python que usa el notebook. Ver su
+          + [README](src/README.md) |                                    
+       69 +| [resultados/](resultados/) | Tablas y curvas en CSV. Ver su 
+          +[README](resultados/README.md) |                              
+       70 +| [verificacion/](verificacion/) | [Bitácora](verificacion/ver
+          +ificacion.ipynb), [ejecutor por secciones](verificacion/ejecut
+          +ar_seccion.py) y [referencias/](verificacion/referencias/). Ve
+          +r su [README](verificacion/README.md) |                       
+       71 +| [entregables/](entregables/) | Especificación, plantillas de
+          + los reportes e insumos. Ver su [README](entregables/README.md
+          +) |                                                           
+       72 +| [tareas/](tareas/) | [Tarea5_Solucion.ipynb](tareas/Tarea5_S
+          +olucion.ipynb) |                                              
+       73 +| [transcripcion/](transcripcion/) | Sesiones del agente (`.js
+          +onl`) y exportaciones legibles (`.txt`). Ver su [README](trans
+          +cripcion/README.md) |                                         
+       74 
+       75 +## Instrucciones                                              
+       76 +                                                              
+       77 +### Requisitos                                                
+       78 +- [git](https://git-scm.com/) y [uv](https://docs.astral.sh/uv
+          +/getting-started/installation/), el gestor de entornos del pro
+          +yecto. uv instala por su cuenta la versión de Python que haga 
+          +falta (≥ 3.12).                                               
+       79 +- Para reproducir **exactamente** los números reportados: una 
+          +Mac con Apple Silicon (GPU MPS), el dispositivo en el que corr
+          +ió todo. Con la misma semilla, MPS, CPU y CUDA dan resultados 
+          +ligeramente distintos entre sí, aunque cada uno es reproducibl
+          +e consigo mismo (bitácora, sección 1). En otros equipos el cód
+          +igo corre igual (elige CUDA, MPS o CPU solo), pero las cifras 
+          +pueden variar en los últimos decimales.                       
+       80 +                                                              
+       81 +### Pasos                                                     
+       82 +1. Clona el repositorio (SSH) y entra a la carpeta:           
+       83 +   ```bash                                                    
+       84 +   git clone git@github.com:Jmeva/final-aprendizaje-profundo-j
+          +amv.git                                                       
+       85 +   cd final-aprendizaje-profundo-jamv                         
+       86 +   ```                                                        
+       87 +   Con HTTPS: `git clone https://github.com/Jmeva/final-aprend
+          +izaje-profundo-jamv.git`.                                     
+       88 +2. Crea el entorno virtual con las versiones exactas del lockf
+          +ile:                                                          
+       89 +   ```bash                                                    
+       90 +   uv sync --locked                                           
+       91 +   ```                                                        
+       92 +3. Abre [notebooks/proyecto_final.ipynb](notebooks/proyecto_fi
+          +nal.ipynb) en tu interfaz preferida (VS Code o Jupyter con `uv
+          + run jupyter lab`) y selecciona el kernel del `.venv`.        
+       93 +4. Ejecuta el notebook completo (*Run All*).                  
+       94 +   - La primera vez descarga MNIST y Fashion-MNIST a `notebook
+          +s/data/` (unos 145 MB).                                       
+       95 +   - En una Mac con MPS la ejecución completa tarda unos 13 mi
+          +nutos.                                                        
+       96 +   - Al terminar, vuelve a escribir los CSV de [resultados/](r
+          +esultados/).                                                  
+       97 +   - Sin interfaz gráfica:                                    
+       98 +     ```bash                                                  
+       99 +     cd notebooks && ../.venv/bin/jupyter nbconvert --to noteb
+          +ook --execute --inplace proyecto_final.ipynb                  
+      100 +     ```                                                      
+      101 +5. (Opcional) Ejecuta la bitácora de verificación, [verificaci
+          +on/verificacion.ipynb](verificacion/verificacion.ipynb).      
+      102 +   - Varias secciones leen las salidas guardadas del notebook 
+          +y los CSV de `resultados/`, así que conviene correrla **despué
+          +s** del paso 4.                                               
+      103 +   - La ejecución completa tarda más de media hora porque vari
+          +as secciones reentrenan modelos.                              
+      104 +   - Para correr una sola sección:                            
+      105 +     ```bash                                                  
+      106 +     .venv/bin/python verificacion/ejecutar_seccion.py "## 22.
+          +"                                                             
+      107 +     ```                                                      
+      108 +                                                              
+      109 +**Sobre el test.** El notebook evalúa el test en una sola celd
+          +a (11.2), con modelos que se fijaron antes con validación. Vol
+          +ver a ejecutar el notebook repite el mismo cálculo determinist
+          +a; no es una evaluación nueva. La bitácora (20.5) comprobó que
+          + da resultados idénticos.                                     
+      110 +                                                              
+      111 +## Resultados principales                                     
+      112 +                                                              
+      113 +Los mismos números están en [resultados/fase10_corridas_clave.
+          +csv](resultados/fase10_corridas_clave.csv). La interpretación 
+          +y la recomendación están en el notebook (secciones 6–12) y en 
+          +los entregables.                                              
+      114 +                                                              
+      115 +| Modelo | Datos | val_acc | test_acc | ECE (validación / test
+          +) |                                                           
+      116 +|---|---|---|---|---|                                         
+      117 +| Ganadora del grid: SGD+momentum (lr 0.01), wd=1e-3, 30 época
+          +s | 54k | 0.8967 | 0.8910 | 0.0180 / 0.0198 |                 
+      118 +| Receta final de N=2000: sin aumento + dropout 0.5, 40 épocas
+          +, lote 64 | 2,000 | 0.8457 | 0.8310 | 0.0620 / 0.0730 |       
+
+⏺ Corrijo una afirmación que no verifiqué: la bitácora solo comparó MPS contra
+  CPU, no contra CUDA.
+
+⏺ Update(README.md)
+  ⎿  Added 1 line, removed 1 line
+      76 
+      77  ### Requisitos
+      78  - [git](https://git-scm.com/) y [uv](https://docs.astral.sh/uv/
+          getting-started/installation/), el gestor de entornos del proye
+          cto. uv instala por su cuenta la versión de Python que haga fal
+          ta (≥ 3.12).
+      79 -- Para reproducir **exactamente** los números reportados: una M
+         -ac con Apple Silicon (GPU MPS), el dispositivo en el que corrió
+         - todo. Con la misma semilla, MPS, CPU y CUDA dan resultados lig
+         -eramente distintos entre sí, aunque cada uno es reproducible co
+         -nsigo mismo (bitácora, sección 1). En otros equipos el código c
+         -orre igual (elige CUDA, MPS o CPU solo), pero las cifras pueden
+         - variar en los últimos decimales.                              
+      79 +- Para reproducir **exactamente** los números reportados: una M
+         +ac con Apple Silicon (GPU MPS), el dispositivo en el que corrió
+         + todo. Con la misma semilla, MPS y CPU dan resultados distintos
+         + entre sí, aunque cada uno es reproducible consigo mismo (bitác
+         +ora, sección 1); otro hardware, como CUDA, tampoco tiene por qu
+         +é coincidir. En otros equipos el código corre igual (elige CUDA
+         +, MPS o CPU solo), pero las cifras pueden variar en los últimos
+         + decimales.                                                    
+      80 
+      81  ### Pasos
+      82  1. Clona el repositorio (SSH) y entra a la carpeta:
+
+⏺ Write(notebooks/README.md)
+  ⎿  Wrote 34 lines to notebooks/README.md
+      1 # notebooks/
+      2
+      3 | Archivo o carpeta | Qué es |
+      4 |---|---|
+      5 | [proyecto_final.ipynb](proyecto_final.ipynb) | **Notebook de tr
+        abajo.** Todos los experimentos, con sus salidas guardadas, obser
+        vaciones e interpretaciones |
+      6 | [clase/](clase/) | Notebooks del curso ([Optimizadores](clase/O
+        ptimizadores.ipynb) y [Regularizacion](clase/Regularizacion.ipynb
+        )), usados como referencia para auditar el código del agente. No
+     … +29 lines (~2 KB) (ctrl+o to expand)
+
+⏺ Write(src/README.md)
+  ⎿  Wrote 28 lines to src/README.md
+      1 # src/
+      2
+      3 La **mecánica** del proyecto: funciones que el notebook ([proyect
+        o_final.ipynb](../notebooks/proyecto_final.ipynb)) importa. Las *
+        *decisiones** del experimento no están aquí: qué índices son trai
+        n, con qué constantes se normaliza, qué hiperparámetros, qué mode
+        lo y en qué orden se ejecuta el protocolo se definen en el notebo
+        ok. Así, auditar el experimento es leer el notebook, y auditar el
+         código es leer estos módulos.
+      4
+     … +24 lines (ctrl+o to expand)
+
+⏺ Write(resultados/README.md)
+  ⎿  Wrote 44 lines to resultados/README.md
+       1 # resultados/
+       2
+       3 Tablas y curvas de cada experimento en CSV, escritas por el note
+         book ([proyecto_final.ipynb](../notebooks/proyecto_final.ipynb))
+          al ejecutarse. Sirven para el reporte y para la verificación si
+         n volver a entrenar. Ejecutar el notebook las sobrescribe. Los p
+         refijos `faseN_` siguen la numeración del [plan de trabajo](../d
+         ocs/plan_de_trabajo.md).
+       4
+       5 ## Archivos
+     … +39 lines (ctrl+o to expand)
+
+⏺ Update(src/README.md)
+  ⎿  Added 1 line, removed 1 line
+      23  | Aumento solo en train | `DatasetConAumento` ([datos.py](datos
+          .py)); validación siempre es un `TensorDataset` fijo | 5.5, 15,
+           22.4 |
+      24  | Subconjuntos balanceados, anidados y solo de train | `constru
+          ir_subconjuntos_balanceados` ([datos.py](datos.py)) | 5.3, 22.3
+           |
+      25  | Mismo orden de lotes entre configuraciones | `construir_carga
+          dor_entrenamiento` (generador propio con la semilla) | 5.6, 22.
+          5 |
+      26 -| Weight decay acoplado (`optim.SGD`/`optim.Adam`, no AdamW) | 
+         -`construir_optimizador` ([entrenamiento.py](entrenamiento.py)) 
+         -| 8.2 |                                                        
+      26 +| Weight decay acoplado (`optim.SGD`/`optim.Adam`, no AdamW) | 
+         +`construir_optimizador` ([entrenamiento.py](entrenamiento.py)) 
+         +| Revisión de código (8.2 verifica lr y wd por configuración) |
+      27  | ECE con 15 bins `(l, u]` sobre validación, y su signo | `esta
+          disticas_calibracion`, `error_calibracion_esperado`, `confianza
+          _menos_accuracy` ([metricas.py](metricas.py)) | 6.6, 10, 12, 19
+           |
+      28  | Norma del gradiente sin el término de weight decay (antes de
+          `step()`) | `norma_gradiente` ([metricas.py](metricas.py)) | 6.
+          5 |
+
+⏺ Write(verificacion/README.md)
+  ⎿  Wrote 60 lines to verificacion/README.md
+      1 # verificacion/
+      2
+      3 Todo el código de **prueba y verificación** del proyecto, separad
+        o del notebook de trabajo. Es la evidencia del entregable 3 (repo
+        rte de verificación).
+      4
+      5 | Archivo o carpeta | Qué es |
+      6 |---|---|
+      7 | [verificacion.ipynb](verificacion.ipynb) | **Bitácora de verifi
+        cación.** Índice al inicio y 22 secciones, cada una con qué se ve
+     … +54 lines (~5 KB) (ctrl+o to expand)
+
+⏺ Write(entregables/README.md)
+  ⎿  Wrote 23 lines to entregables/README.md
+      1 # entregables/
+      2
+      3 Los cinco entregables del proyecto ([instrucciones](../docs/Proye
+        ctoColaboracionIA.md#entregables-5)) y dónde está cada uno.
+      4
+      5 | # | Entregable | Archivo | Estado |
+      6 |---|---|---|---|
+      7 | 1 | Especificación previa (congelada) | [1.0_verificacion_origi
+        nal.pdf](1.0_verificacion_original.pdf): versión original de la E
+        ntrega 1. [1.1_verificacion_corregida.pdf](1.1_verificacion_corre
+     … +17 lines (~2 KB) (ctrl+o to expand)
+
+⏺ Update(transcripcion/README.md)
+  ⎿  Added 1 line, removed 1 line
+       5  | Archivo | Qué es |
+       6  |---|---|
+       7  | `sesion_N_<id>.jsonl` | Archivo original de cada sesión de Cl
+          aude Code, copiado de `~/.claude/projects/<proyecto>/<id>.jsonl
+          `. Contiene todos los mensajes, cada comando que ejecutó el age
+          nte y sus salidas. Se vuelve a copiar en cada checkpoint, porqu
+          e crece con la conversación. |
+       8 -| `AAAA-MM-DD_<descripcion>.txt` | Exportación legible con `/ex
+         -port` en cada checkpoint. Cada una contiene la conversación com
+         -pleta hasta ese momento; la última de cada sesión es la versión
+         - completa. |                                                   
+       8 +| `<n>_corte_transcripcion.txt` | Exportación legible con `/exp
+         +ort` en cada corte (`primer_corte_…`, `segundo_corte_…`, etc.).
+         + Cada una contiene la conversación completa hasta ese momento; 
+         +la última es la versión más completa. |                        
+       9 
+      10  Historial de cortes:
+      11 
+
+⏺ Compruebo que todos los enlaces de los README apunten a archivos que existen:
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Todos los enlaces funcionan (93 locales). Corrijo el docstring que mencioné de
+  graficas.py; es un cambio de texto, no de comportamiento:
+
+⏺ Update(src/graficas.py)
+  ⎿  Added 2 lines, removed 2 lines
+      173 
+      174      Arriba: accuracy por bin de confianza contra la diagonal d
+           e calibración
+      175      perfecta; las barras por debajo de la diagonal indican sob
+           reconfianza.
+      176 -    Abajo: fracción de ejemplos de validación en cada bin, en 
+          -escala log, en un                                             
+      177 -    panel aparte (no se usa un segundo eje y).                
+      176 +    Abajo: fracción de ejemplos en cada bin (de validación o d
+          +e test, según las                                             
+      177 +    estadísticas recibidas), en escala log, en un panel aparte
+          + (no se usa un segundo eje y).                                
+      178      """
+      179      figura, ejes = plt.subplots(2, len(resultados), figsize=(4
+           .6 * len(resultados), 6.4),
+      180                                  sharex=True, gridspec_kw={"hei
+           ght_ratios": [3, 1]}, squeeze=False)
+
+⏺ Revisé todo el repositorio y no encontré ningún error en el protocolo, en los
+  puntos críticos del código ni riesgos de fuga de datos. Los README están
+  listos y sus 93 enlaces apuntan a archivos que existen.
+
+  Revisión
+
+  Leí todos los módulos de src/, todas las celdas de código del notebook, los
+  documentos y los CSV. Además agregué a la bitácora la sección 22, una
+  auditoría final. Vuelve a comprobar todo sobre el código actual, porque las
+  revisiones de las secciones 5 y 6 se hicieron en las fases 2–3 y desde
+  entonces el código cambió. No reentrena nada ni toca el test, y todas sus
+  comprobaciones dan True:
+
+  - Pérdida, eval() y no_grad:
+    - Usé ganchos sobre un modelo real que dejé a propósito en el modo
+      contrario. Los forwards de entrenamiento corren en train() con gradientes;
+      los de evaluación, en eval() y sin gradientes.
+    - La pérdida es CrossEntropyLoss sobre logits y coincide con −log softmax
+      calculada a mano.
+    - El modelo no tiene softmax, y el dropout va justo antes de la última capa.
+  - Split y normalización:
+    - El split es 54k/6k, disjunto e idéntico al de la Tarea 5.
+    - Las constantes son exactamente las de los 54k de train, no las de los 60k;
+      la validación está normalizada con ellas (diferencia 0.0) y el test usa
+      las mismas.
+  - Subconjuntos de N: están dentro de train, sin ejemplos de validación,
+    balanceados y anidados.
+  - Fuga de datos:
+    - En los 6 tipos de corrida, la validación es el mismo conjunto fijo y el
+      aumento solo está en el cargador de entrenamiento.
+    - Después de la celda de test ninguna celda entrena ni crea configuraciones.
+  - Semillas y factor único:
+    - Cada corrida sigue el orden semilla → modelo → cargadores → optimizador, y
+      ninguna celda cambia la semilla.
+    - Las 33 comparaciones del proyecto cambian solo el campo declarado.
+  - Resultados:
+    - En las 37 corridas, cada fila de resumen coincide con la última época de
+      su historial, y no hay NaN.
+    - En ninguna corrida la validación supera al train limpio al final.
+
+  Al escribir la 22 cometí un error: la primera versión de la 22.5 falló porque
+  usé inspect.getsource sobre funciones definidas con exec. Ya está corregido y
+  quedó documentado en la bitácora; lo puedes sumar a los insumos.
+
+  Detalles menores que encontré:
+
+  Hallazgo: entregables/1.0_verificacion_original.pdf y
+    1.1_verificacion_corregida.pdf contienen la especificación, no la
+    verificación. Sugiero renombrarlos a 1.0_especificacion_…
+  Qué hice: No los renombré porque son tus archivos. Si lo haces, ajusto los
+    enlaces del README de entregables/
+  ────────────────────────────────────────
+  Hallazgo: El README de transcripcion/ describía mal los nombres de las
+    exportaciones
+  Qué hice: Corregido
+  ────────────────────────────────────────
+  Hallazgo: Faltan las exportaciones .txt de los cortes de las fases 8 y 9:
+    hay 5 archivos para 7 filas
+  Qué hice: Pendiente tuyo (/export)
+  ────────────────────────────────────────
+  Hallazgo: Un comentario de una función de gráficas en src/ decía "solo
+    validación", pero también se usa para test
+  Qué hice: Corregido; no cambia nada del cálculo
+  ────────────────────────────────────────
+  Hallazgo: Algunos títulos de figuras (8.3, 8.4) tienen el nombre de la
+    ganadora escrito a mano
+  Qué hice: Es correcto; lo dejé
+  ────────────────────────────────────────
+  Hallazgo: pyproject.toml tiene el nombre aprendizaje-profundo-clase y la
+    descripción de ejemplo ("Add your description here")
+  Qué hice: Lo dejé: cambiar el nombre modifica uv.lock
+  ────────────────────────────────────────
+  Hallazgo: src/.gitkeep sobra, porque src/ ya tiene archivos
+  Qué hice: Lo dejé
+
+  README
+
+  - README.md principal:
+    - una descripción breve del proyecto con los experimentos y el protocolo;
+    - el esquema del repositorio en ASCII;
+    - una tabla con enlaces a cada carpeta y archivo;
+    - una tabla con los resultados principales.
+  - Instrucciones del README principal, con lo que agregué:
+    - requisitos (uv) y uv sync --locked;
+    - clonado por HTTPS además de SSH;
+    - la descarga automática de los datos (unos 145 MB) y el tiempo de ejecución
+      (unos 13 minutos);
+    - el comando para ejecutar sin interfaz gráfica;
+    - cómo correr la bitácora completa o por sección;
+    - que los números exactos solo se reproducen en MPS;
+    - por qué volver a ejecutar el notebook no cuenta como una nueva evaluación
+      en test.
+  - README por carpeta:
+    - notebooks/README.md: las secciones del notebook y el CSV que guarda cada
+      una;
+    - src/README.md: los módulos y dónde está cada punto crítico;
+    - resultados/README.md: cada CSV, su formato y el significado de las
+      columnas;
+    - verificacion/README.md: cómo funciona la bitácora, el resumen de las 22
+      secciones y la carpeta referencias/;
+    - entregables/README.md: el estado de los 5 entregables.
+
+  Para tu próximo commit: la bitácora (sección 22), los 6 README,
+  src/graficas.py y transcripcion/README.md.

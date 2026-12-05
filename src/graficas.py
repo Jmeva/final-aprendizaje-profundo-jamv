@@ -173,8 +173,8 @@ def graficar_diagramas_confiabilidad(resultados: list, titulo: str) -> None:
 
     Arriba: accuracy por bin de confianza contra la diagonal de calibración
     perfecta; las barras por debajo de la diagonal indican sobreconfianza.
-    Abajo: fracción de ejemplos de validación en cada bin, en escala log, en un
-    panel aparte (no se usa un segundo eje y).
+    Abajo: fracción de ejemplos en cada bin (de validación o de test, según las
+    estadísticas recibidas), en escala log, en un panel aparte (no se usa un segundo eje y).
     """
     figura, ejes = plt.subplots(2, len(resultados), figsize=(4.6 * len(resultados), 6.4),
                                 sharex=True, gridspec_kw={"height_ratios": [3, 1]}, squeeze=False)

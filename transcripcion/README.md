@@ -5,7 +5,7 @@ Transcripción completa y **sin editar** de las sesiones con el agente (Claude C
 | Archivo | Qué es |
 |---|---|
 | `sesion_N_<id>.jsonl` | Archivo original de cada sesión de Claude Code, copiado de `~/.claude/projects/<proyecto>/<id>.jsonl`. Contiene todos los mensajes, cada comando que ejecutó el agente y sus salidas. Se vuelve a copiar en cada checkpoint, porque crece con la conversación. |
-| `AAAA-MM-DD_<descripcion>.txt` | Exportación legible con `/export` en cada checkpoint. Cada una contiene la conversación completa hasta ese momento; la última de cada sesión es la versión completa. |
+| `<n>_corte_transcripcion.txt` | Exportación legible con `/export` en cada corte (`primer_corte_…`, `segundo_corte_…`, etc.). Cada una contiene la conversación completa hasta ese momento; la última es la versión más completa. |
 
 Historial de cortes:
 
