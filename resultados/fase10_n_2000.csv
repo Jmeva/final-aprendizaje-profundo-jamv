@@ -1,0 +1,8 @@
+experimento,nombre,dataset,optimizador,lr,weight_decay,N,aumento,dropout,variante_aumento,épocas,lote,actualizaciones,train_acc,val_acc,val_acc_promedio_ultimas_5,brecha,train_loss,val_loss,brecha_perdida,norma_parametros,norma_gradiente,ECE(15 bins),confianza_menos_accuracy,test_acc,test_loss,ECE test,confianza_menos_accuracy test
+dropout (9),N=2000 sin aumento + dropout 0.5,FashionMNIST,SGD+momentum,0.01,0.001,2000,False,0.5,–,40,64,1280,0.9815,0.8457,0.8436,0.1358,0.0734,0.5067,0.4333,14.51,1.557,0.062,0.0616,0.831,0.5624,0.073,0.073
+pocos datos (8),N=2000 sin aumento,FashionMNIST,SGD+momentum,0.01,0.001,2000,False,0.0,–,40,64,1280,0.997,0.8377,0.8362,0.1593,0.0368,0.59,0.5532,14.15,0.6261,0.0813,0.0813,,,,
+extensión diagnóstica (8.7),"N=2000 con aumento, 80 épocas",FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,especificacion,80,64,2560,0.9055,0.8373,0.8306,0.0682,0.2708,0.4884,0.2176,14.12,1.6717,0.0228,0.0185,,,,
+extensión diagnóstica (8.7),"N=2000 sin aumento, 80 épocas",FashionMNIST,SGD+momentum,0.01,0.001,2000,False,0.0,–,80,64,2560,1.0,0.8365,0.8362,0.1635,0.0132,0.6474,0.6341,13.56,0.2669,0.0934,0.0934,,,,
+extensión diagnóstica (8.7),N=2000 con aumento sin rotación,FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,sin rotacion,40,64,1280,0.89,0.8288,0.8269,0.0612,0.3017,0.4827,0.181,13.92,1.6385,0.0268,0.0242,,,,
+extensión diagnóstica (8.7),N=2000 con aumento ±5°,FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,rotacion ±5°,40,64,1280,0.8835,0.8277,0.8256,0.0558,0.3191,0.486,0.1669,13.82,1.6346,0.0162,0.0111,,,,
+pocos datos (8),N=2000 con aumento,FashionMNIST,SGD+momentum,0.01,0.001,2000,True,0.0,especificacion,40,64,1280,0.87,0.8132,0.8149,0.0568,0.3579,0.5111,0.1532,13.77,1.7277,0.017,0.0153,,,,

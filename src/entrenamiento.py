@@ -94,6 +94,23 @@ def predecir(modelo: nn.Module, cargador: DataLoader, dispositivo: torch.device)
     return torch.cat(logits_por_lote), torch.cat(etiquetas_por_lote)
 
 
+def evaluar_en_conjunto(modelo: nn.Module, cargador: DataLoader, dispositivo: torch.device,
+                        numero_clases: int = 10, numero_bins: int = NUMERO_BINS_ECE) -> dict:
+    """Evalúa un modelo ya entrenado sobre un cargador (validación o test), en eval() y sin gradientes.
+
+    Devuelve:
+        dict con "perdida", "accuracy", "ece", "confianza_menos_accuracy",
+        "estadisticas_calibracion" (por bin) y "matriz_confusion" (conteos).
+    """
+    logits, etiquetas = predecir(modelo, cargador, dispositivo)
+    estadisticas = estadisticas_calibracion(logits, etiquetas, numero_bins)
+    return {**metricas_desde_logits(logits, etiquetas),
+            "ece": error_calibracion_esperado(estadisticas),
+            "confianza_menos_accuracy": confianza_menos_accuracy(estadisticas),
+            "estadisticas_calibracion": estadisticas,
+            "matriz_confusion": matriz_confusion(logits, etiquetas, numero_clases)}
+
+
 def entrenar_y_medir(modelo: nn.Module, optimizador: optim.Optimizer, cargadores: dict, epocas: int,
                      dispositivo: torch.device, nombre: str = "", frecuencia_reporte: int = 10,
                      numero_clases: int = 10, numero_bins: int = NUMERO_BINS_ECE) -> dict:

@@ -188,8 +188,11 @@ def graficar_diagramas_confiabilidad(resultados: list, titulo: str) -> None:
                                label="calibración perfecta")
         eje_confiabilidad.bar(centros, estadisticas["accuracy"], width=ancho, color=COLORES_SERIES[0],
                               label="accuracy del bin")
-        eje_confiabilidad.set(ylim=(0, 1), ylabel="accuracy",
-                              title=f"{resultado['configuracion'].nombre}\nECE = {resultado['metricas_finales']['ece']:.4f}")
+        metricas = resultado["metricas_finales"]
+        titulo_columna = f"{resultado['configuracion'].nombre}\nECE = {metricas['ece']:.4f}"
+        if "confianza_menos_accuracy" in metricas:      # signo: + sobreconfianza, − subconfianza
+            titulo_columna += f" | conf − acc = {metricas['confianza_menos_accuracy']:+.4f}"
+        eje_confiabilidad.set(ylim=(0, 1), ylabel="accuracy", title=titulo_columna)
         eje_confiabilidad.title.set_fontsize(10)
         eje_confiabilidad.legend(loc="upper left")
 

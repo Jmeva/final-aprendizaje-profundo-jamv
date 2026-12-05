@@ -1,5 +1,7 @@
 """Reportes: tabla resumen de corridas y comparación de configuraciones."""
+import math
 from dataclasses import fields
+from typing import Optional
 
 import pandas as pd
 
@@ -127,3 +129,56 @@ def seleccionar_con_regla_de_empate(resultados: list, umbral_empate_pp: float,
     nombre_ganadora = empatadas.loc[empatadas["val_loss"].idxmin(), "nombre"]
     nombre_ganadora_por_ece = empatadas.loc[empatadas["ECE"].idxmin(), "nombre"]
     return tabla_seleccion, nombre_ganadora, nombre_ganadora_por_ece
+
+
+def actualizaciones_de_entrenamiento(configuracion, numero_ejemplos_completo: int) -> int:
+    """Pasos del optimizador de una corrida: ⌈N / tamaño de lote⌉ por época × épocas.
+
+    El cargador de entrenamiento no descarta el último lote incompleto, por eso se redondea hacia arriba.
+    """
+    tamano = configuracion.tamano_entrenamiento or numero_ejemplos_completo
+    return math.ceil(tamano / configuracion.tamano_lote) * configuracion.epocas
+
+
+def tabla_resumen_extendida(resultados: list, numero_ejemplos_completo: int,
+                            evaluaciones_test: Optional[dict] = None) -> pd.DataFrame:
+    """tabla_resumen() más lo necesario para comparar corridas de distinto régimen de entrenamiento.
+
+    Agrega a cada fila:
+        - variante de aumento, épocas, tamaño de lote y número de actualizaciones del optimizador;
+        - train_loss (train limpio, en eval(), última época) y brecha_perdida = val_loss − train_loss;
+        - test_acc, test_loss, ECE de test y su signo, solo para las corridas evaluadas en test
+          (NaN en las demás). No evalúa nada: copia las métricas de evaluaciones_test.
+
+    Parámetros:
+        resultados: lista de salidas de ejecutar_experimento.
+        numero_ejemplos_completo: tamaño del train completo (columna N y actualizaciones).
+        evaluaciones_test: {nombre de la corrida: salida de evaluar_en_conjunto sobre test}.
+    """
+    evaluaciones_test = evaluaciones_test or {}
+    tabla = tabla_resumen(resultados, numero_ejemplos_completo)
+    configuraciones = [resultado["configuracion"] for resultado in resultados]
+    posicion = tabla.columns.get_loc("dropout") + 1
+    tabla.insert(posicion, "variante_aumento",
+                 [configuracion.variante_aumento if configuracion.con_aumento else "–" for configuracion in configuraciones])
+    tabla.insert(posicion + 1, "épocas", [configuracion.epocas for configuracion in configuraciones])
+    tabla.insert(posicion + 2, "lote", [configuracion.tamano_lote for configuracion in configuraciones])
+    tabla.insert(posicion + 3, "actualizaciones",
+                 [actualizaciones_de_entrenamiento(configuracion, numero_ejemplos_completo)
+                  for configuracion in configuraciones])
+
+    perdidas_entrenamiento = [resultado["historial"]["perdida_entrenamiento_limpio"][-1] for resultado in resultados]
+    perdidas_validacion = [resultado["metricas_finales"]["perdida_validacion"] for resultado in resultados]
+    posicion = tabla.columns.get_loc("val_loss")
+    tabla.insert(posicion, "train_loss", [round(perdida, 4) for perdida in perdidas_entrenamiento])
+    tabla.insert(posicion + 2, "brecha_perdida",
+                 [round(validacion - entrenamiento, 4)
+                  for entrenamiento, validacion in zip(perdidas_entrenamiento, perdidas_validacion)])
+
+    columnas_test = {"test_acc": "accuracy", "test_loss": "perdida", "ECE test": "ece",
+                     "confianza_menos_accuracy test": "confianza_menos_accuracy"}
+    for columna, clave in columnas_test.items():
+        tabla[columna] = [round(evaluaciones_test[configuracion.nombre][clave], 4)
+                          if configuracion.nombre in evaluaciones_test else float("nan")
+                          for configuracion in configuraciones]
+    return tabla

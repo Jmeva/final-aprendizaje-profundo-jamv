@@ -33,7 +33,7 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 | Pocos datos | 40 épocas y batch 64, como el Ejercicio 3 de la Tarea 5. El optimizador, el lr y el WD son los de la ganadora del grid. Así interpretamos "los hiperparámetros de arriba" de la especificación. Limitación: con épocas fijas, el número de actualizaciones crece con N (~320 / 1,280 / 6,280). |
 | Subconjuntos de N | Solo de train, balanceados por clase (N/10 ejemplos por clase) y anidados (500 ⊂ 2000 ⊂ 10000); son los mismos para todas las configuraciones. |
 | Inciso (d) | Diagramas de confiabilidad de las dos mejores configuraciones del grid de Fashion-MNIST, más el de la receta ganadora de N=2000. |
-| Test | Se evalúa una sola vez, al final, con la ganadora del grid. **Pendiente:** probablemente también haya que evaluar la receta de 2,000 ejemplos para sustentar la recomendación; si se hace, se marcará como corrección. |
+| Test | Se evalúa una sola vez, al final, con la ganadora del grid. **Corrección (2026-12-04, decidida antes de evaluar en test):** también se evalúa la receta final de N=2000 (sin aumento + dropout 0.5), para sustentar la recomendación. Ambos modelos se fijaron con validación; el test no se usa para elegir entre ellos. La extensión Adam wd=0 + dropout no se evalúa en test. |
 | Extensión diagnóstica del aumento (fase 6) | **Agregada el 2026-12-04, después de ver los resultados de la fase 6 (fuera de la especificación).** Como el aumento bajó la val_acc en los tres N, se agregan 4 corridas en N=2000: 80 épocas sin y con aumento, y aumento con rotación de ±5° y sin rotación. No cambian la receta de N=2000 ni la base del dropout; sirven para interpretar y para la recomendación. |
 | Extensión | Una corrida extra de Adam con WD=0 y dropout p=0.5, con datos completos, comparada contra Adam con WD=0 del grid. Sirve para contrastar la predicción de "menos sobreconfianza con Adam y WD=0". |
 
@@ -48,8 +48,8 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 | [x] | 5 | Grid optimizador × WD en Fashion-MNIST → ganadora por val_acc (corregido: regla de empate) | (a) | 9 |
 | [x] | 6 | Pocos datos: N ∈ {500, 2000, 10000} × {sin, con aumento} (+ extensión diagnóstica) | (b) | 6 + 4 |
 | [x] | 7 | Dropout p=0.5 sobre la ganadora de N=2000, más la extensión de Adam con WD=0 y dropout | (c) | 1 + 1 |
-| [ ] | 8 | ECE y diagramas de confiabilidad (dos mejores del grid y receta de N=2000) | (d) | – |
-| [ ] | 9 | Evaluación única en test de la ganadora del grid y su matriz de confusión | – | – |
+| [x] | 8 | ECE y diagramas de confiabilidad (dos mejores del grid y receta de N=2000) | (d) | – |
+| [x] | 9 | Evaluación única en test de la ganadora del grid y de la receta final de N=2000 (corrección), con matrices de confusión y diagramas de confiabilidad | – | – |
 | [ ] | 10 | Tabla consolidada e insumos para la recomendación con 2,000 ejemplos | – | – |
 
 ### Fase 1: Dispositivo, reproducibilidad y datos
@@ -104,7 +104,7 @@ Plan acordado con el agente el 2026-12-03, antes de escribir el código de model
 - Tabla con val_acc, $\|\theta\|_2$ y ECE de todas las configuraciones.
 
 ### Fase 9: Test
-- Una sola celda, al final, evalúa la ganadora del grid sobre el test y produce su matriz de confusión.
+- Una sola celda, al final, evalúa sobre el test la ganadora del grid y la receta final de N=2000 (corrección), y produce sus matrices de confusión.
 - *Verificación:* el cargador de test solo aparece en esa celda.
 
 ### Fase 10: Cierre

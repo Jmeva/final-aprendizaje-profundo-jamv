@@ -1,0 +1,22 @@
+experimento,nombre,dataset,épocas,optimizador,lr,weight_decay,N,aumento,dropout,train_acc,val_acc,val_acc_promedio_ultimas_5,brecha,val_loss,norma_parametros,norma_gradiente,ECE(15 bins),confianza_menos_accuracy
+grid (sección 7),SGD wd=0,FashionMNIST,30,SGD,0.01,0.0,54000,False,0.0,0.8982,0.8825,0.8806,0.0157,0.3258,14.65,1.4396,0.0138,-0.0084
+grid (sección 7),SGD wd=0.0001,FashionMNIST,30,SGD,0.01,0.0001,54000,False,0.0,0.8979,0.8825,0.8802,0.0154,0.3262,14.49,1.4356,0.0129,-0.009
+grid (sección 7),SGD wd=0.001,FashionMNIST,30,SGD,0.01,0.001,54000,False,0.0,0.8957,0.8813,0.8796,0.0144,0.3299,13.14,1.3991,0.0158,-0.0125
+grid (sección 7),SGD+momentum wd=0,FashionMNIST,30,SGD+momentum,0.01,0.0,54000,False,0.0,0.9715,0.8973,0.8951,0.0741,0.318,22.84,1.2611,0.0386,0.0385
+grid (sección 7),SGD+momentum wd=0.0001,FashionMNIST,30,SGD+momentum,0.01,0.0001,54000,False,0.0,0.9675,0.896,0.8941,0.0715,0.3157,21.26,1.2791,0.0367,0.0367
+grid (sección 7),SGD+momentum wd=0.001,FashionMNIST,30,SGD+momentum,0.01,0.001,54000,False,0.0,0.947,0.8967,0.8954,0.0504,0.2939,13.32,1.3481,0.018,0.014
+grid (sección 7),Adam wd=0,FashionMNIST,30,Adam,0.001,0.0,54000,False,0.0,0.968,0.8887,0.8934,0.0793,0.4453,66.24,0.7634,0.0626,0.0616
+grid (sección 7),Adam wd=0.0001,FashionMNIST,30,Adam,0.001,0.0001,54000,False,0.0,0.9623,0.8978,0.8962,0.0644,0.346,33.6,0.9088,0.0445,0.0445
+grid (sección 7),Adam wd=0.001,FashionMNIST,30,Adam,0.001,0.001,54000,False,0.0,0.9192,0.8877,0.8886,0.0316,0.3185,12.9,1.2157,0.017,0.0129
+pocos datos (sección 8),N=500 sin aumento,FashionMNIST,40,SGD+momentum,0.01,0.001,500,False,0.0,1.0,0.7818,0.7829,0.2182,0.7412,13.82,0.5159,0.0955,0.0948
+pocos datos (sección 8),N=500 con aumento,FashionMNIST,40,SGD+momentum,0.01,0.001,500,True,0.0,0.846,0.7553,0.7515,0.0907,0.6557,13.56,1.9083,0.0286,0.0286
+pocos datos (sección 8),N=2000 sin aumento,FashionMNIST,40,SGD+momentum,0.01,0.001,2000,False,0.0,0.997,0.8377,0.8362,0.1593,0.59,14.15,0.6261,0.0813,0.0813
+pocos datos (sección 8),N=2000 con aumento,FashionMNIST,40,SGD+momentum,0.01,0.001,2000,True,0.0,0.87,0.8132,0.8149,0.0568,0.5111,13.77,1.7277,0.017,0.0153
+pocos datos (sección 8),N=10000 sin aumento,FashionMNIST,40,SGD+momentum,0.01,0.001,10000,False,0.0,0.9771,0.8667,0.8681,0.1104,0.4555,14.35,1.2601,0.0611,0.0605
+pocos datos (sección 8),N=10000 con aumento,FashionMNIST,40,SGD+momentum,0.01,0.001,10000,True,0.0,0.855,0.8427,0.8542,0.0123,0.4348,13.55,1.7423,0.0183,0.0154
+extensión diagnóstica (8.7),"N=2000 sin aumento, 80 épocas",FashionMNIST,80,SGD+momentum,0.01,0.001,2000,False,0.0,1.0,0.8365,0.8362,0.1635,0.6474,13.56,0.2669,0.0934,0.0934
+extensión diagnóstica (8.7),"N=2000 con aumento, 80 épocas",FashionMNIST,80,SGD+momentum,0.01,0.001,2000,True,0.0,0.9055,0.8373,0.8306,0.0682,0.4884,14.12,1.6717,0.0228,0.0185
+extensión diagnóstica (8.7),N=2000 con aumento ±5°,FashionMNIST,40,SGD+momentum,0.01,0.001,2000,True,0.0,0.8835,0.8277,0.8256,0.0558,0.486,13.82,1.6346,0.0162,0.0111
+extensión diagnóstica (8.7),N=2000 con aumento sin rotación,FashionMNIST,40,SGD+momentum,0.01,0.001,2000,True,0.0,0.89,0.8288,0.8269,0.0612,0.4827,13.92,1.6385,0.0268,0.0242
+dropout (sección 9),N=2000 sin aumento + dropout 0.5,FashionMNIST,40,SGD+momentum,0.01,0.001,2000,False,0.5,0.9815,0.8457,0.8436,0.1358,0.5067,14.51,1.557,0.062,0.0616
+dropout (sección 9),Adam wd=0 + dropout 0.5,FashionMNIST,30,Adam,0.001,0.0,54000,False,0.5,0.9387,0.9017,0.9002,0.0371,0.3027,64.72,1.2182,0.0205,0.0183
